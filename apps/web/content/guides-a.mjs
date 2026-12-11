@@ -98,7 +98,7 @@ export const guidesA = [
   {
     path: "guides/dating-scams-india/", parent, crumb: "Dating scams in India", published: D, updated: D, eyebrow: "GUIDE · SCAMS",
     title: "Dating Scams in India: 7 Common Tricks and How to Avoid Them",
-    description: "The most common online dating scams in India: investment and crypto 'tips', customs and gift scams, sextortion, fake emergencies, OTP requests and more. How to spot them, and where to report (1930, cybercrime.gov.in).",
+    description: "The most common dating scams in India: investment and crypto tips, gift scams, sextortion, fake emergencies and OTP requests. How to spot them and report (1930).",
     h1: "Dating scams in India: <em>how they work</em>",
     lede: "Romance scams almost always end with a request for money, an OTP or intimate photos. Knowing the common scripts makes them easy to spot.",
     body: `
@@ -133,7 +133,7 @@ export const guidesA = [
   {
     path: "guides/how-to-spot-fake-dating-profiles/", parent, crumb: "Spotting fake profiles", published: D, updated: D, eyebrow: "GUIDE · FAKE PROFILES",
     title: "How to Spot a Fake Dating Profile: 10 Signs and Paire’s Trust Signals",
-    description: "Ten signs a dating profile is fake or a catfish: model-like photos, no group pictures, refusal to video call, quick moves to WhatsApp, money talk. Plus what confirmed email and photo-check badges can and cannot tell you.",
+    description: "Ten signs a dating profile is fake or a catfish, from model-like photos to refusing a video call, and what email and photo-check badges can and cannot tell you.",
     h1: "How to spot a <em>fake profile</em>",
     lede: "Catfish and bot profiles are the biggest reason people quit dating apps. Most give themselves away if you know what to look for.",
     body: `
@@ -167,7 +167,7 @@ export const guidesA = [
   {
     path: "guides/dating-apps-for-women-india/", parent, crumb: "Dating apps for women", published: D, updated: D, eyebrow: "GUIDE · FOR WOMEN",
     title: "Best Dating App for Women in India: Control, Privacy and Safety",
-    description: "What women in India should look for in a dating app: filtering low-effort likes, messaging first, hiding your profile and photos, verified matches and scam warnings. How Paire is built around women's control.",
+    description: "What women in India should look for in a dating app: filtering low-effort likes, messaging first, hiding your profile, photo-check badges and scam warnings.",
     h1: "A dating app where <em>women set the rules</em>",
     lede: "Women on dating apps in India often face the opposite problem to men: too many likes, too little effort, and too much worry about privacy. Here's what actually helps.",
     body: `

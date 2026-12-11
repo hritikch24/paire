@@ -139,7 +139,7 @@ export const core = [
       ["What are Duos on Paire?", "Duos let you team up with a best friend and match with another pair of friends for a double date. You chat as a group of four."],
       ["Can women message first on Paire?", "Women can turn on \"I'll message first\" so that, after a match, only they can start the conversation."]
     ],
-    related: ["verification/", "pricing/", "guides/dating-apps-for-women-india/", "guides/first-message-examples/"]
+    related: ["verification/", "pricing/", "wedding/", "circles/", "guides/dating-apps-for-women-india/", "guides/first-message-examples/"]
   },
   {
     path: "verification/", crumb: "How verification works", published: D, updated: "2026-10-24", eyebrow: "SAFETY · TRUST SIGNALS",

@@ -56,7 +56,7 @@ ${NOTE}`,
   {
     path: "compare/bumble/", parent, crumb: "Paire vs Bumble", published: D, updated: "2026-10-23", eyebrow: "COMPARE · BUMBLE",
     title: "Paire vs Bumble in India — Women-First Dating, Compared",
-    description: "Paire vs Bumble: both put women in control. On Paire, seeing who likes you comes with Paire Plus, likes carry notes, women choose whether to message first, and confirmed email is required before liking or chatting. Photo-check badges are shown separately.",
+    description: "Paire vs Bumble: both put women in control. How they differ on who messages first, notes on likes, seeing who likes you, email confirmation and photo checks.",
     h1: "Paire vs <em>Bumble</em>",
     lede: "Bumble made \"women make the first move\" famous. Paire shares that spirit but makes it a choice, and adds controls that work before a match, not just after.",
     summary: [

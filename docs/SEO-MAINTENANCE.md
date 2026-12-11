@@ -9,8 +9,8 @@ Written 15 Nov 2026 after a live audit of every sitemap page.
 
 ## Next work for this site
 
-- Trim long titles and descriptions five pages at a time, city pages last.
-- Align og:title with the page title on the homepage.
+- Trim long titles and descriptions five pages at a time, city pages last. Release 1 (branch seo-12dec, 12 Dec 2026): five guide and comparison descriptions trimmed; about 18 descriptions and most titles still run long.
+- Done on seo-12dec: homepage og:title aligned, /date-duet/ single H1, share tags on the legal pages.
 - City pages (/dating/<city>/) must each carry something local and true. Do not add more cities until the existing ones get impressions.
 - 18+ and own-app disclosure stay. Never state user counts, successful matches or safety guarantees. Payment flow (Razorpay via kraftai.in) is out of scope for SEO work.
 - Deploys go by CLI; check docs/web-changes before touching the site.

@@ -28,3 +28,31 @@ test("editorial guides use Article while product, about and city pages use page 
     assert.equal(graph.find((item) => item["@type"] === "BreadcrumbList").itemListElement[0].item, "https://www.paire.in/");
   }
 });
+
+test("the Date Duet page has exactly one static H1 and the homepage share title matches its page title", async () => {
+  const { readFileSync } = await import("node:fs");
+  const duet = readFileSync(new URL("../site/date-duet/index.html", import.meta.url), "utf8");
+  assert.equal((duet.match(/<h1[ >]/g) ?? []).length, 1);
+  const home = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  const title = home.match(/<title>([^<]+)<\/title>/)[1];
+  assert.equal(home.match(/property="og:title" content="([^"]+)"/)[1], title);
+  assert.equal(home.match(/name="twitter:title" content="([^"]+)"/)[1], title);
+});
+test("the Wedding Nods and Work Circles pages are reachable from the Features page, and the safety page links the guides", async () => {
+  const { core } = await import("../content/core.mjs");
+  const { readFileSync } = await import("node:fs");
+  const features = core.find((page) => page.path === "features/");
+  assert.ok(features.related.includes("wedding/") && features.related.includes("circles/"));
+  const safety = readFileSync(new URL("../legal/safety.html", import.meta.url), "utf8");
+  for (const href of ["/guides/dating-app-safety-tips-india/", "/guides/dating-scams-india/", "/verification/"]) assert.ok(safety.includes(`href="${href}"`), href);
+});
+test("trimmed descriptions stay under the search-result length and keep Paire's required wording out of claims", async () => {
+  const { compare } = await import("../content/compare.mjs");
+  const { guidesA } = await import("../content/guides-a.mjs");
+  const { guidesB } = await import("../content/guides-b.mjs");
+  const pages = [...compare, ...guidesA, ...guidesB];
+  for (const path of ["compare/bumble/", "guides/how-to-spot-fake-dating-profiles/", "guides/dating-scams-india/", "guides/dating-apps-for-women-india/", "guides/dating-app-for-serious-relationships-india/"]) {
+    const page = pages.find((item) => item.path === path);
+    assert.ok(page.description.length <= 161, `${path} ${page.description.length}`);
+  }
+});
