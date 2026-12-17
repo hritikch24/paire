@@ -32,7 +32,11 @@ Every commit that changes the web product (site, browser app, backend or rules i
 
 ## Before touching payments, presence or chat
 
-Read `docs/presence-and-paid-chat.md` and, for web payments (now CCAvenue), `docs/ccavenue.md`. Paid sending, Unlimited Chat sales and presence are behind runtime switches that are **off**. Don't turn them on, and don't enable live charges, without the owner's explicit go-ahead. Production charges need a Razorpay merchant account approved for Paire itself; the current live key is shared with another project.
+**Payment flow (owner rule, 17 Dec 2026): Razorpay → KraftAI → paire.in.** Paire does not talk to Razorpay directly. Payments go through KraftAI's Razorpay setup, which was agreed with the Razorpay team. Never change this flow: no changes to gateway choice, order creation, webhooks, keys or the KraftAI relay without the owner's explicit go-ahead.
+
+**CC Avenue is not in use. Never make changes to CC Avenue code, config or docs** (`docs/ccavenue.md` is historical only).
+
+Read `docs/presence-and-paid-chat.md`. Paid sending, Unlimited Chat sales and presence are behind runtime switches that are **off**. Don't turn them on, and don't enable live charges, without the owner's explicit go-ahead. Production charges need a Razorpay merchant account approved for Paire itself; the current live key is shared with another project.
 
 ## Other docs
 
