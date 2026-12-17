@@ -1,4 +1,6 @@
 import { DiscoveryRoutes } from "../components/DiscoveryRoutes";
+import { FestiveBanner } from "../components/FestiveBanner";
+import { FESTIVE_QUESTION } from "../data/festive";
 import { useWebScreenActive } from "../hooks/useWebScreenActive";
 import { DiscoverEmpty } from "../components/DiscoverEmpty";
 import { DiscoverWebStyles } from "../components/DiscoverWebStyles";
@@ -623,6 +625,14 @@ function DiscoveryExperience() {
         </XStack>
       ) : null}
 
+
+      {/* Christmas & New Year (20 Dec – 2 Jan IST): gone once she has added her plan, closed it, or the season ends. */}
+      {Platform.OS === "web" && mode !== "duo" ? (
+        <FestiveBanner
+          answered={Boolean(me?.quickAnswers?.some((entry) => entry.questionId === FESTIVE_QUESTION.id))}
+          onAddPlan={() => navigation.navigate("EditProfile")}
+        />
+      ) : null}
 
       <YStack testID="discover-modes" paddingBottom="$2">
         <ModeSwitch mode={mode} onChange={changeMode} duoBadge={!duosSeen && !duo.duo} />

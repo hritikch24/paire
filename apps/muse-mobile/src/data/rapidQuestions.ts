@@ -1,10 +1,21 @@
+import { Platform } from "react-native";
+import { FESTIVE_QUESTION, festiveOpen } from "./festive";
+
 export type RapidQuestion = {
   id: string;
   question: string;
   options: string[];
 };
 
+/**
+ * Christmas & New Year: the seasonal question exists only in the browser app and only while the
+ * season is open (checked when the app loads). It comes first so it shows on profiles. Afterwards
+ * every reader skips its id, and the answer drops out the next time the member saves their profile.
+ */
+const seasonalQuestions: RapidQuestion[] = Platform.OS === "web" && festiveOpen() ? [FESTIVE_QUESTION] : [];
+
 export const rapidQuestions: RapidQuestion[] = [
+  ...seasonalQuestions,
   {
     id: "first-date",
     question: "Ideal first date?",
@@ -27,7 +38,7 @@ export const rapidQuestions: RapidQuestion[] = [
   }
 ];
 
-export const defaultRapidQuestionIds = ["first-date", "sunday", "texting"];
+export const defaultRapidQuestionIds = [...seasonalQuestions.map((question) => question.id), "first-date", "sunday", "texting"];
 
 export const rapidQuestionMap = new Map(rapidQuestions.map((question) => [question.id, question]));
 

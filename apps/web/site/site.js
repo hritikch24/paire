@@ -11,14 +11,16 @@ document.querySelectorAll('[data-vibe]').forEach(button => button.addEventListen
   document.querySelector('#vibe-tags').replaceChildren(...vibe.tags.map(tag => { const node = document.createElement('span'); node.textContent = tag; return node; }));
 }));
 
-// Dated campaigns (Diwali Together) disappear after their last day (India time).
+// Dated campaigns show only inside their window (India time): from data-campaign-from (optional)
+// to data-campaign-until. Their extra bits elsewhere carry data-campaign-item="<section id>".
 (() => {
   const today = new Date(Date.now() + 330 * 60 * 1000).toISOString().slice(0, 10);
   document.querySelectorAll('[data-campaign-until]').forEach(section => {
-    if (today <= section.dataset.campaignUntil) return;
-    section.hidden = true;
+    const open = (section.dataset.campaignFrom || '') <= today && today <= section.dataset.campaignUntil;
+    section.hidden = !open;
     const id = section.id;
-    if (id) document.querySelectorAll(`a[href="#${id}"]`).forEach(node => node.remove());
-    document.querySelectorAll('[data-campaign-item]').forEach(node => node.remove());
+    if (!id) return;
+    if (!open) document.querySelectorAll(`a[href="#${id}"]`).forEach(node => node.remove());
+    document.querySelectorAll(`[data-campaign-item="${id}"]`).forEach(node => { node.hidden = !open; });
   });
 })();
