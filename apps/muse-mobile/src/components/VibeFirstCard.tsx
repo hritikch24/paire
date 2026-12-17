@@ -8,7 +8,7 @@ import { Text, XStack, YStack } from "tamagui";
 import { cardBasics } from "../data/basics";
 import { datingIntentionMap } from "../data/datingIntentions";
 import { museCardMap } from "../data/museCards";
-import { rapidQuestionMap } from "../data/rapidQuestions";
+import { isLifeQuestion, rapidQuestionMap } from "../data/rapidQuestions";
 import { resolveServerUrl } from "../services/testServer";
 import type { DiscoverProfile } from "../types/models";
 import { compatibilityLabel, reasonLines } from "../utils/insights";
@@ -24,7 +24,7 @@ export function VibeFirstCard({ profile, onOpen }: { profile: DiscoverProfile; o
   const [photoAttempt, setPhotoAttempt] = useState(0);
   const scrollRef = useRef<ScrollView>(null);
   const reasons = reasonLines(profile.reasons).filter((line) => line !== "Active today").slice(0, 2);
-  const answer = profile.quickAnswers.find((item) => rapidQuestionMap.has(item.questionId));
+  const answer = profile.quickAnswers.find((item) => rapidQuestionMap.has(item.questionId) && !isLifeQuestion(item.questionId));
   const intentions = profile.intentions.map((id) => datingIntentionMap.get(id)).filter(Boolean);
   const interests = profile.interests.map((id) => museCardMap.get(id)).filter(Boolean).slice(0, 4);
   const score = compatibilityLabel(profile.compatibility);

@@ -31,6 +31,10 @@ const EMERGENCY_NUMBERS = [
   { label: "Cyber fraud helpline", number: "1930" }
 ];
 
+/** These numbers are for India; members abroad need their local ones. */
+export const OUTSIDE_INDIA_NOTE =
+  "Calls go through your phone's dialer. Outside India, call your local emergency number: 911 in the US and Canada, 999 in the UK, 999 (police) or 998 (ambulance) in the UAE, 999 (police) or 995 (ambulance) in Singapore, 000 in Australia.";
+
 function call(number: string) {
   Linking.openURL(`tel:${number}`).catch(() => Alert.alert("Couldn't start the call", `Please dial ${number} from your phone app.`));
 }
@@ -129,7 +133,7 @@ export function SafetyCenterScreen() {
           <SettingsRow testID="safety-my-reports" icon="flag-outline" label="My reports" description="Check the progress of a safety report." onPress={() => navigation.navigate("MyReports")} />
           <SettingsRow icon="eye-off-outline" label="Discovery and location controls" onPress={() => navigation.navigate("Settings")} />
         </SettingsSection>
-        <SettingsSection title="In an emergency" footer="Calls go through your phone's dialer.">
+        <SettingsSection title="In an emergency" footer={OUTSIDE_INDIA_NOTE}>
           {EMERGENCY_NUMBERS.map((item, index) => (
             <SettingsRow
               key={item.number}

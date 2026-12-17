@@ -34,6 +34,8 @@ export function reasonText(reason: MatchReason): string | null {
       return names.length ? `Same vibe: ${listOf(names)}` : null;
     }
     case "answer": {
+      // Marital history is never a headline "why you'd click", and "In India" says nothing.
+      if (reason.questionId === "second-chance" || (reason.questionId === "based" && reason.answer === "In India")) return null;
       const question = rapidQuestionMap.get(reason.questionId);
       return question ? `Same answer to “${question.question}”: ${reason.answer}` : null;
     }

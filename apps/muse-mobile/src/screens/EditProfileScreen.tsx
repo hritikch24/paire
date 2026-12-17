@@ -22,6 +22,7 @@ import { Screen } from "../components/Screen";
 import { ScreenHeader } from "../components/ScreenHeader";
 import { showToast } from "../components/Toast";
 import { datingIntentions } from "../data/datingIntentions";
+import { LIFE_QUESTIONS, MAX_QUICK_ANSWERS } from "../data/rapidQuestions";
 import { vibeOptions } from "../data/vibes";
 import { useSendPolicy } from "../hooks/useSendPolicy";
 import { useUnsavedChangesGuard } from "../hooks/useUnsavedChangesGuard";
@@ -190,8 +191,17 @@ export function EditProfileScreen() {
           <MuseCardPicker selected={form.interests} onChange={(next) => set("interests", next)} />
         </Section>
 
-        <Section title="Rapid questions">
+        <Section title="Rapid questions" hint={`Optional. Up to ${MAX_QUICK_ANSWERS} answers in all, including Where life's at.`}>
           <RapidQuestionPicker answers={form.answers} onChange={(next) => set("answers", next)} />
+        </Section>
+
+        <Section title="Where life's at" hint="Optional. Say it upfront only if you want to. Shown on your full profile; never verified and never used to filter anyone.">
+          <RapidQuestionPicker questions={LIFE_QUESTIONS} answers={form.answers} onChange={(next) => set("answers", next)} />
+          {form.answers.based === "Abroad" || form.answers.based === "Moving back to India" ? (
+            <Text testID="edit-profile-abroad-tip" color="$textMuted" fontSize="$2">
+              Living abroad? With location off (the default) you see members wherever they are, including India, and they can see you. If you turn location on, set Maximum distance to Anywhere in Settings. Add your city above so people know where you are.
+            </Text>
+          ) : null}
         </Section>
       </YStack>
     </Screen>

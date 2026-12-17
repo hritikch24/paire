@@ -14,9 +14,11 @@ import {
   RELIGION
 } from "../data/basics";
 import { museCards } from "../data/museCards";
-import { getRapidQuestionSet } from "../data/rapidQuestions";
+import { getRapidQuestionSet, MAX_QUICK_ANSWERS, type RapidQuestion } from "../data/rapidQuestions";
 import { ProfileBasics, QuickAnswer } from "../types/models";
+import { recordToAnswers, toggleAnswer } from "../utils/quickAnswers";
 import { Chip, ChipGroup } from "./Chip";
+import { showToast } from "./Toast";
 import { Icon } from "./Icon";
 import { TextField } from "./MuseInput";
 import { RangeSlider } from "./RangeSlider";
@@ -89,22 +91,21 @@ export function answersToRecord(answers: QuickAnswer[] | undefined): Record<stri
   return Object.fromEntries((answers ?? []).map((entry) => [entry.questionId, entry.answer]));
 }
 
-export function recordToAnswers(record: Record<string, string>): QuickAnswer[] {
-  return getRapidQuestionSet()
-    .filter((question) => record[question.id])
-    .map((question) => ({ questionId: question.id, answer: record[question.id] }));
-}
+export { recordToAnswers };
 
 export function RapidQuestionPicker({
   answers,
-  onChange
+  onChange,
+  questions = getRapidQuestionSet()
 }: {
   answers: Record<string, string>;
   onChange: (next: Record<string, string>) => void;
+  /** Which questions to show; every picker shares one answer record and one limit. */
+  questions?: RapidQuestion[];
 }) {
   return (
     <YStack gap="$5">
-      {getRapidQuestionSet().map((question) => (
+      {questions.map((question) => (
         <YStack key={question.id} gap="$2">
           <Text fontWeight="700" fontSize="$4">
             {question.question}
@@ -113,13 +114,13 @@ export function RapidQuestionPicker({
             {question.options.map((option) => (
               <Chip
                 key={option}
+                testID={`answer-${question.id}-${option.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                 label={option}
                 selected={answers[question.id] === option}
                 onPress={() => {
-                  const next = { ...answers };
-                  if (next[question.id] === option) delete next[question.id];
-                  else next[question.id] = option;
-                  onChange(next);
+                  const next = toggleAnswer(answers, question.id, option);
+                  if (next) onChange(next);
+                  else showToast(`Up to ${MAX_QUICK_ANSWERS} answers. Clear one to answer this.`);
                 }}
               />
             ))}

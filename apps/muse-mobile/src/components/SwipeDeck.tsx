@@ -20,7 +20,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { Text, XStack, YStack } from "tamagui";
 import { cardBasics } from "../data/basics";
 import { museCardMap } from "../data/museCards";
-import { rapidQuestionMap } from "../data/rapidQuestions";
+import { isLifeQuestion, rapidQuestionMap } from "../data/rapidQuestions";
 import { vibeMap } from "../data/vibes";
 import { resolveServerUrl } from "../services/testServer";
 import { useThemeColors } from "../theme/useThemeColors";
@@ -241,7 +241,7 @@ const SwipeCard = forwardRef<SwipeDeckHandle, SwipeCardProps>(function SwipeCard
     .map((id) => vibeMap.get(id))
     .filter(Boolean)
     .slice(0, 3);
-  const answers = profile.quickAnswers.filter((entry) => rapidQuestionMap.has(entry.questionId)).slice(0, 2);
+  const answers = profile.quickAnswers.filter((entry) => rapidQuestionMap.has(entry.questionId) && !isLifeQuestion(entry.questionId)).slice(0, 2);
   const location = [
     typeof profile.distanceKm === "number" ? `${profile.distanceKm} km away` : null,
     profile.city || null

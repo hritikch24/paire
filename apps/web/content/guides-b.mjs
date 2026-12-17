@@ -133,7 +133,7 @@ export const guidesB = [
       ["Can you find a serious relationship on a dating app in India?", "Yes. Set a clear intention, filter for people who want the same (on Paire, 'same intentions only'), and talk about the big things early."],
       ["Is Paire a matrimony app?", "No. Paire is a dating app for adults that covers everything from casual to marriage-minded dating. You create your own profile and meet at your own pace."]
     ],
-    related: ["guides/dating-without-caste/", "guides/best-dating-apps-india/", "compare/hinge/", "features/"]
+    related: ["guides/dating-without-caste/", "guides/dating-after-divorce-india/", "guides/best-dating-apps-india/", "compare/hinge/", "features/"]
   },
   {
     path: "guides/dating-without-caste/", parent, crumb: "Dating without caste filters", published: D, updated: D, eyebrow: "GUIDE · VALUES",

@@ -21,7 +21,7 @@ import { showToast } from "../components/Toast";
 import { features } from "../config/features";
 import { FESTIVE_QUESTION, festiveIcebreakers } from "../data/festive";
 import { getDailyPrompt } from "../data/musePrompts";
-import { rapidQuestionMap } from "../data/rapidQuestions";
+import { isLifeQuestion, rapidQuestionMap } from "../data/rapidQuestions";
 import { useChatAccess } from "../hooks/useChatAccess";
 import { useMemberProfile } from "../hooks/useMemberProfile";
 import { useSendPolicy } from "../hooks/useSendPolicy";
@@ -439,7 +439,7 @@ export function ChatScreen() {
   const icebreakers = useMemo(() => {
     const fromAnswers = (otherProfile?.quickAnswers ?? [])
       .map((entry) => {
-        const question = rapidQuestionMap.get(entry.questionId);
+        const question = isLifeQuestion(entry.questionId) ? undefined : rapidQuestionMap.get(entry.questionId);
         return question ? `${question.question.replace(/\?$/, "")}: ${entry.answer}? Tell me more!` : null;
       })
       .filter((item): item is string => Boolean(item))

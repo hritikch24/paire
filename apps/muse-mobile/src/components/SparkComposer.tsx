@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView } from "re
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text, XStack, YStack } from "tamagui";
 import { museCardMap } from "../data/museCards";
-import { rapidQuestionMap } from "../data/rapidQuestions";
+import { isLifeQuestion, rapidQuestionMap } from "../data/rapidQuestions";
 import { DiscoverProfile } from "../types/models";
 import { Chip } from "./Chip";
 import { Icon } from "./Icon";
@@ -15,7 +15,7 @@ export const NOTE_MAX = 140;
 /** Starters drawn only from what they chose to share, so a note never feels generic. */
 export function noteStarters(profile: Pick<DiscoverProfile, "quickAnswers" | "interests" | "displayName">): string[] {
   const starters: string[] = [];
-  const answer = profile.quickAnswers.find((item) => rapidQuestionMap.has(item.questionId));
+  const answer = profile.quickAnswers.find((item) => rapidQuestionMap.has(item.questionId) && !isLifeQuestion(item.questionId));
   if (answer) starters.push(`“${answer.answer}”, really? I need the story behind that.`);
   const card = profile.interests.map((id) => museCardMap.get(id)).find(Boolean);
   if (card) starters.push(`A fellow ${card.title.toLowerCase()} person! What got you into it?`);
