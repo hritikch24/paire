@@ -106,7 +106,7 @@ export const guidesB = [
   {
     path: "guides/dating-app-for-serious-relationships-india/", parent, crumb: "Serious relationships", published: D, updated: D, eyebrow: "GUIDE · INTENTIONS",
     title: "Dating Apps for Serious Relationships in India (No Biodata)",
-    description: "How to use dating apps in India when you want a serious relationship or marriage: setting intentions, filtering for people who want the same, what to ask early, and how Paire compares with matrimony sites.",
+    description: "Using dating apps in India for a serious relationship or marriage: setting intentions, what to ask early, and how Paire compares with matrimony sites.",
     h1: "Looking for <em>something serious?</em>",
     lede: "Plenty of people on dating apps in India want a long-term partner or marriage, just without the biodata and family committee. Here's how to find them.",
     body: `
