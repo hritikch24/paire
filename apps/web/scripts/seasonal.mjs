@@ -9,7 +9,11 @@ export function expireCampaigns(html, now = Date.now()) {
     const id = attributes.match(/\bid="([^"]+)"/)?.[1]; if (id) expired.push(id);
     return "";
   });
-  for (const id of expired) html = html.replace(new RegExp(`<a\\b[^>]*href="#${id}"[^>]*>[\\s\\S]*?<\\/a>`, "g"), "");
+  for (const id of expired) {
+    html = html.replace(new RegExp(`<a\\b[^>]*href="#${id}"[^>]*>[\\s\\S]*?<\\/a>`, "g"), "");
+    // Bits of the campaign elsewhere on the page (hero ribbon, marquee item) go with it.
+    html = html.replace(new RegExp(`<(b|p|span)\\b[^>]*data-campaign-item="${id}"[^>]*>[\\s\\S]*?<\\/\\1>`, "g"), "");
+  }
   if (expired.includes("garba")) html = html.replace(/<b\b[^>]*data-garba-item[^>]*>[\s\S]*?<\/b>/g, "");
   return html;
 }
