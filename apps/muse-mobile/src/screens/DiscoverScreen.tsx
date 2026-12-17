@@ -1,4 +1,6 @@
 import { MemberOfferBanner } from "../components/MemberOfferBanner";
+import { FestiveBanner } from "../components/FestiveBanner";
+import { FESTIVE_QUESTION } from "../data/festive";
 import { OutOfLikesBar } from "../components/OutOfLikesBar";
 import { useLaunchOffer } from "../hooks/useLaunchOffer";
 import { useWebScreenActive } from "../hooks/useWebScreenActive";
@@ -628,6 +630,14 @@ function DiscoveryExperience() {
       ) : null}
 
       {Platform.OS === "web" && !plus ? <MemberOfferBanner compact offer={memberQuote.quote.data?.personalized} onExplore={() => navigation.navigate("Premium")} /> : null}
+
+      {/* Christmas & New Year (20 Dec – 2 Jan IST): gone once she has added her plan, closed it, or the season ends. */}
+      {Platform.OS === "web" && mode !== "duo" ? (
+        <FestiveBanner
+          answered={Boolean(me?.quickAnswers?.some((entry) => entry.questionId === FESTIVE_QUESTION.id))}
+          onAddPlan={() => navigation.navigate("EditProfile")}
+        />
+      ) : null}
 
       <YStack testID="discover-modes" paddingBottom="$2">
         <ModeSwitch mode={mode} onChange={changeMode} duoBadge={!duosSeen && !duo.duo} />

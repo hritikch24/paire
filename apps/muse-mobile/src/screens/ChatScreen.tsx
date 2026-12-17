@@ -19,6 +19,7 @@ import { SecondaryButton } from "../components/MuseButton";
 import { LoadingView } from "../components/States";
 import { showToast } from "../components/Toast";
 import { features } from "../config/features";
+import { FESTIVE_QUESTION, festiveIcebreakers } from "../data/festive";
 import { getDailyPrompt } from "../data/musePrompts";
 import { rapidQuestionMap } from "../data/rapidQuestions";
 import { useChatAccess } from "../hooks/useChatAccess";
@@ -446,6 +447,15 @@ export function ChatScreen() {
     return [...fromAnswers, getDailyPrompt()];
   }, [otherProfile?.quickAnswers]);
 
+  // Christmas & New Year (browser app, 20 Dec – 2 Jan IST): two written openers, never sent automatically.
+  const festiveLines = useMemo(
+    () =>
+      Platform.OS === "web" && !group
+        ? festiveIcebreakers(matchId, otherProfile?.quickAnswers?.find((entry) => entry.questionId === FESTIVE_QUESTION.id)?.answer)
+        : [],
+    [group, matchId, otherProfile?.quickAnswers]
+  );
+
   const otherReadAt = match?.lastReadAt[otherUid] ?? 0;
   const newestMine = messages.find((message) => message.senderId === uid);
   const seenBy = (message: ChatMessage) =>
@@ -728,6 +738,9 @@ export function ChatScreen() {
                         loading={openers.isFetching}
                         onPick={setText}
                       />
+                      {festiveLines.length ? (
+                        <AiSuggestions testID="chat-festive" title="Festive icebreakers" suggestions={festiveLines} onPick={setText} />
+                      ) : null}
                     </>
                   )}
                   <XStack gap="$2" alignItems="center" marginTop="$3" paddingHorizontal="$3">
