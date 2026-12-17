@@ -7,10 +7,12 @@ Written 17 Dec 2026 on branch `xmas-2026`. Owner request: "new stuff in Paire li
 - **Web only** (`CLAUDE.md`): website `apps/web/`, browser app `apps/muse-mobile/src/` behind `Platform.OS === "web"`. No native, store billing or native E2E changes.
 - **No live money changes.** No change to prices, Razorpay/KraftAI plans, Firestore rules, IAM, Cloud Functions, Functions billing or runtime switches. Any discount is an owner decision (section 5).
 - **Truthful copy** (`SEO-MAINTENANCE.md`, `ROADMAP.md`): no user counts, testimonials, "X people nearby", fake urgency or event claims. Paire does not host or organise meetups.
-- **Timing.** The owner is reachable until 19 Dec; the season starts 20 Dec. So everything is **date-gated in code**: deploy once before 20 Dec and it switches itself on (20 Dec) and off (after 2 Jan) with nobody touching it.
+- **Timing.** The season starts 20 Dec. So everything is **date-gated in code**: deploy once before 20 Dec and it switches itself on (20 Dec) and off (after 2 Jan) with nobody touching it.
 - **Season window:** **Sun 20 Dec 2026 – Sat 2 Jan 2027, India time, inclusive.** Christmas is Fri 25 Dec; New Year's Eve is Thu 31 Dec. Copy leads with Christmas until 25 Dec and with the New Year from 26 Dec.
 
 ## 2. What exists today (read from the code)
+
+Read before the 27 Nov discovery release was merged; since then Discover no longer shows the member-offer banner and new web orders use the fixed catalogue (`config/fixed-catalog.ts`). The `config/` files, not this table, are the source of truth for prices.
 
 | Area | Today | Where |
 |---|---|---|
@@ -69,7 +71,7 @@ Priority order. F1–F4 are **BUILD** (client/content only). F5–F6 need backen
 
 A Diwali-style opt-in edition: pick days and simple public plans, Discover chip filters to people in the same area with an overlapping day and plan, opt-out anytime.
 
-- **Why not now:** needs `getDiscoverFeed` changes, new settings fields and Firestore rules, notifications, integration/rules tests and a Functions + rules deploy, all before 19 Dec while the owner is reachable. F3 delivers most of the value (visible shared plans) with zero backend risk.
+- **Why not now:** needs `getDiscoverFeed` changes, new settings fields and Firestore rules, notifications, integration/rules tests and a Functions + rules deploy, all before the season starts. F3 delivers most of the value (visible shared plans) with zero backend risk.
 - **If the owner wants it for New Year:** reuse the Diwali code paths (`lib/diwali.ts`, `DiwaliTogether.web.tsx`, card maker) with a `newyear-2026` season, 27 Dec – 2 Jan. Rough effort: 1.5–2 days including emulator tests. Needs owner OK for the rules and Functions deploy.
 
 ### F6. Festive Plus offer (OWNER DECISION, not built)
@@ -89,7 +91,7 @@ export const FESTIVE_OFFER = { id: "festive-2026", startsAt: "2026-12-20T00:00+0
 |---|---|---|---|---|
 | A. Festive wording only | The existing 50% member offer gets holiday copy while the season is open | Unchanged: month ₹285, annual ₹1,499, lifetime ₹3,212.15 | None (copy only) | **Recommended**: zero pricing risk over the holidays |
 | B. One more festive offer | Members whose 7-day offer already expired get one new 7-day 50% offer during the season (today expired offers never return) | Same 50% totals as A | `getLaunchOffer` respawn rule + new campaign id in KraftAI validation; Functions + KraftAI deploy | Only if the owner wants a re-engagement push, and only if deployed by 19 Dec |
-| C. Deeper festive discount | New 60% tier for the season | month ₹228, annual ₹1,199.20, lifetime ₹2,569.72 (integer paise) | New tier in all three contract copies, KraftAI + Functions deploy, new price version | Not recommended during the owner's offline window |
+| C. Deeper festive discount | New 60% tier for the season | month ₹228, annual ₹1,199.20, lifetime ₹2,569.72 (integer paise) | New tier in all three contract copies, KraftAI + Functions deploy, new price version | Not recommended over the holidays |
 
 Copy rules for any option: total price shown, no fake countdown, no "only X left", no auto-renewal, payment never guarantees a match.
 

@@ -12,7 +12,7 @@ export type RapidQuestion = {
  * season is open (checked when the app loads). It comes first so it shows on profiles. Afterwards
  * every reader skips its id, and the answer drops out the next time the member saves their profile.
  */
-const seasonalQuestions: RapidQuestion[] = Platform.OS === "web" && festiveOpen() ? [FESTIVE_QUESTION] : [];
+const seasonalQuestions: RapidQuestion[] = Platform?.OS === "web" && festiveOpen() ? [FESTIVE_QUESTION] : [];
 
 export const rapidQuestions: RapidQuestion[] = [
   ...seasonalQuestions,
