@@ -1,6 +1,6 @@
 /* Shared styles for Paire Lab tool pages (dating-bio, conversation-cards, date-ideas). */
 .studio{padding-top:40px;padding-bottom:80px}
-#results-title:focus,#deck-title:focus{outline:none}
+#results-title:focus,#deck-title:focus,#result-title:focus{outline:none}
 .studio-intro{max-width:720px;margin:0 auto 24px}
 .studio h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-2px;margin:8px 0 12px}
 .studio h1 em{font-style:normal;color:var(--rose)}
@@ -51,3 +51,4 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;margin-bottom
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:inline-flex;align-items:center;gap:8px;font-weight:400;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:99px;background:var(--paper);cursor:pointer;min-height:44px;box-sizing:border-box}
 .chips input{width:auto;margin:0;accent-color:var(--rose)}.chips label:has(input:checked){border-color:var(--rose);background:#f8e4ea}
 .chips input:focus-visible{outline:3px solid #a4375466}
+#vouch-form>input{margin-bottom:16px}#vouch-form #line{min-height:84px}#line-count{margin-top:6px}.chips label:has(input:disabled){opacity:.45;cursor:not-allowed}

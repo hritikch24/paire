@@ -2,6 +2,15 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-18 · batch 7: Vouch for a friend (Paire Lab 05)
+
+- `/vouch/`: pick how you know a friend and up to three qualities, then add one optional sentence. The page writes a line the friend can put on their own dating profile ("My college friend says I'm…"). You send it to them; they decide.
+- Built in the browser. Nothing is stored or posted, and no profile is made for anyone. Contact details in the sentence are refused, using the bio checker's check.
+- Share link `/vouch/?utm_source=vouch_share`.
+- Events: `vouch_created`, `vouch_copied`, `vouch_shared`, `vouch_app_opened`.
+- Also: share image, sitemap, llms.txt, homepage Lab line, dashboard cards, and a campaign tool option.
+- This is the consent-based first step of "friend-powered matchmaking" (PROMPT 1 tool 5). The in-app version would extend Duos; see PRODUCT_REQUESTS #9.
+
 ## 2026-12-18 · batch 6: Date Duet attribution and next steps
 
 - Shared Duet links now carry `?utm_source=duet_invite` (your side) or `duet_result` (the compared blueprint). Visits from shared Duets show on Metrics as "Link tag: duet_invite" and "Link tag: duet_result". The choices stay in the `#d=` fragment, which is never sent.

@@ -53,5 +53,6 @@ export const SITE_PAGES: readonly string[] = [
   "pricing/",
   "trust/",
   "verification/",
+  "vouch/",
   "wedding/"
 ];

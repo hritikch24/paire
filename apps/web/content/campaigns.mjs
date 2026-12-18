@@ -25,7 +25,8 @@ export const TOOLS = {
   "vibe-quiz": { path: "/vibe-quiz/", cta: "Take the vibe quiz", image: "/vibe-quiz/og.png" },
   "dating-bio": { path: "/dating-bio/", cta: "Check my bio", image: "/dating-bio/og.png" },
   "conversation-cards": { path: "/conversation-cards/", cta: "Open the conversation cards", image: "/conversation-cards/og.png" },
-  "date-ideas": { path: "/date-ideas/", cta: "Get first-date ideas", image: "/date-ideas/og.png" }
+  "date-ideas": { path: "/date-ideas/", cta: "Get first-date ideas", image: "/date-ideas/og.png" },
+  vouch: { path: "/vouch/", cta: "Vouch for a friend", image: "/vouch/og.png" }
 };
 
 /** Only features that are live, worded as in docs/growth/PRODUCT_FACTS.md. */

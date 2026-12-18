@@ -48,6 +48,11 @@ const CONTACT = [
   [/\b(upi|paytm|gpay|google pay|phonepe)\b/i, "payment details"]
 ];
 
+/** Contact or payment details found in the text, as plain labels ("a phone number"). */
+export function contactWarnings(text) {
+  return CONTACT.filter(([pattern]) => pattern.test(String(text ?? ""))).map(([, label]) => label);
+}
+
 const EMOJI = /\p{Extended_Pictographic}/gu;
 
 /** Words, ignoring emoji and punctuation. */
@@ -127,7 +132,7 @@ export function checkBio(input) {
     }
   ];
 
-  const warnings = CONTACT.filter(([pattern]) => pattern.test(text)).map(([, label]) => label);
+  const warnings = contactWarnings(text);
   const done = text ? checks.filter((check) => check.ok).length : 0;
   return {
     words,
