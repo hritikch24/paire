@@ -49,7 +49,7 @@ Source is the evidence. Where a row says "assumption", nobody has re-checked it 
 | Garba Nights page | INACTIVE (assumption) | Navratri season over; the page is still built | `apps/web/scripts/build.mjs` |
 | First-party visit counts and owner Metrics | LIVE | Cookieless counts; owner page at /metrics | `firebase/functions/src/metrics.ts` |
 | Per-page counts for all site pages, tool step counts | LIVE | Functions deployed 18 Dec | `docs/web-changes.md` |
-| Vouch for a friend (Paire Lab 05) | LIVE after batch 7 deploy | Consent-based, nothing stored | `apps/web/site/vouch/` |
+| Vouch for a friend (Paire Lab 05) | LIVE | Consent-based, nothing stored | `apps/web/site/vouch/` |
 | North star and growth funnel on Metrics | LIVE | Counts only, minimum cohort 20 | `firebase/functions/src/lib/growthMetrics.ts` |
 | Campaign landing pages (/c/<slug>/) | LIVE | Data-driven, validated, noindex; see CAMPAIGN_CONTRACT.md | `apps/web/content/campaigns.mjs` |
 | Meta Pixel | INACTIVE unless configured | Only when `PAIRE_META_PIXEL_ID` is set | `apps/web/scripts/build.mjs` |
