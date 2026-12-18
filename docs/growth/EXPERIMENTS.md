@@ -20,3 +20,21 @@ None is running. Each needs owner approval before it is switched on. No experime
 
 - Compare app clicks from /dating-bio/ ("Find your Paire") and /vibe-quiz/ ("Find your … on Paire") using the new `*_app_opened` counts against tool completions over 4 weeks.
 - Observation only. Change wording only after reading the counts.
+
+## E3: replies unlock for the person written to (proposed; needs owner approval, changes monetization)
+
+- **Problem:** on 18 Dec, 11 of 11 active member-to-member chats were one-way, and the north star was 0.
+- **Hypothesis:** if a member who receives a message from a paying member can reply in that one chat without paying, two-way conversations rise. Paying members get answers, which makes Plus worth more. Revenue per payer holds or rises.
+- **Variant:** behind a server flag (off by default), the receiving side may send replies in that match only, for 7 days after the first paid message.
+- **No price change:** prices, plans and the Razorpay → KraftAI → paire.in flow stay exactly as they are.
+- **Primary metric:** weekly members in two-way conversations.
+- **Guardrails:**
+  - new Plus and Unlimited Chat purchases (7 and 28 days);
+  - refunds;
+  - safety reports per 100 conversations;
+  - blocks.
+- **Sample:** all eligible matches for 2 weeks, compared with the 2 weeks before (too few members for a split test with power). Rates are shown only above 20 people.
+- **Stop:** purchases drop more than 30% week on week, or reports per 100 conversations double.
+- **Rollback:** turn the flag off. Replies already sent stay; new free replies stop.
+- **Needs:** the owner's approval; `docs/presence-and-paid-chat.md` and `firestore.rules` `maySend()` reviewed first; emulator tests.
+

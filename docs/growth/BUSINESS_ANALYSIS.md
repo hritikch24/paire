@@ -9,6 +9,38 @@ Each line is labelled: **Fact** (checked, with source), **Assumption** (reasoned
 - **Fact:** running costs are held near zero. Paid AI is off (`MUSE_PAID_AI_ENABLED=false`), with built-in rule-based fallbacks (`docs/firebase-cost-controls.md`).
 - **Assumption:** the main tension is that two matched people can only talk if both have paid. A match where only one person pays can stall. Quantify it from Metrics before changing anything (see `EXPERIMENTS.md` E1).
 
+## 1a. First measurement of the north star (18 Dec 2026, live Metrics)
+
+**Facts** (from `getMetrics` growth block, test, staff and outreach accounts left out):
+
+| Measure | Value |
+|---|---|
+| Weekly members in two-way conversations (north star) | **0** |
+| Member-to-member chats active in 7 days | 12 |
+| …with messages | 11 |
+| …where only one side has ever written | 11 |
+| Matches between members | 11 in 7 days, 49 in 30 days |
+| Median time from joining to first match | 14.2 h (36 members) |
+| New members who sent any message (30 days) | 4 |
+| Active members | DAU 7 · WAU 77 · MAU 351 |
+| New accounts (30 days) | 373 |
+| …started a profile | 302 (81%) |
+| …finished it | 298 (98.7% of starters) |
+| Back 1+ / 7+ / 30+ days after joining | 12.2% / 4% / 1.9% |
+| Active members with no city set | 291 of 351 |
+| Paying members (all time) | 88 |
+| Refunded orders | 1 |
+| Safety reports in 30 days | 1 |
+
+**What it suggests (inference):**
+- Members do match, quickly.
+- Conversations almost never become two-way. Messaging needs Plus or Unlimited Chat on each sender's side, so most people who receive a first message can't answer it.
+- Retention is very low, which fits that.
+
+The biggest lever for the north star is letting the person who receives a message reply. This changes monetization, so it's a proposal for the owner (PRODUCT_REQUESTS #7, EXPERIMENTS E3), not something built.
+
+**Second finding:** most active members have no city set (city is optional), so local density can't be measured or marketed. An optional city step in onboarding is proposed (PRODUCT_REQUESTS #8).
+
 ## 2. Growth problems, in order
 
 1. **Liquidity in one region (assumption).** A dating app needs enough active people near each other. The registry targets Delhi NCR, and the site also has 11 city pages and an Indians-abroad hub. Spreading effort thin delays density anywhere.
@@ -16,7 +48,7 @@ Each line is labelled: **Fact** (checked, with source), **Assumption** (reasoned
 2. **Measurement blind spot (fact, fixed on this branch).** 50 content pages were counted as "other", so nobody could tell which guides or cities brought visitors. After deploy, the dashboard shows the top 25 pages by name.
 3. **Top-of-funnel tools (fact).** Date Duet and the vibe quiz bring people in without sign-up. The bio checker adds a third tool aimed at a search intent people actually have ("dating bio examples").
 4. **Trust (fact).** The free privacy controls are strong and real. Marketing should lead with them, inside the limits in `PRODUCT_FACTS.md`.
-5. **Retention (unknown).** Return counts exist on Metrics. There is no evidence here either way.
+5. **Retention and two-way chat (fact, measured 18 Dec).** Only 12.2% are active again 1+ day after joining and 4% after 7+ days. No member-to-member chat this week became two-way (§1a). This is now the top problem.
 
 ## 3. SEO
 
