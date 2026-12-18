@@ -2,6 +2,20 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-18 · batch 4: north star and growth funnel on Metrics
+
+- New sections on Metrics:
+  - north star (weekly members in two-way conversations);
+  - DAU/WAU/MAU;
+  - 30-day sign-up → profile funnel;
+  - member-to-member matches;
+  - median time to first match and to a two-way chat;
+  - D1/D7/D30 retention;
+  - members by city;
+  - paying members and refunds;
+  - safety report counts.
+- Counts and timestamps only: no message text is read. Every rate, median and city needs at least 20 people, and test, staff and outreach accounts are left out. See `ANALYTICS_EVENTS.md`.
+
 ## 2026-12-18 · batch 3: campaign landing infrastructure
 
 - Campaign pages at `/c/<slug>/` built from `apps/web/content/campaigns.mjs`. Validation rejects unknown tools, features or cities, bad dates, links or markup in copy, and banned claims. Pages are noindex and kept out of the sitemap, with date-gated notices and the link tag added to page views. Events: `campaign_cta_clicked`, `campaign_app_opened`; one Metrics page key, `campaign`.

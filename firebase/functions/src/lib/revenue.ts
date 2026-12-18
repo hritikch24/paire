@@ -58,6 +58,13 @@ export function recognizedPayments(orders: RevenueOrder[], receipts: ManualRecei
   return result;
 }
 
+/** Distinct paying members (no test or support accounts) and refunded or charged-back orders. */
+export function customerCounts(orders: RevenueOrder[], receipts: ManualReceipt[], excluded: ReadonlySet<string>) {
+  const paying = new Set(recognizedPayments(orders, receipts).flatMap(payment => payment.uid && !excluded.has(payment.uid) && !payment.uid.startsWith("support_") ? [payment.uid] : []));
+  const refunded = orders.filter(order => order.mode !== "test" && order.currency === "INR" && validAmount(order.amountPaise) && ["refunded", "chargeback"].includes(String(order.status)));
+  return { payingMembers: paying.size, refundedOrders: refunded.length, refundedRupees: refunded.reduce((sum, order) => sum + (order.amountPaise as number), 0) / 100 };
+}
+
 /** Count money received, not entitlement duration. */
 export function summarizeRevenue(orders: RevenueOrder[], receipts: ManualReceipt[]) {
   const totals = { plus: { orders: 0, paise: 0, manualOrders: 0, manualPaise: 0 }, chat: { orders: 0, paise: 0, manualOrders: 0, manualPaise: 0 } };

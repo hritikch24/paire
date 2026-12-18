@@ -38,6 +38,33 @@ Body `{ p: "/tool/", e: "event" }`. Each event is sent at most once per page loa
 
 Storage: `metricsDays/{day}_{shard}.tools.{page}.{event}` (new), and the existing `dateDuet.{event}`. `getMetrics` returns 7-day totals as `tools` and `dateDuet`.
 
+## Business events (server-side, on Metrics)
+
+These are worked out on the server from data Paire already stores, when the owner opens Metrics. There are no new writes and no client events, so the numbers can't be faked from a browser. Code: `firebase/functions/src/metrics.ts` (`readGrowth`) and `src/lib/growthMetrics.ts`. Reused for 15 minutes.
+
+**North star:** members who sent a message in the last 7 days in a conversation where another participant has also written (ever).
+- Message reads are projected to `senderId` and `createdAt`, so message text never reaches the code.
+- "Has the other person ever written" is a count query.
+- Up to 400 conversations active in the last 7 days are checked; the result says `capped` if there were more.
+
+| Prompt event | How it's measured |
+|---|---|
+| signup_started / signup_completed | Firebase Auth accounts created (30 days) |
+| profile_started / profile_completed | `users` doc created / `onboardingComplete` (30-day cohort) |
+| mutual_match_created | `matches` created (7 and 30 days), member-to-member only |
+| first_message_sent / reciprocal_conversation_started | first two distinct senders in a match's first 12 messages (sender and time only); median time from joining |
+| payment_completed / payment_refunded | distinct paying members and refunded or charged-back orders (`src/lib/revenue.ts`, all time) |
+| active members | DAU / WAU / MAU from `lastActiveAt` |
+| retention D1/D7/D30 | of members who joined long enough ago, the share active at least 1/7/30 days after joining |
+| city density | self-declared city of members active in 30 days |
+| safety | reports filed in 7 and 30 days (counts only) |
+
+**Not measured yet:** first_like_sent, first_note_sent and checkout_started need server-side counters in the like and checkout paths. Proposed in `PRODUCT_REQUESTS.md`, not built.
+
+**Privacy rules:**
+- Every rate, median and city needs at least 20 people (`MIN_COHORT`); smaller groups show "—" or "Smaller cities (grouped)".
+- Left out: test, staff, disabled and support accounts, plus the two outreach accounts (matched by SHA-256 hash, so no raw ids are in the code).
+
 ## Never collect
 
 Message contents, photos, exact location, quiz answers or results, bio text, names, emails, phone numbers, URL fragments, passwords or tokens. Adding an event means editing `TOOL_EVENTS` in `firebase/functions/src/lib/metrics.ts` and this table, and deploying functions.

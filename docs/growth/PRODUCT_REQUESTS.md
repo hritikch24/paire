@@ -8,3 +8,12 @@
 | 4 | ~~Deploy `labs-dec-2026`~~ | Approved by the owner 18 Dec; deployed in batches (see `STATE.md`) | — | Done |
 | 5 | ~~Update /features/ Diwali line~~ | Done in batch 2 | — | Done |
 | 6 | Search Console access for the agent, or weekly exports | Measure the tool pages | — | Read-only |
+
+## 6. Server-side counters for first like, first note and checkout started (open)
+
+- **Why:** the growth funnel on Metrics can't show these steps from stored data alone.
+- **Proposal:** in `swipe`/`acceptLike` and the checkout-creation functions, increment a daily counter doc (`growthDays/{day}`) with `firstLike`, `firstNote` and `checkoutStarted`. The "first" flags would be set once per member.
+- **Cost:** one extra write per event, inside the free tier at current volume.
+- **Needs:** a change to the like and checkout paths. The checkout path must not change the Razorpay → KraftAI → paire.in flow.
+- **Status:** not built; for the owner to approve.
+

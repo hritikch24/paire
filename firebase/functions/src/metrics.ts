@@ -4,6 +4,7 @@ import { adminAuth, db } from "./admin";
 import { REGION } from "./config";
 import { DUET_EVENTS, deviceKey, istDay, isBot, METRICS_SHARDS, pageKey, sourceKey, TOOL_EVENTS, toolEvent } from "./lib/metrics";
 import { readRevenueMetrics } from "./revenue";
+import { cityDensity, firstReciprocalAt, isAutomated, medianHours, MIN_COHORT, retention, share, Thread, weeklyReciprocal } from "./lib/growthMetrics";
 
 /**
  * Page views from www.paire.in (sent through the site's own /v/ address). Counts
@@ -99,6 +100,7 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
   const returning = { signIns24h: 0, signIns7d: 0, active24h: 0, active7d: 0 };
   const accounts = { total: 0, google: 0, email: 0, emailConfirmed: 0, signedInToday: 0, signedIn7d: 0, new7d: 0 };
   type Person = { uid: string; at: number; via: "Google" | "Email"; authName?: string };
+  const joined = new Map<string, number>();
   const newPeople: Person[] = [], seenPeople: Person[] = [];
   let pageToken: string | undefined;
   let pagesRead = 0;
@@ -120,6 +122,7 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
       }
       const person = { uid: user.uid, via: user.providerData.some((provider) => provider.providerId === "google.com") ? "Google" as const : "Email" as const, authName: user.displayName };
       if (now - created < 7 * dayMs) newPeople.push({ ...person, at: created });
+      if (now - created < 30 * dayMs && !excludedReturnUids.has(user.uid)) joined.set(user.uid, created);
       if (now - seen < dayMs) seenPeople.push({ ...person, at: seen });
       if (now - seen < dayMs) accounts.signedInToday++;
       if (now - seen < 7 * dayMs) accounts.signedIn7d++;
@@ -173,6 +176,7 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
     }
   }
   const revenue = await readRevenueMetrics(now, testUids);
+  const growth = await growthFor(now, excludedReturnUids, joined);
   const [matches, matches24h, messages, swipes] = await Promise.all([
     count(db.collection("matches")),
     count(db.collection("matches").where("createdAt", ">=", Timestamp.fromMillis(since(dayMs)))),
@@ -215,6 +219,106 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
     },
     activity: { matches, matches24h, messages, swipes },
     ...revenue,
+    growth,
     testAccounts: testUids.size
+  };
+}
+
+/**
+ * Growth aggregates (north star, active members, funnel, retention, timing, city
+ * density, safety). Counts and timestamps only: message reads are projected to
+ * senderId and createdAt, so no message text reaches this code. Rates and medians
+ * need MIN_COHORT people. Test, support, moderator, disabled and the two outreach
+ * accounts are left out. Reused for 15 minutes to keep Firestore reads low.
+ */
+let growthCache: { at: number; value: Promise<Record<string, unknown>> } | undefined;
+function growthFor(now: number, excluded: ReadonlySet<string>, joined: Map<string, number>): Promise<Record<string, unknown>> {
+  if (!growthCache || now - growthCache.at > 15 * 60_000) {
+    const value = readGrowth(now, excluded, joined).catch((error) => {
+      if (growthCache?.value === value) growthCache = undefined;
+      console.error("growth metrics failed", error instanceof Error ? error.message : "unknown");
+      return { error: "unavailable" } as Record<string, unknown>;
+    });
+    growthCache = { at: now, value };
+  }
+  return growthCache.value;
+}
+
+async function readGrowth(now: number, excluded: ReadonlySet<string>, joined: Map<string, number>): Promise<Record<string, unknown>> {
+  const DAY = 86_400_000;
+  const skip = (uid: string) => excluded.has(uid) || uid.startsWith("support_") || isAutomated(uid);
+  const users = db.collection("users");
+  const [activeSnap, recentSnap, matchSnap, liveSnap, reports7d, reports30d] = await Promise.all([
+    users.where("lastActiveAt", ">=", now - 30 * DAY).select("lastActiveAt", "city").get(),
+    users.where("createdAt", ">=", now - 60 * DAY).select("createdAt", "lastActiveAt", "onboardingComplete").get(),
+    db.collection("matches").where("createdAt", ">=", Timestamp.fromMillis(now - 30 * DAY)).select("participants", "createdAt").get(),
+    db.collection("matches").where("lastActivityAt", ">=", Timestamp.fromMillis(now - 7 * DAY)).select("participants").limit(400).get(),
+    count(db.collection("reports").where("createdAt", ">=", Timestamp.fromMillis(now - 7 * DAY))),
+    count(db.collection("reports").where("createdAt", ">=", Timestamp.fromMillis(now - 30 * DAY)))
+  ]);
+
+  // Active members and their self-declared cities
+  const active = activeSnap.docs.filter((doc) => !skip(doc.id));
+  const lastActive = (doc: DocumentSnapshot) => Number(doc.get("lastActiveAt")) || 0;
+  const dau = active.filter((doc) => lastActive(doc) >= now - DAY).length;
+  const wau = active.filter((doc) => lastActive(doc) >= now - 7 * DAY).length;
+
+  // Sign-up funnel (last 30 days) and retention (members who joined 2-60 days ago)
+  const recent = recentSnap.docs.filter((doc) => !skip(doc.id)).map((doc) => ({ uid: doc.id, createdAt: Number(doc.get("createdAt")) || 0, lastActiveAt: Number(doc.get("lastActiveAt")) || 0, complete: doc.get("onboardingComplete") === true }));
+  const started30 = recent.filter((m) => m.createdAt >= now - 30 * DAY);
+  const completed30 = started30.filter((m) => m.complete).length;
+  const accounts30 = joined.size;
+
+  // Matches between real members (no automated or test accounts)
+  const millis = (value: unknown) => (value instanceof Timestamp ? value.toMillis() : Number(value) || 0);
+  const human = matchSnap.docs.map((doc) => ({ id: doc.id, participants: (doc.get("participants") as string[] | undefined) ?? [], at: millis(doc.get("createdAt")) })).filter((m) => m.participants.length >= 2 && !m.participants.some(skip));
+  const firstMatch = new Map<string, number>();
+  for (const m of human) for (const uid of m.participants) if (joined.has(uid)) firstMatch.set(uid, Math.min(firstMatch.get(uid) ?? Infinity, m.at));
+  const toFirstMatch = [...firstMatch].map(([uid, at]) => at - (joined.get(uid) as number));
+
+  // When new members' conversations became two-way (first 12 messages, sender and time only)
+  const newMemberMatches = human.filter((m) => m.participants.some((uid) => joined.has(uid))).slice(0, 300);
+  const firstReciprocal = new Map<string, number>();
+  await Promise.all(newMemberMatches.map(async (m) => {
+    const snap = await db.collection(`matches/${m.id}/messages`).orderBy("createdAt").limit(12).select("senderId", "createdAt").get();
+    const at = firstReciprocalAt(snap.docs.map((doc) => ({ senderId: String(doc.get("senderId")), at: millis(doc.get("createdAt")) })));
+    if (at !== null) for (const uid of m.participants) if (joined.has(uid)) firstReciprocal.set(uid, Math.min(firstReciprocal.get(uid) ?? Infinity, at));
+  }));
+  const toFirstReciprocal = [...firstReciprocal].map(([uid, at]) => at - (joined.get(uid) as number));
+
+  // North star: weekly members in two-way human conversations (who wrote, never what)
+  const threads: Thread[] = [];
+  await Promise.all(liveSnap.docs.map(async (doc) => {
+    const participants = (doc.get("participants") as string[] | undefined) ?? [];
+    if (participants.length < 2 || participants.some(skip)) return;
+    const messages = db.collection(`matches/${doc.id}/messages`);
+    const week = await messages.where("createdAt", ">=", Timestamp.fromMillis(now - 7 * DAY)).select("senderId").limit(300).get();
+    const recentSenders = [...new Set(week.docs.map((m) => String(m.get("senderId"))))];
+    if (!recentSenders.length) return;
+    const everSenders = [...recentSenders];
+    for (const uid of participants) {
+      if (everSenders.includes(uid)) continue;
+      if (await count(messages.where("senderId", "==", uid).limit(1))) everSenders.push(uid);
+    }
+    threads.push({ participants, recentSenders, everSenders });
+  }));
+  const northStar = weeklyReciprocal(threads, skip);
+
+  return {
+    minCohort: MIN_COHORT,
+    northStar: { ...northStar, activeThreads: liveSnap.size, capped: liveSnap.size >= 400 },
+    active: { dau, wau, mau: active.length },
+    funnel30: {
+      accounts: accounts30,
+      profilesStarted: started30.length,
+      profilesCompleted: completed30,
+      startRate: share(started30.length, accounts30),
+      completionRate: share(completed30, started30.length)
+    },
+    retention: { d1: retention(recent, now, 1), d7: retention(recent, now, 7), d30: retention(recent, now, 30) },
+    matches: { human30d: human.length, human7d: human.filter((m) => m.at >= now - 7 * DAY).length },
+    timing: { firstMatch: medianHours(toFirstMatch), firstReciprocal: medianHours(toFirstReciprocal), checkedMatches: newMemberMatches.length },
+    cities: cityDensity(active.map((doc) => doc.get("city"))),
+    safety: { reports7d, reports30d }
   };
 }

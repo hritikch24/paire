@@ -1,5 +1,5 @@
 import { db } from "./admin";
-import { summarizeRevenue, recognizedPayments, recentPremiumPayments, summarizeRecentPremium } from "./lib/revenue";
+import { customerCounts, summarizeRevenue, recognizedPayments, recentPremiumPayments, summarizeRecentPremium } from "./lib/revenue";
 
 /** One consistent snapshot avoids double counting during concurrent gateway reconciliation. */
 export async function readRevenueSnapshot() {
@@ -21,5 +21,5 @@ export async function readRevenue() {
 export async function readRevenueMetrics(now: number, excluded: Set<string>) {
   const { orders, receipts } = await readRevenueSnapshot();
   const recent = recentPremiumPayments(recognizedPayments(orders, receipts), now, excluded);
-  return { ...summarizeRevenue(orders, receipts), premium24h: summarizeRecentPremium(recent, now) };
+  return { ...summarizeRevenue(orders, receipts), premium24h: summarizeRecentPremium(recent, now), customers: customerCounts(orders, receipts, excluded) };
 }

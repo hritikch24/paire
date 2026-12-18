@@ -7,7 +7,8 @@ Last updated: 18 Dec 2026, Claude (PROMPT 1 session 1).
 - Branch **`labs-dec-2026`** in `~/Projects/muse`. Each batch is fast-forwarded to `main` after tests.
 - **Batch 1 (live 18 Dec):** /dating-bio/, vibe quiz counts, named page metrics, free tools on Metrics, docs. Functions `trackVisit` and `getMetrics` deployed; `main` at `5e6e714` deployed by Vercel.
 - **Batch 2 (live 18 Dec):** /conversation-cards/, /date-ideas/, share images, /features/ fix (`main` `19174cd`; functions redeployed; IndexNow 200 for 63 URLs).
-- **Batch 3 (deploying 18 Dec):** campaign pages `/c/<slug>/` from `apps/web/content/campaigns.mjs` (see `CAMPAIGN_CONTRACT.md`).
+- **Batch 3 (live 18 Dec, `main` `d1f7747`):** campaign pages `/c/fix-your-bio/` and `/c/winter-first-dates-delhi/` from `apps/web/content/campaigns.mjs` (see `CAMPAIGN_CONTRACT.md`).
+- **Batch 4 (deploying 18 Dec):** north star and growth funnel on Metrics (`getMetrics` only; see `ANALYTICS_EVENTS.md`).
 - Handoff docs: `docs/growth/` (start with `MARKETING_HANDOFF.md` and `PRIORITIZED_BACKLOG.md`).
 
 ## How to deploy a batch (owner approved on 18 Dec)
@@ -34,4 +35,4 @@ See `PRODUCT_REQUESTS.md`: #1 Metrics exposure, #2 outreach automation. (#4 depl
 
 ## Next up
 
-North-star and funnel aggregates on Metrics (counts only, minimum cohort sizes), then Paire Weekend and friend matchmaking via Duos (`PRIORITIZED_BACKLOG.md`).
+Server-side counters for first like, first note and checkout started (PRODUCT_REQUESTS #6). Then Paire Weekend, friend matchmaking via Duos and the onboarding review (`PRIORITIZED_BACKLOG.md`).

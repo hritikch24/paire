@@ -56,6 +56,15 @@
     <p class="m-sub">Live numbers. Times and days are India time. The <span id="tests">12</span> shared test accounts are left out of people counts.</p>
     <p class="m-sub"><a href="/app/" style="color:#a43754;font-weight:600">Member admin →</a> Photos, details and payments for each member, women and men separately. Open the app, sign in with a moderator account, then go to Settings → Member admin (and Settings → UPI payments to confirm). Kept out of this page because it has no sign-in.</p>
 
+    <p class="m-section">NORTH STAR · LAST 7 DAYS</p>
+    <div class="m-grid" id="north-star"></div>
+    <p class="m-sub">Members who sent a message in the last 7 days in a conversation where the other person has also written. Counted from who sent and when, never what was written. Test, staff, disabled and the two outreach accounts are left out.</p>
+
+    <p class="m-section">GROWTH FUNNEL · LAST 30 DAYS</p>
+    <div class="m-grid" id="growth"></div>
+    <p class="m-sub">Rates and median times appear once at least <span id="min-cohort">20</span> people are in the group (“—” means too few). Retention: of members who joined long enough ago, the share active again at least 1, 7 or 30 days after joining. Times are medians from joining. Cities are self-declared, for members active in 30 days; cities under the minimum are grouped.</p>
+    <div class="m-panels"><div class="m-panel"><h3>Members by city (active in 30 days)</h3><ul class="m-list" id="cities"></ul></div></div>
+
     <p class="m-section">WEBSITE VISITS</p>
     <div class="m-grid" id="visits"></div>
 
@@ -150,6 +159,16 @@
       $("payment-note").textContent = `Sales include ₹${fmt((m.plus.manualRupees ?? 0) + (m.unlimitedChat?.manualRupees ?? 0))} in owner-confirmed receipts awaiting gateway confirmation. Complimentary passes and test payments are excluded. Refunds and chargebacks are excluded once recorded.`;
       cards("premium-24h", m.premium24h ? [[fmt(m.premium24h.buyers), "unique Premium buyers"], [fmt(m.premium24h.orders), "Premium purchases"], [`₹${fmt(m.premium24h.rupees)}`, "Premium revenue"], [fmt(m.premium24h.manualOrders), "owner-confirmed purchases"]] : [["—", "Recent purchases unavailable; refresh shortly"]]);
       cards("date-duet-funnel", m.dateDuet ? [[fmt(m.dateDuet.duet_started), "Duets started"], [fmt(m.dateDuet.duet_created), "invite links created"], [fmt(m.dateDuet.duet_shared), "share / copy actions"], [fmt(m.dateDuet.duet_compared), "blueprints compared"], [fmt(m.dateDuet.duet_downloaded), "story cards exported"], [fmt(m.dateDuet.duet_app_opened), "app-link clicks"]] : [["—", "Duet activity unavailable"]]);
+      const g = m.growth, pct = (v) => v === null || v === undefined ? "—" : `${v}%`, hrs = (t) => t?.hours === null || t?.hours === undefined ? "—" : t.hours < 48 ? `${t.hours} h` : `${Math.round(t.hours / 2.4) / 10} days`;
+      if (g && !g.error) {
+        $("min-cohort").textContent = g.minCohort;
+        cards("north-star", [[fmt(g.northStar.members), "members in two-way conversations"], [fmt(g.northStar.conversations), "two-way conversations active"], [fmt(g.active.wau), "weekly active members"], [`${fmt(g.active.dau)} · ${fmt(g.active.mau)}`, "daily · monthly active"]]);
+        cards("growth", [[fmt(g.funnel30.accounts), "new accounts"], [`${fmt(g.funnel30.profilesStarted)} (${pct(g.funnel30.startRate)})`, "started a profile"], [`${fmt(g.funnel30.profilesCompleted)} (${pct(g.funnel30.completionRate)})`, "finished their profile"], [fmt(g.matches.human30d), "matches between members"], [hrs(g.timing.firstMatch), `median time to first match (${fmt(g.timing.firstMatch.count)})`], [hrs(g.timing.firstReciprocal), `median time to a two-way chat (${fmt(g.timing.firstReciprocal.count)})`], [pct(g.retention.d1.rate), `back after 1+ day (${fmt(g.retention.d1.eligible)})`], [pct(g.retention.d7.rate), `back after 7+ days (${fmt(g.retention.d7.eligible)})`], [pct(g.retention.d30.rate), `back after 30+ days (${fmt(g.retention.d30.eligible)})`], [fmt(m.customers?.payingMembers ?? 0), "paying members (all time)"], [fmt(m.customers?.refundedOrders ?? 0), "refunded orders (all time)"], [`${fmt(g.safety.reports7d)} · ${fmt(g.safety.reports30d)}`, "safety reports (7 · 30 days)"]]);
+        list("cities", [...g.cities.cities.map((c) => ({ name: c.city, count: c.members })), ...(g.cities.otherMembers ? [{ name: "Smaller cities (grouped)", count: g.cities.otherMembers }] : []), ...(g.cities.unknown ? [{ name: "No city given", count: g.cities.unknown }] : [])], (n) => n);
+      } else {
+        cards("north-star", [["—", "Growth numbers unavailable right now"]]);
+        cards("growth", [["—", "Try Refresh in a few minutes"]]);
+      }
       const tq = m.tools?.["vibe-quiz"], tb = m.tools?.["dating-bio"], tc = m.tools?.["conversation-cards"], ti = m.tools?.["date-ideas"];
       cards("tools-funnel", m.tools ? [[fmt(tq?.quiz_started ?? 0), "vibe quizzes started"], [fmt(tq?.quiz_completed ?? 0), "vibe quizzes finished"], [fmt(tq?.quiz_shared ?? 0), "quiz results shared"], [fmt(tq?.quiz_app_opened ?? 0), "quiz app-link clicks"], [fmt(tb?.bio_checked ?? 0), "bios checked"], [fmt((tb?.bio_example_copied ?? 0) + (tb?.bio_prompt_copied ?? 0)), "bio lines copied"], [fmt(tb?.bio_shared ?? 0), "bio checker shares"], [fmt(tb?.bio_app_opened ?? 0), "bio checker app-link clicks"], [fmt(tc?.cards_started ?? 0), "card decks opened"], [fmt(tc?.cards_completed ?? 0), "decks played to the end"], [fmt(tc?.cards_shared ?? 0), "card decks shared"], [fmt((tc?.cards_app_opened ?? 0) + (tc?.cards_duet_opened ?? 0)), "cards → app or Date Duet"], [fmt(ti?.ideas_generated ?? 0), "date-idea lists shown"], [fmt(ti?.ideas_copied ?? 0), "date-idea lists copied"], [fmt(ti?.ideas_shared ?? 0), "date-idea page shares"], [fmt((ti?.ideas_app_opened ?? 0) + (ti?.ideas_duet_opened ?? 0)), "ideas → app or Date Duet"], [fmt(m.tools?.campaign?.campaign_cta_clicked ?? 0), "campaign page → tool clicks"], [fmt(m.tools?.campaign?.campaign_app_opened ?? 0), "campaign page → app clicks"]] : [["—", "Tool activity unavailable"]]);
       cards("returning", [[fmt(m.returning?.active24h ?? 0), "returning members active, 24 hours"], [fmt(m.returning?.active7d ?? 0), "returning members active, 7 days"], [fmt(m.returning?.signIns24h ?? 0), "returning sign-ins, 24 hours"], [fmt(m.returning?.signIns7d ?? 0), "returning sign-ins, 7 days"]]);
