@@ -11,6 +11,12 @@ Body `{ p: "/path/", n: 1|0, r: referrer-host, s: utm_source? }` is sent by the 
 
 Keys use the path without the outer slashes, with "/" turned into "-" (`/compare/tinder/` → `compare-tinder`).
 
+## Link tags set by the site
+
+- `duet_invite` and `duet_result`: shared Date Duet links.
+- `cards_share`: shared conversation cards.
+- `c_…`: campaign pages.
+
 ## Tool steps
 
 Body `{ p: "/tool/", e: "event" }`. Each event is sent at most once per page load, and never by automated browsers (`navigator.webdriver`). Unknown page and event pairs get a 400 response and are not stored.

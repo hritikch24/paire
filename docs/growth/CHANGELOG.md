@@ -2,6 +2,11 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-18 · batch 6: Date Duet attribution and next steps
+
+- Shared Duet links now carry `?utm_source=duet_invite` (your side) or `duet_result` (the compared blueprint). Visits from shared Duets show on Metrics as "Link tag: duet_invite" and "Link tag: duet_result". The choices stay in the `#d=` fragment, which is never sent.
+- The compared result links to `/date-ideas/` and to `/conversation-cards/?deck=first-dates`, so the free tools lead into each other.
+
 ## 2026-12-18 · batch 5: optional city in onboarding
 
 - Onboarding's Basics step adds an optional "City (optional)" field. It's the same `city` profile field members could already set in Edit Profile.

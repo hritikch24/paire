@@ -10,6 +10,7 @@ Last updated: 18 Dec 2026, Claude (PROMPT 1 session 1).
 - **Batch 3 (live 18 Dec, `main` `d1f7747`):** campaign pages `/c/fix-your-bio/` and `/c/winter-first-dates-delhi/` from `apps/web/content/campaigns.mjs` (see `CAMPAIGN_CONTRACT.md`).
 - **Batch 4 (live 18 Dec, `main` `9024366`):** north star and growth funnel on Metrics (see `ANALYTICS_EVENTS.md`). **First reading:** north star 0, and 11 of 11 member chats are one-way. See `BUSINESS_ANALYSIS.md` §1a and owner decision #7 in `PRODUCT_REQUESTS.md`.
 - **Batch 5 (live 18 Dec, `main` `03f1016`):** optional city field on onboarding's Basics step (#8).
+- **Batch 6 (deploying 18 Dec):** Date Duet link tags and next-step links.
 - Handoff docs: `docs/growth/` (start with `MARKETING_HANDOFF.md` and `PRIORITIZED_BACKLOG.md`).
 
 ## How to deploy a batch (owner approved on 18 Dec)
