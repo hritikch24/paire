@@ -2,7 +2,7 @@ import { Pressable } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
 import { Icon, IconName } from './Icon';
 
-export type DiscoveryRoute = 'vibes' | 'metro' | 'events' | 'wedding';
+export type DiscoveryRoute = 'vibes' | 'metro' | 'weekend' | 'events' | 'wedding';
 const paths: {
   id: DiscoveryRoute;
   label: string;
@@ -11,6 +11,7 @@ const paths: {
 }[] = [
   { id: 'vibes', label: 'Vibe match', icon: 'sparkles-outline', color: 'primary' },
   { id: 'metro', label: 'Metro', icon: 'train-outline', color: 'superLike' },
+  { id: 'weekend', label: 'Weekend', icon: 'calendar-outline', color: 'primary' },
   { id: 'events', label: 'Events', icon: 'ticket-outline', color: 'like' },
   { id: 'wedding', label: 'Weddings', icon: 'flower-outline', color: 'warning' }
 ];

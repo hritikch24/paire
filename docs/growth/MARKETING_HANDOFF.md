@@ -6,6 +6,7 @@ For the marketing agent and anyone posting for Paire. Read this, then `PRODUCT_F
 
 - **Date Duet** (/date-duet/): co-design a first date by link. Free, no account.
 - **Dating vibe quiz** (/vibe-quiz/): playful and shareable. It's not a compatibility score.
+- **Paire Weekend** (paire.in/app/?explore=weekend): "Up for something this weekend? Pick what you'd enjoy and meet someone who picked the same." Say Paire introduces people and both choose. Never say Paire organises, hosts or guarantees meetups or dates, and never promise someone will be there. Adults 18+.
 - **Trust and privacy** (/trust/): the free women-first controls.
 - **Indians abroad** (/indians-abroad/): say plainly that Paire launched in India; nearby matches abroad aren't promised.
 - **Christmas & New Year** (20 Dec – 2 Jan IST): only what is on the homepage then. No price offers unless the owner announces one.

@@ -22,6 +22,7 @@ Source is the evidence. Where a row says "assumption", nobody has re-checked it 
 | Duos (double dates) | LIVE | Two friends match with another pair; four-person chat | `docs/product/duos-prd.md` (built 28 Sep), live /features/ |
 | Blind date mode | LIVE (assumption) | Chat-first mode | live /features/ text; `SwipeDeck.tsx` |
 | Discover shortcuts (Vibe match, Metro…) | LIVE | Labelled entry points, opt-in introductions | `docs/discovery-introductions-release.md` (27 Nov) |
+| Paire Weekend | LIVE | Opt-in weekend introductions by shared activity and city; shared activities only; no times or places; ends Monday | `/app/?explore=weekend`, `firebase/functions/src/introductions.ts`, `docs/discovery-introductions-release.md` |
 | Event rooms | LIVE | Released 27 Nov with 44 functions | `docs/event-rooms-release.md` |
 | Work Circles | LIVE | Self-declared work-sector badge, browser only | `docs/work-circles.md` |
 | Wedding Nods | LIVE | Private interest signals between guests at the same wedding | `docs/wedding-nods.md` |

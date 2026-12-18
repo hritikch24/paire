@@ -36,7 +36,7 @@ export type AppStackParamList = {
   };
   WorkCircles: undefined;
   WorkCircle: { circle: WorkSector };
-  ExploreDiscovery: {mode:"vibes"|"metro"|"events"};
+  ExploreDiscovery: {mode:"vibes"|"metro"|"weekend"|"events"};
   EventAdmin: undefined;
   EventRoom: { id: string };
   WeddingNods: undefined;

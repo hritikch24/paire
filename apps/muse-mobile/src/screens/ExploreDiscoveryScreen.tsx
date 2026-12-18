@@ -13,6 +13,18 @@ import { PrimaryButton, SecondaryButton } from '../components/MuseButton';
 import { Icon } from '../components/Icon';
 import { useWebScreenActive } from '../hooks/useWebScreenActive';
 import { useAuthStore } from '../store/authStore';
+import { ChipGroup } from '../components/Chip';
+import {
+  MAX_WEEKEND_PICKS,
+  WEEKEND_EMOJI,
+  WEEKEND_LABELS,
+  WEEKEND_NOTE,
+  WEEKEND_PICKS,
+  WeekendPick,
+  togglePick,
+  weekendLabel,
+  weekendLabels
+} from '../data/weekend';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'ExploreDiscovery'>;
 type Room = {
@@ -43,6 +55,8 @@ type Intro = {
   shared?: string[];
   profile?: DiscoverProfile;
   city?: string;
+  /** Paire Weekend: your own activities (waiting state only). */
+  picks?: string[];
   ticket?: string;
   accepted?: boolean;
   matchId?: string;
@@ -206,12 +220,13 @@ function Introductions({
   mode,
   navigation
 }: {
-  mode: 'vibes' | 'metro';
+  mode: 'vibes' | 'metro' | 'weekend';
   navigation: Props['navigation'];
 }) {
   const uid = useAuthStore((s) => s.user?.uid),
     active = useWebScreenActive(),
-    metro = mode === 'metro';
+    metro = mode === 'metro',
+    weekend = mode === 'weekend';
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState('');
   const profileCity = useAuthStore((s) => s.profile?.city);
@@ -219,8 +234,13 @@ function Introductions({
   const [allCities, setAllCities] = useState(false);
   const orderedCities = homeCity ? [homeCity, ...cities.filter((c) => c !== homeCity)] : cities;
   const key = ['discovery-intro', uid, mode];
-  const invoke = (action: string, ticket?: string, city?: string) =>
-    callFunction<Intro>('discoveryIntroduction', { mode, action, city, ticket });
+  // Paire Weekend planner: a city and up to three activities, kept on this screen until joined.
+  const [planCity, setPlanCity] = useState<string | null>(homeCity ?? null);
+  const [planPicks, setPlanPicks] = useState<WeekendPick[]>([]);
+  const [editing, setEditing] = useState(false);
+  const [pickHint, setPickHint] = useState('');
+  const invoke = (action: string, ticket?: string, city?: string, picks?: WeekendPick[]) =>
+    callFunction<Intro>('discoveryIntroduction', { mode, action, city, ticket, ...(picks ? { picks } : {}) });
   const query = useQuery({
     queryKey: key,
     enabled: Boolean(uid && active) && !busy,
@@ -235,12 +255,14 @@ function Introductions({
   const client = useQueryClient(),
     data = query.data,
     card = data?.profile;
-  async function act(action: string, city?: string) {
+  async function act(action: string, city?: string, picks?: WeekendPick[]) {
     setBusy(true);
     setMessage('');
+    setPickHint('');
     try {
       await client.cancelQueries({ queryKey: key });
-      let next = await invoke(action, data?.ticket, city);
+      let next = await invoke(action, data?.ticket, city, picks);
+      if (action === 'join') setEditing(false);
       if ((action === 'join' || action === 'pass') && next.state === 'waiting')
         next = await invoke('check');
       client.setQueryData(key, next);
@@ -256,7 +278,66 @@ function Introductions({
       {query.isError ? (
         <SecondaryButton onPress={() => void query.refetch()}>Retry introductions</SecondaryButton>
       ) : null}
-      {data?.state === 'off' ? (
+      {weekend && (data?.state === 'off' || (editing && data?.state === 'waiting')) ? (
+        <YStack gap="$3" testID="weekend-planner">
+          <Text color="$textMuted">
+            Up for something this weekend ({weekendLabel()})? Pick up to {MAX_WEEKEND_PICKS} things you'd enjoy and
+            your city. Paire introduces you to someone who picked the same, and you both choose whether to connect.
+          </Text>
+          <Text fontWeight="700">What would you enjoy?</Text>
+          <ChipGroup
+            testIDPrefix="weekend-pick"
+            options={WEEKEND_PICKS.map((id) => ({ id, label: WEEKEND_LABELS[id], emoji: WEEKEND_EMOJI[id] }))}
+            selected={planPicks}
+            disabled={busy}
+            onToggle={(id) => {
+              const next = togglePick(planPicks, id);
+              setPlanPicks(next.picks);
+              setPickHint(next.full ? `You can pick up to ${MAX_WEEKEND_PICKS}. Tap one to remove it first.` : '');
+            }}
+          />
+          {pickHint ? (
+            <Text accessibilityLiveRegion="polite" color="$textMuted" fontSize="$2">
+              {pickHint}
+            </Text>
+          ) : null}
+          <Text fontWeight="700">Which city?</Text>
+          <ChipGroup
+            testIDPrefix="weekend-city"
+            options={(allCities ? orderedCities : orderedCities.slice(0, 4)).map((c) => ({ id: c, label: c }))}
+            selected={planCity ? [planCity] : []}
+            disabled={busy}
+            onToggle={(c) => setPlanCity(planCity === c ? null : c)}
+          />
+          <Pressable
+            accessibilityRole="button"
+            aria-expanded={allCities}
+            onPress={() => setAllCities(!allCities)}
+            style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}
+          >
+            <Text color="$primary">{allCities ? 'Fewer cities' : 'More cities'}</Text>
+          </Pressable>
+          <PrimaryButton
+            testID="weekend-join"
+            disabled={busy || !planCity || !planPicks.length}
+            onPress={() => void act('join', planCity ?? undefined, planPicks)}
+          >
+            {!planPicks.length
+              ? 'Pick something you’d enjoy'
+              : !planCity
+                ? 'Pick your city'
+                : editing
+                  ? 'Update my weekend'
+                  : 'Join for this weekend'}
+          </PrimaryButton>
+          {editing ? (
+            <SecondaryButton disabled={busy} onPress={() => setEditing(false)}>
+              Keep my plans
+            </SecondaryButton>
+          ) : null}
+        </YStack>
+      ) : null}
+      {data?.state === 'off' && !weekend ? (
         <>
           <Text color="$textMuted">
             {metro
@@ -307,15 +388,35 @@ function Introductions({
           ) : null}
         </>
       ) : null}
-      {data?.state === 'waiting' ? (
+      {data?.state === 'waiting' && !(weekend && editing) ? (
         <>
           <YStack padding="$4" borderRadius={22} backgroundColor="$primarySoft" gap="$2">
-            <Text fontWeight="700">{metro ? data.city + ' circle' : 'Vibe matches are on'}</Text>
+            <Text fontWeight="700">
+              {weekend ? 'This weekend in ' + data.city : metro ? data.city + ' circle' : 'Vibe matches are on'}
+            </Text>
+            {weekend ? <Text>{weekendLabels(data.picks).join(' · ')}</Text> : null}
             <Text accessibilityLiveRegion="polite">
-              {metro ? 'No eligible circle profile yet.' : 'No shared-vibe introduction yet.'} New
-              introductions appear here automatically.
+              {weekend
+                ? 'No one in your city has picked the same yet.'
+                : metro
+                  ? 'No eligible circle profile yet.'
+                  : 'No shared-vibe introduction yet.'}{' '}
+              New introductions appear here automatically.
             </Text>
           </YStack>
+          {weekend ? (
+            <SecondaryButton
+              testID="weekend-edit"
+              disabled={busy}
+              onPress={() => {
+                setPlanCity(data.city ?? planCity);
+                setPlanPicks((data.picks ?? []).filter((p): p is WeekendPick => (WEEKEND_PICKS as readonly string[]).includes(p)));
+                setEditing(true);
+              }}
+            >
+              Change my plans
+            </SecondaryButton>
+          ) : null}
         </>
       ) : null}
       {busy && data?.state === 'off' ? (
@@ -345,9 +446,11 @@ function Introductions({
             {card.displayName}, {card.age}
           </Text>
           <Text color="$primary">
-            {data.shared?.length
-              ? 'Shared vibes · ' + data.shared.join(' · ')
-              : 'Both joined ' + data.city}
+            {weekend
+              ? 'This weekend, you’re both up for · ' + weekendLabels(data.shared).join(' · ')
+              : data.shared?.length
+                ? 'Shared vibes · ' + data.shared.join(' · ')
+                : 'Both joined ' + data.city}
           </Text>
           {card.bio ? <Text>{card.bio}</Text> : null}
           {data.accepted ? (
@@ -385,12 +488,17 @@ function Introductions({
       ) : null}
       {(data && data.state !== 'off') || query.isError ? (
         <SecondaryButton disabled={busy} onPress={() => void act('leave')}>
-          Leave {metro ? 'Metro circle' : 'vibe matching'}
+          Leave {weekend ? 'Paire Weekend' : metro ? 'Metro circle' : 'vibe matching'}
         </SecondaryButton>
       ) : null}
       <Text accessibilityLiveRegion="polite" color="$primary">
         {message}
       </Text>
+      {weekend ? (
+        <Text color="$textMuted" fontSize="$2">
+          {WEEKEND_NOTE}
+        </Text>
+      ) : null}
       <Text color="$textMuted" fontSize="$2">
         Introductions are free. Each sender needs Plus or Unlimited Chat to message a mutual match.
       </Text>
@@ -399,7 +507,14 @@ function Introductions({
 }
 export function ExploreDiscoveryScreen({ navigation, route }: Props) {
   const mode = route.params.mode,
-    title = mode === 'events' ? 'Event rooms' : mode === 'metro' ? 'Metro circles' : 'Vibe match';
+    title =
+      mode === 'events'
+        ? 'Event rooms'
+        : mode === 'metro'
+          ? 'Metro circles'
+          : mode === 'weekend'
+            ? 'Paire Weekend'
+            : 'Vibe match';
   return (
     <Screen scroll header={<ScreenHeader title={title} />}>
       <YStack padding="$4" gap="$4">
@@ -418,7 +533,9 @@ export function ExploreDiscoveryScreen({ navigation, route }: Props) {
                   ? 'ticket-outline'
                   : mode === 'metro'
                     ? 'train-outline'
-                    : 'sparkles-outline'
+                    : mode === 'weekend'
+                      ? 'calendar-outline'
+                      : 'sparkles-outline'
               }
               size={25}
               color="primary"
@@ -430,7 +547,9 @@ export function ExploreDiscoveryScreen({ navigation, route }: Props) {
             ? 'Find an open room.'
             : mode === 'metro'
               ? 'Meet through your city.'
-              : 'Start with a shared vibe.'}
+              : mode === 'weekend'
+                ? 'Up for something this weekend?'
+                : 'Start with a shared vibe.'}
         </Text>
         {mode === 'events' ? (
           <Rooms navigation={navigation} />

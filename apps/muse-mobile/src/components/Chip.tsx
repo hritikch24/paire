@@ -44,7 +44,8 @@ export function Chip({ label, emoji, selected, onPress, disabled, testID, size =
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityState={{ selected: Boolean(selected), disabled: Boolean(disabled) }}
+      aria-pressed={Boolean(selected)}
+      aria-disabled={Boolean(disabled)}
       accessibilityLabel={label}
       hitSlop={4}
       style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.97 : 1 }] })}

@@ -2,6 +2,15 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-18 · batch 10: Paire Weekend
+
+- New Discover shortcut **Weekend** (`/app/?explore=weekend`, also on the welcome screen). Pick up to three things you'd enjoy this weekend and your city, then join.
+- Paire introduces two eligible adults in the same city who picked at least one of the same activities. The introduction says "This weekend, you're both up for · A walk" and shows only the shared activities. Both choose whether to connect, the same as Vibe match and Metro.
+- Members can change their plans or leave at any time. Plans end at Monday 00:00 India time.
+- Paire organises and hosts nothing, and asks for no times or places. The screen says so and asks people to meet somewhere public and tell a friend.
+- Built as a third mode of the existing introductions function, with server-only storage, so no security-rules change was needed (PRODUCT_REQUESTS #9).
+- Tests: weekend date and pick rules (functions and app), plus an emulator test covering join, re-join, the stored fields, no match without a shared activity, the shared-only introduction, both continuing to a match, and leave. Also checked in a browser against local emulators with two test accounts.
+
 ## 2026-12-18 · batch 9: two reflection quizzes (Paire Lab 06 and 07)
 
 - `/love-language-quiz/`: eight everyday questions on how you like to feel cared for (kind words, time together, helping hands, thoughtful gifts, closeness). Shows your mix, a line for your profile and a question to ask a match.

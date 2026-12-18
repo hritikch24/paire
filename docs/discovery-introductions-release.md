@@ -6,6 +6,7 @@ The homepage, welcome screen and signed-in Discover surface four labelled shortc
 |---|---|
 | [Vibe match](https://www.paire.in/app/?explore=vibes) | Opt in for 24 hours. Paire introduces two eligible adults with at least one shared profile vibe. Each independently chooses whether to connect. |
 | [Metro](https://www.paire.in/app/?explore=metro) | Choose a city circle for 24 hours. Paire uses the selected city. It collects no station, route, journey time or commuter location. |
+| [Weekend](https://www.paire.in/app/?explore=weekend) | Pick up to three things you'd enjoy this weekend and a city. Paire introduces two eligible adults who picked the same activity; each sees only the activities they share and chooses whether to connect. Paire organises nothing and asks for no times or places. Plans end Monday 00:00 IST. |
 | [Events](https://www.paire.in/app/?explore=events) | Signed-in members can browse published, open rooms. A shared event link still opens the guest preview directly. An empty directory means there are no published rooms available. |
 | [Weddings](https://www.paire.in/app/?wedding=1) | The existing private Wedding Nods flow. |
 

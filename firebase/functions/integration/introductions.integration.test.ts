@@ -5,6 +5,7 @@ import {
   listDiscoveryEvents,
 } from "../src/introductions";
 import { pairId } from "../src/lib/ids";
+import { weekendEnds, weekendKey } from "../src/lib/weekend";
 const req = (uid: string, data: object) =>
   ({ auth: { uid, token: {} }, data }) as never;
 const call = (uid: string, action: string, extra = {}) =>
@@ -76,6 +77,43 @@ test("metro uses voluntary city membership and revokes an introduction on block"
   expect((await db.doc("matches/" + pairId(a, b)).get()).exists).toBe(false);
   await call(a, "leave", metro);
   expect((await call(a, "status", metro)).state).toBe("off");
+});
+test("weekend: a city and up to three activities for this weekend; only a shared activity is shown", async () => {
+  const wk = (uid: string, action: string, extra = {}) =>
+    discoveryIntroduction.run(req(uid, { mode: "weekend", action, ...extra }));
+  const a = await seed("man", "coffee"),
+    b = await seed("woman", "art"),
+    c = await seed("woman", "music");
+  await expect(wk(a, "join", { city: "Kochi", picks: ["chai", "pub"] })).rejects.toThrow();
+  await expect(wk(a, "join", { city: "Atlantis", picks: ["chai"] })).rejects.toThrow();
+  await expect(wk(a, "join", { city: "Kochi", picks: ["chai", "walk", "food", "music"] })).rejects.toThrow();
+  expect(await wk(a, "join", { city: "Kochi", picks: ["chai", "food"] })).toMatchObject({
+    state: "waiting", city: "Kochi", picks: ["chai", "food"],
+  });
+  // Changing plans while waiting updates them in place.
+  expect(await wk(a, "join", { city: "Kochi", picks: ["chai", "walk"] })).toMatchObject({ picks: ["chai", "walk"] });
+  const stored = (await db.doc("weekendIntroMembers/" + a).get()).data()!;
+  // Only the weekend, city and activities: no times, places or anything else.
+  expect(Object.keys(stored).sort()).toEqual(["bucket", "city", "cursor", "expireAt", "picks", "until", "weekend"]);
+  expect(stored.until).toBe(weekendEnds(Date.now()));
+  expect(stored.weekend).toBe(weekendKey(Date.now()));
+  // No shared activity, no introduction.
+  await wk(c, "join", { city: "Kochi", picks: ["movie"] });
+  expect((await wk(c, "check")).state).toBe("waiting");
+  await wk(b, "join", { city: "Kochi", picks: ["walk", "museum"] });
+  const intro = await wk(b, "check");
+  if (!("ticket" in intro)) throw Error("Expected a weekend pair");
+  expect(intro).toMatchObject({ state: "intro", shared: ["walk"], profile: { uid: a }, city: "Kochi" });
+  // A's other pick is never shown to B.
+  expect(JSON.stringify(intro)).not.toContain("chai");
+  const id = pairId(a, b);
+  await wk(b, "continue", { ticket: intro.ticket });
+  expect((await db.doc("matches/" + id).get()).exists).toBe(false);
+  expect(await wk(a, "continue", { ticket: intro.ticket })).toMatchObject({ state: "matched", matchId: id });
+  expect((await db.doc("matches/" + id).get()).get("source")).toBe("weekend");
+  await wk(a, "leave");
+  expect((await db.doc("weekendIntroMembers/" + a).get()).exists).toBe(false);
+  expect((await wk(a, "status")).state).toBe("off");
 });
 test("event directory only includes open published rooms and never exposes private room fields", async () => {
   const uid = await seed("man", "coffee"),

@@ -14,6 +14,7 @@ import { buildMatchDoc } from "./lib/matchDoc";
 import { candidateLatLng, isCandidateForViewer } from "./lib/prefs";
 import { consumeDailyQuota } from "./quota";
 import { requireVerifiedUsers, verifiedUsers } from "./trust";
+import { cleanPicks, sharedPicks, weekendEnds, weekendKey } from "./lib/weekend";
 
 const DAY = 86400000;
 const CITIES = [
@@ -61,17 +62,22 @@ function accepts(m: Member, other: Member) {
     })
   );
 }
+/** `weekendShared`: the activities both picked for Paire Weekend (only these are shown). */
 async function review(
   tx: Transaction,
   me: Member,
   other: Member,
   mode: string,
+  weekendShared: string[] = [],
 ) {
-  const shared = me.entry.vibes.filter((v) => other.entry.vibes.includes(v));
+  const shared =
+    mode === "weekend"
+      ? weekendShared
+      : me.entry.vibes.filter((v) => other.entry.vibes.includes(v));
   if (
     !accepts(me, other) ||
     !accepts(other, me) ||
-    (mode === "vibes" && !shared.length)
+    ((mode === "vibes" || mode === "weekend") && !shared.length)
   )
     return null;
   const a = me.uid,
@@ -98,16 +104,20 @@ export const discoveryIntroduction = onCall(
   { region: REGION },
   async (request) => {
     const uid = requireAuth(request),
-      { mode, action, city, ticket } = request.data ?? {};
+      { mode, action, city, ticket, picks } = request.data ?? {};
     if (
-      !["vibes", "metro"].includes(mode) ||
+      !["vibes", "metro", "weekend"].includes(mode) ||
       !["status", "join", "check", "leave", "pass", "continue"].includes(action)
     )
       throw new HttpsError("invalid-argument", "Choose a discovery option.");
     if (mode === "metro" && action === "join" && !CITIES.includes(city))
       throw new HttpsError("invalid-argument", "Choose a metro city.");
+    // Paire Weekend: a city and 1-3 broad activities. No times or places are collected.
+    const chosen = mode === "weekend" && action === "join" ? cleanPicks(picks) : null;
+    if (mode === "weekend" && action === "join" && (!CITIES.includes(city) || !chosen))
+      throw new HttpsError("invalid-argument", "Choose a city and up to three things you'd enjoy.");
     const pool = db.collection(
-        mode === "metro" ? "metroCircleMembers" : "vibeIntroMembers",
+        mode === "metro" ? "metroCircleMembers" : mode === "weekend" ? "weekendIntroMembers" : "vibeIntroMembers",
       ),
       self = pool.doc(uid);
     if (["join", "check"].includes(action))
@@ -117,8 +127,17 @@ export const discoveryIntroduction = onCall(
         now = Date.now(),
         active = state.exists && state.get("until") > now;
       const peer = state.get("peer") as string | undefined;
-      const bucket = mode === "vibes" ? "vibes" : state.get("city");
-      const waiting = { state: "waiting", city: state.get("city") ?? null };
+      const bucket =
+        mode === "vibes"
+          ? "vibes"
+          : mode === "weekend"
+            ? state.get("weekend") + "|" + state.get("city")
+            : state.get("city");
+      const waiting = {
+        state: "waiting",
+        city: state.get("city") ?? null,
+        ...(mode === "weekend" ? { picks: state.get("picks") ?? [] } : {}),
+      };
       if (action === "leave") {
         tx.delete(self);
         return { state: "off" };
@@ -145,6 +164,15 @@ export const discoveryIntroduction = onCall(
           "failed-precondition",
           "Add a vibe to your profile first.",
         );
+      if (mode === "weekend" && chosen && !(active && peer)) {
+        // This weekend only: the plan ends at Monday 00:00 IST. Re-joining while waiting
+        // just updates the city and activities; a pending introduction is shown as usual.
+        const weekend = weekendKey(now), until = weekendEnds(now);
+        const plan = { bucket: weekend + "|" + city, city, picks: chosen, weekend, cursor: null };
+        if (active) tx.update(self, plan);
+        else tx.set(self, { ...plan, until, expireAt: new Date(until) });
+        return { state: "waiting", city, picks: chosen };
+      }
       if (!active) {
         tx.set(self, {
           bucket: mode === "metro" ? city : "vibes",
@@ -170,7 +198,7 @@ export const discoveryIntroduction = onCall(
         const other = await member(tx, peer);
         const card =
           linked && (await verifiedUsers([peer], tx)).has(peer)
-            ? await review(tx, me, other, mode)
+            ? await review(tx, me, other, mode, sharedPicks(state.get("picks"), slot.get("picks")))
             : null;
         const clear = { peer: null, ticket: null, accepted: false, bucket };
         if (!card || action === "pass") {
@@ -190,7 +218,7 @@ export const discoveryIntroduction = onCall(
               [uid]: me.settings?.firstMove === true,
               [peer]: other.settings?.firstMove === true,
             },
-            source: mode === "metro" ? "metro" : "vibes",
+            source: mode,
           });
           tx.create(db.doc("matches/" + match.id), match.data);
           const completed = { ...clear, bucket: null, lastMatch: match.id };
@@ -229,7 +257,13 @@ export const discoveryIntroduction = onCall(
           "introHistory/" + mode + "_" + pairId(uid, candidate.id),
         );
         if ((await tx.get(seen)).get("until") > now) continue;
-        const card = await review(tx, me, await member(tx, candidate.id), mode);
+        const card = await review(
+          tx,
+          me,
+          await member(tx, candidate.id),
+          mode,
+          sharedPicks(state.get("picks"), candidate.get("picks")),
+        );
         if (!card) continue;
         const token = randomUUID(),
           common = {

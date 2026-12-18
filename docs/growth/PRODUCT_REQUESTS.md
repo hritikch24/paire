@@ -29,7 +29,7 @@
 - **Proposal:** one optional screen ("Which city are you in?", from the 11 city pages plus "Other"). It stores only the city name, never a location, and skipping it changes nothing.
 - **Needs:** owner OK (onboarding change); emulator tests.
 
-## 9. In-app friend matchmaking and Paire Weekend (proposals; not built)
+## 9. In-app friend matchmaking and Paire Weekend (Weekend built 18 Dec, batch 10; friend matchmaking next)
 
 **Friend matchmaking (tool 5):** members could suggest two of their own matches or Duo partners to each other ("I think you two would get on").
 - Both people must accept before anything is shared.
@@ -38,9 +38,9 @@
 - Size: M–L.
 - The web step (`/vouch/`) is live.
 
-**Paire Weekend (tool 6):** an opt-in "This weekend I'm up for…" set of up to three activity chips (chai, walk, museum, etc.), shown on the profile and cleared every Monday.
-- No times, no places, and Paire organises nothing.
-- Needs a new allowed profile field in `firestore.rules` (`validProfile` keys), app UI, a weekly clear job, and emulator tests.
-- Size: M.
-- Rules deploys touch production, so this goes as its own reviewed batch.
+**Paire Weekend (tool 6): built 18 Dec, batch 10.** Built as a third introduction mode rather than a profile field, which is more private and needed no rules change.
+- A member picks up to three broad activities and a city for this weekend. Nothing is shown on the public profile.
+- Paire introduces two eligible adults in that city with at least one shared activity. Each sees only the activities they share, and both must choose to connect.
+- No times or places are collected, and Paire organises nothing. Plans end Monday 00:00 IST (server check plus Firestore TTL); leaving deletes the entry at once.
+- Data sits in the server-only `weekendIntroMembers` collection, which rules already deny to clients.
 

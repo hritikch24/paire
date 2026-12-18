@@ -25,7 +25,7 @@ export function WelcomeScreen() {
     if (Platform.OS !== "web" || typeof window === "undefined") return null;
     const params=new URLSearchParams(window.location.search);
     const route=params.get("explore");
-    if(route==="vibes" || route==="metro" || route==="events") return route;
+    if(route==="vibes" || route==="metro" || route==="weekend" || route==="events") return route;
     return params.get("wedding")==="1"?"wedding":null;
   });
   function choose(mode:DiscoveryRoute){
@@ -46,7 +46,7 @@ export function WelcomeScreen() {
           <Text fontSize={42} lineHeight={48} fontWeight="700" letterSpacing={-1.5} accessibilityRole="header">Find your <Text color="$primary">Paire.</Text></Text>
           <Text color="$textMuted" fontSize="$4" lineHeight={25}>{Platform.OS==="web"?"Meet through a shared vibe, a Metro circle or an event. You both choose where it goes.":"Women set the rules. Men get a fair chance. Send a note with your like, and reveal who likes you with Plus."}</Text>
         </YStack>
-        {Platform.OS==="web"?<YStack gap="$3"><DiscoveryRoutes selected={choice} onOpen={choose}/><Text accessibilityLiveRegion="polite" color="$textMuted">{choice?({metro:"Choose your city after signing in. Metro uses voluntary city circles.",vibes:"Sign in to opt into introductions based on shared profile vibes.",events:"Sign in to browse published event rooms.",wedding:"Sign in to give a private Wedding Nod."})[choice]:"Choose a way to meet, then sign in or create an account."}</Text></YStack>:
+        {Platform.OS==="web"?<YStack gap="$3"><DiscoveryRoutes selected={choice} onOpen={choose}/><Text accessibilityLiveRegion="polite" color="$textMuted">{choice?({metro:"Choose your city after signing in. Metro uses voluntary city circles.",vibes:"Sign in to opt into introductions based on shared profile vibes.",weekend:"Sign in, pick what you'd enjoy this weekend and your city, and meet someone who picked the same.",events:"Sign in to browse published event rooms.",wedding:"Sign in to give a private Wedding Nod."})[choice]:"Choose a way to meet, then sign in or create an account."}</Text></YStack>:
         <YStack borderRadius={28} backgroundColor="$primarySoft" padding="$5" gap="$4" overflow="hidden" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <XStack alignItems="center" justifyContent="space-between" gap="$2">
             <Text color="$primary" fontSize={10} lineHeight={15} fontWeight="700" letterSpacing={1.6} flex={1}>THAT FIRST-DATE FEELING</Text>

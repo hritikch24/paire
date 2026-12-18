@@ -13,7 +13,8 @@ Last updated: 18 Dec 2026, Claude (PROMPT 1 session 1).
 - **Batch 6 (live 18 Dec, `main` `5651cb6`):** Date Duet link tags and next-step links.
 - **Batch 7 (live 18 Dec, `main` `e5c985c`):** `/vouch/` (Vouch for a friend, Lab 05); functions redeployed.
 - **Batch 8 (live 18 Dec, `main` `50eb390`):** Metrics funnel steps: sent a like, sent a note, matched, messaged, two-way chat; checkouts opened vs paid (PRODUCT_REQUESTS #6). First reading: 250 of 371 new members liked, 36 matched, 4 messaged, 0 two-way; 29 checkouts opened, 14 paid.
-- **Batch 9 (18 Dec):** `/love-language-quiz/` (Lab 06) and `/texting-style-quiz/` (Lab 07) on one shared quiz engine (`apps/web/site/lab/`). Reflection quizzes; answers stay in the browser.
+- **Batch 9 (live 18 Dec, `main` `50e23f5`):** `/love-language-quiz/` (Lab 06) and `/texting-style-quiz/` (Lab 07) on one shared quiz engine (`apps/web/site/lab/`). Reflection quizzes; answers stay in the browser.
+- **Batch 10 (18 Dec):** Paire Weekend, a third opt-in introduction mode (`/app/?explore=weekend`): up to three activities and a city for this weekend; introductions show shared activities only. Functions `discoveryIntroduction`, `deleteAccount` and `onAuthUserDeleted`, plus the `weekendIntroMembers` TTL in `firestore.indexes.json`.
 - Handoff docs: `docs/growth/` (start with `MARKETING_HANDOFF.md` and `PRIORITIZED_BACKLOG.md`).
 
 ## How to deploy a batch (owner approved on 18 Dec)
@@ -34,7 +35,9 @@ See `PRODUCT_REQUESTS.md`: #1 Metrics exposure, #2 outreach automation. (#4 depl
 
 ## How to test
 
-- Website: `node --test apps/web/test/*.test.mjs` (64 tests).
+- Website: `node --test apps/web/test/*.test.mjs` (76 tests).
+- App: in `apps/muse-mobile`, `npx jest --runInBand`, `npx tsc --noEmit`, `npm run lint`.
+- Introductions (emulator): from the repo root, `firebase emulators:exec --project demo-muse --only firestore "cd firebase/functions && npx jest -c jest.integration.config.js integration/introductions.integration.test.ts --runInBand"`.
 - Functions: in `firebase/functions`, `npm run lint && npm run typecheck && npm test`. Three KraftAI contract tests need `KRAFTAI_SOURCE_DIR` pointing at a KraftAI `origin/main` checkout. The sibling `kanoon-simplified` is on an old branch.
 - After adding a content page, run `node apps/web/scripts/site-pages.mjs` (a test fails if you forget).
 
