@@ -78,7 +78,7 @@ export const core = [
 <li><strong>Vibe First:</strong> see someone's interests, intentions and answers before their photos, then reveal the photos.</li>
 <li><strong>Duos:</strong> team up with a best friend and match with another pair for a double date.</li>
 <li><strong>Blind date mode</strong> for people who would rather chat first.</li>
-<li><strong>Seasonal editions</strong> such as <a href="/diwali-together/">Diwali Together</a> (24 October to 10 November 2026), which is voluntary and never organises events.</li>
+<li><strong>Seasonal editions</strong>: Diwali Together ran from 24 October to 10 November 2026, and a Christmas and New Year edition runs from 20 December 2026 to 2 January 2027. Editions are voluntary, and Paire never organises events.</li>
 </ul>
 <h2>Paire AI</h2>
 <p>Paire AI suggests icebreakers based on what you have in common, helps you write a bio, and can rank profiles by shared vibes if you turn on AI matching (opt-in, using only the profile choices you select). It also warns you about scam-style messages in chat.</p>

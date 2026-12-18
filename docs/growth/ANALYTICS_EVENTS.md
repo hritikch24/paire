@@ -27,6 +27,13 @@ Body `{ p: "/tool/", e: "event" }`. Each event is sent at most once per page loa
 | /dating-bio/ | bio_prompt_copied | copy on a prompt idea or a first-message idea |
 | /dating-bio/ | bio_shared | WhatsApp or "Share or copy link" (shares the page, never the bio) |
 | /dating-bio/ | bio_app_opened | any link to /app/ on the page |
+| /conversation-cards/ | cards_started | a deck opened (by click or shared link) |
+| /conversation-cards/ | cards_completed | the last card of a deck shown |
+| /conversation-cards/ | cards_shared | share button or WhatsApp (link holds deck and order only) |
+| /conversation-cards/ | cards_duet_opened, cards_app_opened | link to Date Duet / to /app/ |
+| /date-ideas/ | ideas_generated | "Show date ideas" (city and choices are not sent) |
+| /date-ideas/ | ideas_copied, ideas_shared | copy the list; share the page |
+| /date-ideas/ | ideas_duet_opened, ideas_app_opened | link to Date Duet / to /app/ |
 
 Storage: `metricsDays/{day}_{shard}.tools.{page}.{event}` (new), and the existing `dateDuet.{event}`. `getMetrics` returns 7-day totals as `tools` and `dateDuet`.
 

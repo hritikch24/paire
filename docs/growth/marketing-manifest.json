@@ -4,31 +4,134 @@
   "site": "https://www.paire.in",
   "app": "https://www.paire.in/app/",
   "audience": "Adults 18+ in India (Delhi NCR focus); Indians abroad welcome",
-  "must_disclose": ["18+ only", "it is our own app", "paid to send messages", "meet in public places"],
-  "never_claim": ["user counts", "successful matches", "safety guarantees", "ID or background checks", "verified profiles for everyone", "hosted events", "that Paire runs a meetup", "testimonials or reviews", "AI matching or server photo checks (switched off)", "Diwali Together as active"],
+  "must_disclose": [
+    "18+ only",
+    "it is our own app",
+    "paid to send messages",
+    "meet in public places"
+  ],
+  "never_claim": [
+    "user counts",
+    "successful matches",
+    "safety guarantees",
+    "ID or background checks",
+    "verified profiles for everyone",
+    "hosted events",
+    "that Paire runs a meetup",
+    "testimonials or reviews",
+    "AI matching or server photo checks (switched off)",
+    "Diwali Together as active"
+  ],
   "pricing_checked": "2026-12-18",
   "pricing_inr": {
-    "day_plus": 59, "week_plus": 179, "monthly_plus": 349, "six_month_plus": 1249,
-    "annual_plus": 1799, "lifetime_plus": 3699, "unlimited_chat": 79
+    "day_plus": 59,
+    "week_plus": 179,
+    "monthly_plus": 349,
+    "six_month_plus": 1249,
+    "annual_plus": 1799,
+    "lifetime_plus": 3699,
+    "unlimited_chat": 79
   },
-  "free": ["join", "match", "10 likes and 1 Super Like a day", "read messages", "block", "report", "unmatch", "all privacy controls"],
-  "utm": { "param": "utm_source", "pattern": "^[A-Za-z0-9_-]{1,30}$", "counted": ["utm_source"] },
-  "landing_pages": [
-    { "path": "/", "status": "live" },
-    { "path": "/date-duet/", "status": "live", "angle": "co-design a first date, free, no account" },
-    { "path": "/vibe-quiz/", "status": "live", "angle": "playful 1-minute quiz, not a compatibility score" },
-    { "path": "/dating-bio/", "status": "after_deploy", "angle": "free private bio checker, English and Hinglish examples, safety check" },
-    { "path": "/trust/", "status": "live" },
-    { "path": "/safety/", "status": "live" },
-    { "path": "/pricing/", "status": "live" },
-    { "path": "/dating/delhi/", "status": "live" },
-    { "path": "/dating/gurugram/", "status": "live" },
-    { "path": "/dating/noida/", "status": "live" },
-    { "path": "/indians-abroad/", "status": "live", "note": "say Paire is India-first" },
-    { "path": "/wedding/", "status": "live", "note": "claims only from docs/marketing/wedding-nods-facts.md" },
-    { "path": "/diwali-together/", "status": "do_not_use" }
+  "free": [
+    "join",
+    "match",
+    "10 likes and 1 Super Like a day",
+    "read messages",
+    "block",
+    "report",
+    "unmatch",
+    "all privacy controls"
   ],
-  "seasonal": [{ "name": "Christmas & New Year 2026", "from": "2026-12-20", "to": "2027-01-02", "tz": "Asia/Kolkata", "price_offers": false }],
+  "utm": {
+    "param": "utm_source",
+    "pattern": "^[A-Za-z0-9_-]{1,30}$",
+    "counted": [
+      "utm_source"
+    ]
+  },
+  "landing_pages": [
+    {
+      "path": "/",
+      "status": "live"
+    },
+    {
+      "path": "/date-duet/",
+      "status": "live",
+      "angle": "co-design a first date, free, no account"
+    },
+    {
+      "path": "/vibe-quiz/",
+      "status": "live",
+      "angle": "playful 1-minute quiz, not a compatibility score"
+    },
+    {
+      "path": "/dating-bio/",
+      "status": "live",
+      "angle": "free private bio checker, English and Hinglish examples, safety check"
+    },
+    {
+      "path": "/conversation-cards/",
+      "status": "live",
+      "angle": "64 original questions in 8 decks; share a deck by link; nothing stored"
+    },
+    {
+      "path": "/date-ideas/",
+      "status": "live",
+      "angle": "public first-date ideas by city and budget; no named venues or partnerships"
+    },
+    {
+      "path": "/trust/",
+      "status": "live"
+    },
+    {
+      "path": "/safety/",
+      "status": "live"
+    },
+    {
+      "path": "/pricing/",
+      "status": "live"
+    },
+    {
+      "path": "/dating/delhi/",
+      "status": "live"
+    },
+    {
+      "path": "/dating/gurugram/",
+      "status": "live"
+    },
+    {
+      "path": "/dating/noida/",
+      "status": "live"
+    },
+    {
+      "path": "/indians-abroad/",
+      "status": "live",
+      "note": "say Paire is India-first"
+    },
+    {
+      "path": "/wedding/",
+      "status": "live",
+      "note": "claims only from docs/marketing/wedding-nods-facts.md"
+    },
+    {
+      "path": "/diwali-together/",
+      "status": "do_not_use"
+    }
+  ],
+  "seasonal": [
+    {
+      "name": "Christmas & New Year 2026",
+      "from": "2026-12-20",
+      "to": "2027-01-02",
+      "tz": "Asia/Kolkata",
+      "price_offers": false
+    }
+  ],
   "metrics": "Owner Metrics page only; marketing has no database access",
-  "docs": ["docs/growth/PRODUCT_FACTS.md", "docs/growth/CAMPAIGN_CONTRACT.md", "docs/growth/BRAND_GUIDELINES.md", "docs/growth/MARKETING_HANDOFF.md"]
+  "docs": [
+    "docs/growth/PRODUCT_FACTS.md",
+    "docs/growth/CAMPAIGN_CONTRACT.md",
+    "docs/growth/BRAND_GUIDELINES.md",
+    "docs/growth/MARKETING_HANDOFF.md"
+  ]
 }

@@ -29,7 +29,7 @@ export const guidesB = [
       ["What is a good first date in India?", "Something short, public and easy to talk over: coffee and a walk, a museum, a comedy show or a street-food trail. Save long drives and treks for later dates."],
       ["Who should pay on a first date in India?", "There's no fixed rule. Many couples split the bill or take turns; agree on whatever feels comfortable."]
     ],
-    related: ["dating/", "guides/dating-app-safety-tips-india/", "guides/first-message-examples/"]
+    related: ["date-ideas/", "dating/", "guides/dating-app-safety-tips-india/", "guides/first-message-examples/"]
   },
   {
     path: "guides/dating-profile-bio-examples/", parent, crumb: "Dating bio examples", published: D, updated: D, eyebrow: "GUIDE · PROFILES",
@@ -101,7 +101,7 @@ export const guidesB = [
       ["What is a good first message on a dating app?", "Mention something specific from their profile, add a little about you, and ask one easy question, for example: 'Your Ladakh photo has me jealous. Was it as cold as it looks?'"],
       ["Should I send a note with a like?", "Yes. On Paire a like with a note shows you read their profile, and some people only accept likes with notes."]
     ],
-    related: ["guides/dating-profile-bio-examples/", "dating-bio/", "guides/first-date-ideas-india/", "features/", "compare/hinge/"]
+    related: ["guides/dating-profile-bio-examples/", "dating-bio/", "conversation-cards/", "guides/first-date-ideas-india/", "features/", "compare/hinge/"]
   },
   {
     path: "guides/dating-app-for-serious-relationships-india/", parent, crumb: "Serious relationships", published: D, updated: D, eyebrow: "GUIDE · INTENTIONS",

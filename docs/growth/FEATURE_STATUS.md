@@ -41,11 +41,13 @@ Source is the evidence. Where a row says "assumption", nobody has re-checked it 
 | ₹3,999 / ₹5,999 plans | PLANNED (stopped) | Local branch `pricing-dec-2026` only; stopped by owner 17 Dec | agent report |
 | Date Duet (Paire Lab 01) | LIVE | Two-person first-date planner by link | live /date-duet/ |
 | Dating vibe quiz | LIVE | 1-minute personality quiz; step counts added on this branch | live /vibe-quiz/ |
-| Dating bio checker (Paire Lab 02) | PLANNED | Built on `labs-dec-2026`, not deployed | this branch |
+| Dating bio checker (Paire Lab 02) | LIVE | /dating-bio/, deployed 18 Dec | live site |
+| Conversation cards (Paire Lab 03) | LIVE after batch 2 deploy | /conversation-cards/: 8 decks, 64 questions, shareable deck links | `apps/web/site/conversation-cards/` |
+| Date ideas (Paire Lab 04) | LIVE after batch 2 deploy | /date-ideas/: idea types by city, budget, setting, time, comfort; links to Date Duet | `apps/web/site/date-ideas/` |
 | Christmas & New Year 2026 | LIVE, date-gated | Deployed 17 Dec; shows on the homepage and in the app from 20 Dec to 2 Jan IST. Price offers not included (need owner approval) | `docs/web-changes.md` 17 Dec, `docs/PRD-christmas-newyear-2026.md` |
 | Diwali Together | INACTIVE | Ended 10 Nov 2026; registry says do not promote | registry, build `diwaliOpen()` |
 | Garba Nights page | INACTIVE (assumption) | Navratri season over; the page is still built | `apps/web/scripts/build.mjs` |
 | First-party visit counts and owner Metrics | LIVE | Cookieless counts; owner page at /metrics | `firebase/functions/src/metrics.ts` |
-| Per-page counts for all site pages, tool step counts | PLANNED | This branch; needs a functions deploy | this branch |
+| Per-page counts for all site pages, tool step counts | LIVE | Functions deployed 18 Dec | `docs/web-changes.md` |
 | Meta Pixel | INACTIVE unless configured | Only when `PAIRE_META_PIXEL_ID` is set | `apps/web/scripts/build.mjs` |
 | CC Avenue | INACTIVE | Not used; owner rule: never touch | owner rule |

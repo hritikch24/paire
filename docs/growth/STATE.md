@@ -4,38 +4,33 @@ Last updated: 18 Dec 2026, Claude (PROMPT 1 session 1).
 
 ## Where things are
 
-- Branch **`labs-dec-2026`** (from `main` `a78ee14`). Committed locally, **not pushed, not deployed**.
-- Worktree used: `/private/tmp/claude-501/s/687660446603/scratchpad/muse-labs`. Scratch space; the branch is what matters.
+- Branch **`labs-dec-2026`** in `~/Projects/muse`. Each batch is fast-forwarded to `main` after tests.
+- **Batch 1 (live 18 Dec):** /dating-bio/, vibe quiz counts, named page metrics, free tools on Metrics, docs. Functions `trackVisit` and `getMetrics` deployed; `main` at `5e6e714` deployed by Vercel.
+- **Batch 2 (deploying 18 Dec):** /conversation-cards/, /date-ideas/, share images, /features/ fix. Needs the same two functions redeployed (new tool events), then a push to `main`.
 - Handoff docs: `docs/growth/` (start with `MARKETING_HANDOFF.md` and `PRIORITIZED_BACKLOG.md`).
 
-## Done on the branch
+## How to deploy a batch (owner approved on 18 Dec)
 
-- /dating-bio/ (Paire Lab 02), vibe quiz step counts, every site page named in metrics, free tools section on owner Metrics, docs set. Details in `CHANGELOG.md`.
-
-## To ship (owner approval needed)
-
-1. Merge `labs-dec-2026` to `main`. The push deploys the website via Vercel.
-2. `firebase deploy --project muse-352ba --only functions:trackVisit,functions:getMetrics`. Until this deploy, the server returns 400 for the new tool events (harmless; nothing is stored) and keeps counting the new pages as "other".
-3. After deploy, check:
-   - /dating-bio/ returns 200 and is in the sitemap.
-   - Metrics shows "Free tools · last 7 days".
-   - Submit the URL via IndexNow if that script is in use.
+1. Run the tests (below) and the web build.
+2. Copy the git-ignored `~/Projects/muse/firebase/functions/.env` into the worktree's `firebase/functions/`. It has `MUSE_PAID_AI_ENABLED=false` and `FUNCTIONS_REGION=us-central1`.
+3. `firebase deploy --only functions:trackVisit,functions:getMetrics --project muse-352ba --non-interactive`, then delete the copied `.env`.
+4. `git push origin labs-dec-2026:main` (Vercel deploys), wait for the new URL to return 200, then `node apps/web/scripts/indexnow.mjs`.
 
 ## Rollback
 
-- Website: revert the merge commit on `main` (Vercel redeploys). /dating-bio/ disappears; nothing depends on it.
-- Functions: redeploy `trackVisit` and `getMetrics` from the previous `main`. Stored `tools.*` fields are ignored by the old code. Nothing to clean up.
+- Website: revert the batch commit on `main` (Vercel redeploys). The tool pages disappear; nothing depends on them.
+- Functions: redeploy `trackVisit` and `getMetrics` from the previous `main`. Stored `tools.*` fields are ignored by older code.
 
 ## Open decisions for the owner
 
-See `PRODUCT_REQUESTS.md`: #1 Metrics exposure, #2 outreach automation, #4 deploy.
+See `PRODUCT_REQUESTS.md`: #1 Metrics exposure, #2 outreach automation. (#4 deploy was approved by the owner on 18 Dec.)
 
 ## How to test
 
-- Website: `node --test apps/web/test/*.test.mjs` (52 tests).
+- Website: `node --test apps/web/test/*.test.mjs` (59 tests).
 - Functions: in `firebase/functions`, `npm run lint && npm run typecheck && npm test`. Three KraftAI contract tests need `KRAFTAI_SOURCE_DIR` pointing at a KraftAI `origin/main` checkout. The sibling `kanoon-simplified` is on an old branch.
 - After adding a content page, run `node apps/web/scripts/site-pages.mjs` (a test fails if you forget).
 
 ## Next up
 
-P1-3 Conversation Cards, P1-6 Paire Weekend, P1-7 share images, P1-8 the /features/ Diwali fix (`PRIORITIZED_BACKLOG.md`).
+Campaign landing infrastructure (`/c/<slug>/` from a data file), then the north-star and funnel aggregates on Metrics, then Paire Weekend and friend matchmaking (`PRIORITIZED_BACKLOG.md`).

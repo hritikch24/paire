@@ -18,7 +18,7 @@ import { weddingNods } from "../content/wedding-nods.mjs";
 import { workCircles } from "../content/work-circles.mjs";
 
 /** Hand-built pages in apps/web/site that are not in the content modules. */
-export const INTERACTIVE_PAGES = ["dating-bio/"];
+export const INTERACTIVE_PAGES = ["conversation-cards/", "date-ideas/", "dating-bio/"];
 
 export function sitePages() {
   const content = [...core, ...compare, ...cities, ...guidesA, ...guidesB, ...secondChances, ...workCircles, ...weddingNods, ...trust, ...abroad].map((page) => page.path);

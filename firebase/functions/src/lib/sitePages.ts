@@ -18,6 +18,8 @@ export const SITE_PAGES: readonly string[] = [
   "compare/bumble/",
   "compare/hinge/",
   "compare/tinder/",
+  "conversation-cards/",
+  "date-ideas/",
   "dating-bio/",
   "dating/",
   "dating/ahmedabad/",

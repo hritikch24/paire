@@ -10,12 +10,12 @@ For the marketing agent and anyone posting for Paire. Read this, then `PRODUCT_F
 - **Indians abroad** (/indians-abroad/): say plainly that Paire launched in India; nearby matches abroad aren't promised.
 - **Christmas & New Year** (20 Dec – 2 Jan IST): only what is on the homepage then. No price offers unless the owner announces one.
 
-## Coming after the owner deploys (don't link yet)
+## Free tools to give away (all free, no sign-up)
 
-- **Dating bio checker** (/dating-bio/). Give-first angle: "Paste your bio, get six writing tips and a safety check. Nothing you type leaves your browser." Good for replies to people asking for bio help.
-  - Tag: `utm_source=<channel>_bio`.
-  - True claims: free, no sign-up, runs in the browser, examples in English and Hinglish, warns about phone numbers, handles and UPI in bios.
-  - Don't say "AI", "guaranteed more matches", or anything about scoring people.
+- **Dating bio checker** (/dating-bio/): "Paste your bio, get six writing tips and a safety check. Nothing you type leaves your browser." Don't say "AI" or "more matches", and nothing about scoring people.
+- **Conversation cards** (/conversation-cards/): 64 original questions in eight decks; one link shares the same deck with a date. Answers are never typed or stored.
+- **First-date ideas** (/date-ideas/): public first-date ideas by city and budget. Never imply Paire partners with, books or recommends specific venues.
+- Tag links per channel, e.g. `utm_source=threads_cards`, `x_ideas`, `ig_bio`.
 
 ## Every post
 

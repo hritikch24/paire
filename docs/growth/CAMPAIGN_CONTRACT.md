@@ -16,7 +16,9 @@
 | / | General | LIVE |
 | /date-duet/ | First-date planning, couples-to-be, give-first posts | LIVE |
 | /vibe-quiz/ | Light, shareable posts | LIVE |
-| /dating-bio/ | "Fix your bio" give-first posts | after deploy only |
+| /dating-bio/ | "Fix your bio" give-first posts | LIVE |
+| /conversation-cards/ | "Questions to ask" posts, first-date nerves | LIVE after batch 2 deploy |
+| /date-ideas/ | "What to do on a first date in <city>" posts | LIVE after batch 2 deploy |
 | /trust/, /safety/, /verification/ | Women-first and trust messaging | LIVE |
 | /pricing/ | When someone asks about cost | LIVE |
 | /dating/delhi/, /dating/gurugram/, /dating/noida/ | Delhi NCR local posts | LIVE |

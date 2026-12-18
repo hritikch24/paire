@@ -5,6 +5,6 @@
 | 1 | **Protect owner Metrics** | `getMetrics` accepts the fixed key "admin". Anyone who reads the dashboard page source can call it and get first names, genders and cities of recent sign-ups and logins, plus revenue totals. | Members' personal data is exposed; competitors can see revenue. | Require Firebase sign-in with the owner's Google account (an allowlist of UIDs in an env var). Drop first names from the response, or show initials. Needs a functions deploy and a dashboard update. Not done: the code comment says this was the owner's choice. |
 | 2 | **Review the hourly outreach automation** | `~/Projects/paire-outreach` uses the owner's own test accounts to like every eligible Paire member and send "Hi" to each match. | PROMPT 1 forbids fake likes and automated conversations. Real members may take the likes and "Hi" as genuine interest from a person. | Pause the cron, or have the accounts say plainly that they are the Paire team. I'm holding the agent's runs from the 18 Dec evening run until you decide; the script, cron and ledgers are untouched. |
 | 3 | City readiness view on Metrics | Decide where to focus | — | Aggregates by self-declared city, minimum 20 per city, no names |
-| 4 | Deploy `labs-dec-2026` | The bio checker, quiz counts and page names reach production | — | Merge to main (Vercel) plus `firebase deploy --only functions:trackVisit,functions:getMetrics` |
-| 5 | Update /features/ Diwali line | Season ended | Stale claim | Content edit |
+| 4 | ~~Deploy `labs-dec-2026`~~ | Approved by the owner 18 Dec; deployed in batches (see `STATE.md`) | — | Done |
+| 5 | ~~Update /features/ Diwali line~~ | Done in batch 2 | — | Done |
 | 6 | Search Console access for the agent, or weekly exports | Measure the tool pages | — | Read-only |

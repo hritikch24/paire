@@ -18,7 +18,9 @@ export const DUET_EVENTS = ["duet_started", "duet_created", "duet_shared", "duet
  */
 export const TOOL_EVENTS: Readonly<Record<string, readonly string[]>> = {
   "vibe-quiz": ["quiz_started", "quiz_completed", "quiz_shared", "quiz_app_opened"],
-  "dating-bio": ["bio_checked", "bio_example_copied", "bio_prompt_copied", "bio_shared", "bio_app_opened"]
+  "dating-bio": ["bio_checked", "bio_example_copied", "bio_prompt_copied", "bio_shared", "bio_app_opened"],
+  "conversation-cards": ["cards_started", "cards_completed", "cards_shared", "cards_duet_opened", "cards_app_opened"],
+  "date-ideas": ["ideas_generated", "ideas_copied", "ideas_shared", "ideas_duet_opened", "ideas_app_opened"]
 };
 
 /** Event name for a tool page, or undefined when the pair isn't on the list. */

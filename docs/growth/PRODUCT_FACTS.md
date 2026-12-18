@@ -32,7 +32,7 @@ This is the only list of claims marketing may use. If a claim isn't here, don't 
 - Members confirm their email; known disposable inboxes are blocked.
 - There is no caste field. Religion is optional and never used to filter or rank.
 - Your exact location is never shown. Location is off by default.
-- Free tools that need no sign-up: Date Duet (/date-duet/) and the dating vibe quiz (/vibe-quiz/). After deploy: the dating bio checker (/dating-bio/), whose text never leaves the browser.
+- Free tools that need no sign-up (the Paire Lab): Date Duet (/date-duet/), the dating vibe quiz (/vibe-quiz/), the dating bio checker (/dating-bio/; text never leaves the browser), conversation cards (/conversation-cards/; answers are never typed or stored) and first-date ideas (/date-ideas/; public places only, no named venues or partnerships).
 
 ## Never claim
 

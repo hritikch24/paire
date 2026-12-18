@@ -2,7 +2,15 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
-## 2026-12-18 · branch `labs-dec-2026` (not deployed)
+## 2026-12-18 · batch 2 (branch `labs-dec-2026`)
+
+- **New: Paire Lab 03, conversation cards** (/conversation-cards/). Eight decks of eight original questions: interests, travel, food, first dates, values, goals, intentions, just for fun. Share links carry the deck and shuffle number only.
+- **New: Paire Lab 04, first-date ideas** (/date-ideas/). 22 curated idea types filtered by budget, indoors or outdoors, time, little walking and quiet. A city weather or travel note links the city page. Ideas map to Date Duet where they match. No named venues, prices or partnerships.
+- Share images (1200×630) for the bio checker, conversation cards, date ideas and vibe quiz. The Lab tool styles moved to `/labs.css`.
+- /features/ no longer describes Diwali Together as current; it names the Christmas & New Year edition (20 Dec – 2 Jan).
+- Metrics: step counts and dashboard cards for both new tools.
+
+## 2026-12-18 · batch 1 (deployed 18 Dec: functions trackVisit and getMetrics, then main `5e6e714` on Vercel)
 
 - **New: Paire Lab 02, dating bio checker at /dating-bio/.**
   - Six deterministic writing checks: length, a specific detail or common phrase, positive tone, intention, an opening for a reply, readability.
