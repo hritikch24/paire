@@ -278,19 +278,24 @@ async function readGrowth(now: number, excluded: ReadonlySet<string>, joined: Ma
 
   // When new members' conversations became two-way (first 12 messages, sender and time only)
   const newMemberMatches = human.filter((m) => m.participants.some((uid) => joined.has(uid))).slice(0, 300);
-  const firstReciprocal = new Map<string, number>();
+  const firstReciprocal = new Map<string, number>(), firstMessage = new Map<string, number>();
   await Promise.all(newMemberMatches.map(async (m) => {
     const snap = await db.collection(`matches/${m.id}/messages`).orderBy("createdAt").limit(12).select("senderId", "createdAt").get();
-    const at = firstReciprocalAt(snap.docs.map((doc) => ({ senderId: String(doc.get("senderId")), at: millis(doc.get("createdAt")) })));
+    const sent = snap.docs.map((doc) => ({ senderId: String(doc.get("senderId")), at: millis(doc.get("createdAt")) }));
+    for (const message of sent) if (joined.has(message.senderId)) firstMessage.set(message.senderId, Math.min(firstMessage.get(message.senderId) ?? Infinity, message.at));
+    const at = firstReciprocalAt(sent);
     if (at !== null) for (const uid of m.participants) if (joined.has(uid)) firstReciprocal.set(uid, Math.min(firstReciprocal.get(uid) ?? Infinity, at));
   }));
   const toFirstReciprocal = [...firstReciprocal].map(([uid, at]) => at - (joined.get(uid) as number));
+  const toFirstMessage = [...firstMessage].map(([uid, at]) => at - (joined.get(uid) as number));
 
   // North star: weekly members in two-way human conversations (who wrote, never what)
   const threads: Thread[] = [];
+  let humanThreads = 0;
   await Promise.all(liveSnap.docs.map(async (doc) => {
     const participants = (doc.get("participants") as string[] | undefined) ?? [];
     if (participants.length < 2 || participants.some(skip)) return;
+    humanThreads++;
     const messages = db.collection(`matches/${doc.id}/messages`);
     const week = await messages.where("createdAt", ">=", Timestamp.fromMillis(now - 7 * DAY)).select("senderId").limit(300).get();
     const recentSenders = [...new Set(week.docs.map((m) => String(m.get("senderId"))))];
@@ -306,7 +311,7 @@ async function readGrowth(now: number, excluded: ReadonlySet<string>, joined: Ma
 
   return {
     minCohort: MIN_COHORT,
-    northStar: { ...northStar, activeThreads: liveSnap.size, capped: liveSnap.size >= 400 },
+    northStar: { ...northStar, activeThreads: liveSnap.size, humanThreads, messagedThreads: threads.length, oneWayThreads: threads.length - northStar.conversations, capped: liveSnap.size >= 400 },
     active: { dau, wau, mau: active.length },
     funnel30: {
       accounts: accounts30,
@@ -317,7 +322,7 @@ async function readGrowth(now: number, excluded: ReadonlySet<string>, joined: Ma
     },
     retention: { d1: retention(recent, now, 1), d7: retention(recent, now, 7), d30: retention(recent, now, 30) },
     matches: { human30d: human.length, human7d: human.filter((m) => m.at >= now - 7 * DAY).length },
-    timing: { firstMatch: medianHours(toFirstMatch), firstReciprocal: medianHours(toFirstReciprocal), checkedMatches: newMemberMatches.length },
+    timing: { firstMatch: medianHours(toFirstMatch), firstMessage: medianHours(toFirstMessage), firstReciprocal: medianHours(toFirstReciprocal), checkedMatches: newMemberMatches.length },
     cities: cityDensity(active.map((doc) => doc.get("city"))),
     safety: { reports7d, reports30d }
   };
