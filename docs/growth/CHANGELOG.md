@@ -2,6 +2,13 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-18 · batch 5: optional city in onboarding
+
+- Onboarding's Basics step adds an optional "City (optional)" field. It's the same `city` profile field members could already set in Edit Profile.
+- Helper text: "Shown on your profile. Just the city name, never your exact location. You can skip this."
+- The value is cleaned to single spaces and at most 60 characters, the rules' limit. Leaving it empty changes nothing.
+- **Why:** 291 of 351 members active in 30 days had no city (Metrics, 18 Dec), so city density and local campaigns had nothing to work with.
+
 ## 2026-12-18 · batch 4: north star and growth funnel on Metrics
 
 - New sections on Metrics:

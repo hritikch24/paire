@@ -1,7 +1,7 @@
 import { doc, getDoc, setDoc, updateDoc } from "@firebase/firestore/dist/index.cjs.js";
 import { Gender, PrivateInfo, QuickAnswer, UserProfile, UserSettings } from "../types/models";
 import { ageFromBirthDate } from "../utils/age";
-import { defaultSettings } from "../utils/profile";
+import { cleanCity, defaultSettings } from "../utils/profile";
 import { db } from "./firebase";
 
 const profileRef = (uid: string) => doc(db, "users", uid);
@@ -36,6 +36,8 @@ export type BasicsInput = {
   birthDate: string;
   gender: Gender;
   showMe: Gender[];
+  /** Optional city name, as typed. Undefined keeps the saved one. */
+  city?: string;
 };
 
 /**
@@ -57,7 +59,7 @@ export async function saveBasics(
     age,
     gender: input.gender,
     pronouns: existing?.pronouns ?? "",
-    city: existing?.city ?? "",
+    city: input.city === undefined ? existing?.city ?? "" : cleanCity(input.city),
     bio: existing?.bio ?? "",
     photoUrls: existing?.photoUrls ?? [],
     interests: existing?.interests ?? [],

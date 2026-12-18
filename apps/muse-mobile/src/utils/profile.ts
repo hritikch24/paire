@@ -142,3 +142,6 @@ export function profileCompleteness(profile: UserProfile): { percent: number; mi
     missing: checks.filter(([ok]) => !ok).map(([, label]) => label)
   };
 }
+
+/** A city name only: single spaces, at most 60 characters (the rules' limit). */
+export const cleanCity = (value: string) => value.replace(/\s+/g, " ").trim().slice(0, 60).trim();

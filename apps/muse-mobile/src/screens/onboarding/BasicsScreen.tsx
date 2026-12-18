@@ -44,6 +44,7 @@ export function BasicsScreen() {
   const [showMe, setShowMe] = useState<ShowMeOption | null>(
     settings?.showMe?.length ? showMeOptionFor(settings.showMe) : null
   );
+  const [city, setCity] = useState(profile?.city ?? "");
   const [saving, setSaving] = useState(false);
 
   const birthDate = parseBirthDate(birthday);
@@ -64,7 +65,7 @@ export function BasicsScreen() {
     try {
       await saveBasics(
         uid,
-        { displayName: name, birthDate, gender, showMe: gendersForShowMe(showMe) },
+        { displayName: name, birthDate, gender, showMe: gendersForShowMe(showMe), city },
         profile,
         settings
       );
@@ -118,6 +119,17 @@ export function BasicsScreen() {
             : "Only your age is shown. You must be 18 or older."
         }
         error={birthdayError}
+      />
+      <TextField
+        testID="basics-city"
+        label="City (optional)"
+        placeholder="e.g. Delhi"
+        autoCapitalize="words"
+        textContentType="addressCity"
+        maxLength={60}
+        value={city}
+        onChangeText={setCity}
+        helper="Shown on your profile. Just the city name, never your exact location. You can skip this."
       />
       <YStack gap="$2">
         <Text fontWeight="600" fontSize="$2">

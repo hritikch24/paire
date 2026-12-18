@@ -1,6 +1,7 @@
 import { UserProfile } from "../src/types/models";
 import { basicsLines, cardBasics, formatHeight, languageLabels } from "../src/data/basics";
 import {
+  cleanCity,
   defaultSettings,
   defaultShowMeFor,
   firstIncompleteStep,
@@ -125,5 +126,14 @@ describe("older accounts", () => {
     expect(firstIncompleteStep(profile({ gender: "nonbinary" as never }))).toBe("Basics");
     expect(withSettingsDefaults({ showMe: ["woman", "nonbinary" as never] }).showMe).toEqual(["woman"]);
     expect(withSettingsDefaults({ showMe: ["nonbinary" as never] }).showMe).toEqual(["woman", "man"]);
+  });
+});
+
+describe("cleanCity", () => {
+  it("keeps a plain city name within the rules' limit", () => {
+    expect(cleanCity("  New   Delhi ")).toBe("New Delhi");
+    expect(cleanCity("")).toBe("");
+    expect(cleanCity("   ")).toBe("");
+    expect(cleanCity("a".repeat(80))).toHaveLength(60);
   });
 });

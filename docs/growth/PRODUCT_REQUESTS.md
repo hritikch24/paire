@@ -22,7 +22,7 @@
 - **Why:** the north star is 0. All 11 active member-to-member chats are one-way (Metrics, 18 Dec).
 - **Proposal:** experiment E3 in `EXPERIMENTS.md`, behind a flag that stays off until approved. No price change.
 
-## 8. Optional city step in onboarding (open)
+## 8. Optional city step in onboarding (built 18 Dec as an optional field on the Basics step; PROMPT 1 §8.3)
 
 - **Why:** 291 of 351 members active in 30 days have no city, so city pages, local campaigns and density can't use it.
 - **Proposal:** one optional screen ("Which city are you in?", from the 11 city pages plus "Other"). It stores only the city name, never a location, and skipping it changes nothing.
