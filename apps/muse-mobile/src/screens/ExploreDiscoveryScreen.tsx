@@ -14,6 +14,7 @@ import { Icon } from '../components/Icon';
 import { useWebScreenActive } from '../hooks/useWebScreenActive';
 import { useAuthStore } from '../store/authStore';
 import { ChipGroup } from '../components/Chip';
+import { FriendIntroductions } from '../components/FriendIntroductions';
 import {
   MAX_WEEKEND_PICKS,
   WEEKEND_EMOJI,
@@ -514,7 +515,9 @@ export function ExploreDiscoveryScreen({ navigation, route }: Props) {
           ? 'Metro circles'
           : mode === 'weekend'
             ? 'Paire Weekend'
-            : 'Vibe match';
+            : mode === 'friends'
+              ? 'Friend introductions'
+              : 'Vibe match';
   return (
     <Screen scroll header={<ScreenHeader title={title} />}>
       <YStack padding="$4" gap="$4">
@@ -535,7 +538,9 @@ export function ExploreDiscoveryScreen({ navigation, route }: Props) {
                     ? 'train-outline'
                     : mode === 'weekend'
                       ? 'calendar-outline'
-                      : 'sparkles-outline'
+                      : mode === 'friends'
+                        ? 'people-outline'
+                        : 'sparkles-outline'
               }
               size={25}
               color="primary"
@@ -549,10 +554,14 @@ export function ExploreDiscoveryScreen({ navigation, route }: Props) {
               ? 'Meet through your city.'
               : mode === 'weekend'
                 ? 'Up for something this weekend?'
-                : 'Start with a shared vibe.'}
+                : mode === 'friends'
+                  ? 'Play matchmaker.'
+                  : 'Start with a shared vibe.'}
         </Text>
         {mode === 'events' ? (
           <Rooms navigation={navigation} />
+        ) : mode === 'friends' ? (
+          <FriendIntroductions navigation={navigation} />
         ) : (
           <Introductions key={mode} mode={mode} navigation={navigation} />
         )}

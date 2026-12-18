@@ -2,6 +2,15 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-18 · batch 11: friend introductions
+
+- Matches has a new **Friend introductions** row. Members can pick two people they already know on Paire (two matches, or their Duo partner and a match) and introduce them: "Priya thinks you two would get on".
+- Each person sees the other's public profile and the introducer's first name, then says "I'd like to connect" or "No thanks". A match is made only when both say yes. Nobody learns the other's answer early, and the introducer is never told the outcome.
+- Safeguards: the server checks the introducer knows both people and applies the same both-way checks as Vibe match (visibility, incognito, notes-only, age and gender preferences, blocks, no existing match or swipe). Each member can make 3 attempts a day, and a pair can't be re-introduced for 30 days. Introductions expire after 7 days, and anyone can switch off introductions to themselves.
+- A push notification ("A friend introduced you", or a generic line when previews are off) opens the screen.
+- Server-only storage, so no security-rules change (PRODUCT_REQUESTS #9). Account deletion clears a member's introductions and setting.
+- Tests: unit tests (functions and app) and three emulator tests covering strangers, both-yes, a "no", opt-out, the daily limit, Duo partners, blocks and account deletion. Also checked in a browser against local emulators with three test accounts: introduce, receive, accept, match, opt out.
+
 ## 2026-12-18 · batch 10: Paire Weekend
 
 - New Discover shortcut **Weekend** (`/app/?explore=weekend`, also on the welcome screen). Pick up to three things you'd enjoy this weekend and your city, then join.

@@ -61,3 +61,4 @@ export { attributeEventVisit,countEventJoin,countEventMatch,countEventFirstSend,
 export { publicEventListing } from "./eventListing";
 
 export { discoveryIntroduction, listDiscoveryEvents } from "./introductions";
+export { friendIntroduction } from "./friendIntros";

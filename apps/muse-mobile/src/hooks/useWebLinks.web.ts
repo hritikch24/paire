@@ -40,8 +40,8 @@ export function useWebLinks() {
         const id=event;
         navigate = () => navigation.navigate("App",{screen:"EventRoom",params:{id}});
         url.searchParams.delete("event");
-      } else if (["vibes","metro","weekend","events"].includes(url.searchParams.get("explore")??"")) {
-        const mode=url.searchParams.get("explore") as "vibes"|"metro"|"weekend"|"events";
+      } else if (["vibes","metro","weekend","friends","events"].includes(url.searchParams.get("explore")??"")) {
+        const mode=url.searchParams.get("explore") as "vibes"|"metro"|"weekend"|"friends"|"events";
         navigate=()=>navigation.navigate("App",{screen:"ExploreDiscovery",params:{mode}});
         url.searchParams.delete("explore");
       } else if (url.searchParams.get("admin") === "events") {

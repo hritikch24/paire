@@ -36,7 +36,8 @@ const unavailable = () =>
     "failed-precondition",
     "This introduction is no longer available.",
   );
-async function member(tx: Transaction, uid: string) {
+/** A member's profile, settings and discovery entry, read inside a transaction. */
+export async function member(tx: Transaction, uid: string) {
   const [person, settings, mod] = await tx.getAll(
     db.doc("users/" + uid),
     db.doc("users/" + uid + "/private/settings"),
@@ -49,7 +50,7 @@ async function member(tx: Transaction, uid: string) {
     entry: buildDiscoveryEntry(uid, person.data(), settings.data(), mod.data()),
   };
 }
-type Member = Awaited<ReturnType<typeof member>>;
+export type Member = Awaited<ReturnType<typeof member>>;
 function available(m: Member) {
   return m.entry.visible && !m.entry.incognito && !m.entry.requireNote;
 }
@@ -62,8 +63,12 @@ function accepts(m: Member, other: Member) {
     })
   );
 }
-/** `weekendShared`: the activities both picked for Paire Weekend (only these are shown). */
-async function review(
+/**
+ * `other`'s card for `me`, or null unless both are visible to and eligible for each other and
+ * have no match, block or swipe between them. Also used by friend introductions (mode "friend").
+ * `weekendShared`: the activities both picked for Paire Weekend (only these are shown).
+ */
+export async function review(
   tx: Transaction,
   me: Member,
   other: Member,

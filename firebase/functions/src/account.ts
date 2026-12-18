@@ -6,6 +6,7 @@ import { adminAuth, bucket, db } from "./admin";
 import { REGION } from "./config";
 import { purgeVerificationData } from "./verificationCleanup";
 import { purgeDuoData } from "./duos";
+import { purgeFriendIntros } from "./friendIntros";
 import { purgeWeddingData } from "./weddings";
 import { clearChatAccess } from "./chatEntitlement";
 import { clearPresence } from "./presence";
@@ -58,6 +59,7 @@ export async function purgeUserData(uid: string): Promise<void> {
   await db.doc(`vibeIntroMembers/${uid}`).delete();
   await db.doc(`metroCircleMembers/${uid}`).delete();
   await db.doc(`weekendIntroMembers/${uid}`).delete();
+  await purgeFriendIntros(uid);
   await deleteQueryResults(db.collection("introHistory").where("members","array-contains",uid));
   await db.doc(`eventAttribution/${uid}`).delete();
   await deleteQueryResults(db.collectionGroup("eventParticipants").where("uid", "==", uid));

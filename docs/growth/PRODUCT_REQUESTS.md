@@ -29,14 +29,14 @@
 - **Proposal:** one optional screen ("Which city are you in?", from the 11 city pages plus "Other"). It stores only the city name, never a location, and skipping it changes nothing.
 - **Needs:** owner OK (onboarding change); emulator tests.
 
-## 9. In-app friend matchmaking and Paire Weekend (Weekend built 18 Dec, batch 10; friend matchmaking next)
+## 9. In-app friend matchmaking and Paire Weekend (both built 18 Dec: batches 11 and 10)
 
-**Friend matchmaking (tool 5):** members could suggest two of their own matches or Duo partners to each other ("I think you two would get on").
-- Both people must accept before anything is shared.
-- No profile data goes to the friend beyond what the suggested person already shows publicly.
-- Needs a new `introductions` collection, rules, a function to create and accept introductions, notifications and emulator tests.
-- Size: M–L.
-- The web step (`/vouch/`) is live.
+**Friend matchmaking (tool 5): built 18 Dec, batch 11.** A member can introduce two people they already know on Paire (two matches, or their Duo partner and a match).
+- Both must say yes before a match exists. Each sees only the other's public profile card (the same both-way checks as Discover) and the introducer's first name.
+- The introducer is never told the outcome. Anyone can turn introductions to them off.
+- Limits: 3 attempts a day per member, a 30-day cooldown per pair, and 7-day expiry.
+- Server-only collections `friendIntros` and `friendIntroPrefs`, so no rules change was needed.
+- The web step (`/vouch/`) remains live.
 
 **Paire Weekend (tool 6): built 18 Dec, batch 10.** Built as a third introduction mode rather than a profile field, which is more private and needed no rules change.
 - A member picks up to three broad activities and a city for this weekend. Nothing is shown on the public profile.

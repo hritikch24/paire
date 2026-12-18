@@ -17,6 +17,7 @@ import { useLikesYou } from "../hooks/useLikesYou";
 import { useSendPolicy } from "../hooks/useSendPolicy";
 import { usePresence } from "../hooks/usePresence";
 import { chatTitle, otherParticipant, otherSide } from "../services/matchService";
+import { FriendIntroRow } from "../components/FriendIntroductions";
 import { useAuthStore } from "../store/authStore";
 import { useMatchesStore } from "../store/matchesStore";
 import { DiscoverProfile, Match } from "../types/models";
@@ -124,6 +125,9 @@ export function MatchesScreen() {
             <LikesYouRow profiles={likes?.profiles ?? []} count={likes?.count ?? 0} locked={likes?.locked !== false} hasMore={likes?.hasMore} onUpgrade={() => navigation.navigate("Premium")} onOpen={openLiker} onSeeAll={seeAllLikes} {...accepting} />
           </YStack>
         ) : null}
+        <YStack paddingTop="$4">
+          <FriendIntroRow navigation={navigation} />
+        </YStack>
         <EmptyState
           testID="matches-empty"
           icon="heart-outline"
@@ -157,6 +161,7 @@ export function MatchesScreen() {
             </Text>
             {Platform.OS === "web" ? <GiftBanner /> : null}
             <LikesYouRow profiles={likes?.profiles ?? []} count={likes?.count ?? 0} locked={likes?.locked !== false} hasMore={likes?.hasMore} onUpgrade={() => navigation.navigate("Premium")} onOpen={openLiker} onSeeAll={seeAllLikes} {...accepting} />
+            <FriendIntroRow navigation={navigation} />
             {fresh.length ? (
               <YStack gap="$2">
                 <Text
