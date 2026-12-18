@@ -9,13 +9,14 @@
 | 5 | ~~Update /features/ Diwali line~~ | Done in batch 2 | — | Done |
 | 6 | Search Console access for the agent, or weekly exports | Measure the tool pages | — | Read-only |
 
-## 6. Server-side counters for first like, first note and checkout started (open)
+## 6. First like, first note and checkout started (built 18 Dec, batch 8)
 
-- **Why:** the growth funnel on Metrics can't show these steps from stored data alone.
-- **Proposal:** in `swipe`/`acceptLike` and the checkout-creation functions, increment a daily counter doc (`growthDays/{day}`) with `firstLike`, `firstNote` and `checkoutStarted`. The "first" flags would be set once per member.
-- **Cost:** one extra write per event, inside the free tier at current volume.
-- **Needs:** a change to the like and checkout paths. The checkout path must not change the Razorpay → KraftAI → paire.in flow.
-- **Status:** not built; for the owner to approve.
+- **Why:** the growth funnel on Metrics couldn't show these steps.
+- **Built:** worked out by `getMetrics` from records that already exist, so the like, payment and checkout code is unchanged (no new writes, nothing added to the Razorpay → KraftAI → paire.in flow).
+  - Liked / wrote a note: for each member who joined in the last 30 days (up to 600), two count queries on their own sent likes. A note's text is never read; the query only asks whether one exists.
+  - Checkout: members with an order created in the last 30 days in `razorpayOrders`, `upiUnlockOrders`, `ccavenueOrders` or `chatUnlockOrders` (only `uid`, `createdAt`, `mode`, `status` are read). Paid uses the revenue report's rule. Test-mode orders, staff, test and outreach accounts are left out.
+- **Cost:** at most about two count reads per new member each time the growth block refreshes (cached 15 minutes), plus one read per order document.
+- **Limit:** "first" means "has ever", not the date of the first one; this is enough for a 30-day funnel.
 
 ## 7. Let people reply to a paid first message (open; owner decision)
 

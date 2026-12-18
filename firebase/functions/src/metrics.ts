@@ -4,7 +4,7 @@ import { adminAuth, db } from "./admin";
 import { REGION } from "./config";
 import { DUET_EVENTS, deviceKey, istDay, isBot, METRICS_SHARDS, pageKey, sourceKey, TOOL_EVENTS, toolEvent } from "./lib/metrics";
 import { readRevenueMetrics } from "./revenue";
-import { cityDensity, firstReciprocalAt, isAutomated, medianHours, MIN_COHORT, retention, share, Thread, weeklyReciprocal } from "./lib/growthMetrics";
+import { checkoutFunnel, cityDensity, firstReciprocalAt, isAutomated, medianHours, MIN_COHORT, OrderRow, retention, share, Thread, weeklyReciprocal } from "./lib/growthMetrics";
 
 /**
  * Page views from www.paire.in (sent through the site's own /v/ address). Counts
@@ -309,6 +309,25 @@ async function readGrowth(now: number, excluded: ReadonlySet<string>, joined: Ma
   }));
   const northStar = weeklyReciprocal(threads, skip);
 
+  // New members who liked and who wrote a note with a like. Count queries only:
+  // a note's text is never read. Checked in groups of 40 to keep requests modest.
+  const newMembers = [...joined.keys()].filter((uid) => !skip(uid)).slice(0, 600);
+  let liked = 0, noted = 0;
+  for (let i = 0; i < newMembers.length; i += 40) {
+    const results = await Promise.all(newMembers.slice(i, i + 40).map(async (uid) => {
+      const outgoing = db.collection(`swipes/${uid}/outgoing`);
+      const likes = await count(outgoing.where("type", "in", ["like", "super"]).limit(1));
+      // A note only travels with a like, so members who never liked are not checked again.
+      return [likes, likes ? await count(outgoing.where("note", ">", "").limit(1)) : 0];
+    }));
+    for (const [likes, notes] of results) { if (likes) liked++; if (notes) noted++; }
+  }
+
+  // Checkouts opened and paid (existing order records; uid, time, mode and status only)
+  const orderSources = [["razorpayOrders", "razorpay"], ["upiUnlockOrders", "upi"], ["ccavenueOrders", "ccavenue"], ["chatUnlockOrders", "razorpay-chat"]] as const;
+  const orderSnaps = await Promise.all(orderSources.map(([name]) => db.collection(name).select("uid", "createdAt", "mode", "status").get()));
+  const checkout = checkoutFunnel(orderSnaps.flatMap((snap, i) => snap.docs.map((doc) => ({ ...(doc.data() as OrderRow), source: orderSources[i][1] }))), now - 30 * DAY, skip);
+
   return {
     minCohort: MIN_COHORT,
     northStar: { ...northStar, activeThreads: liveSnap.size, humanThreads, messagedThreads: threads.length, oneWayThreads: threads.length - northStar.conversations, capped: liveSnap.size >= 400 },
@@ -318,8 +337,17 @@ async function readGrowth(now: number, excluded: ReadonlySet<string>, joined: Ma
       profilesStarted: started30.length,
       profilesCompleted: completed30,
       startRate: share(started30.length, accounts30),
-      completionRate: share(completed30, started30.length)
+      completionRate: share(completed30, started30.length),
+      checkedMembers: newMembers.length,
+      sentLike: liked,
+      sentNote: noted,
+      likeRate: share(liked, newMembers.length),
+      noteRate: share(noted, newMembers.length),
+      matched: firstMatch.size,
+      messaged: firstMessage.size,
+      twoWay: firstReciprocal.size
     },
+    checkout30: checkout,
     retention: { d1: retention(recent, now, 1), d7: retention(recent, now, 7), d30: retention(recent, now, 30) },
     matches: { human30d: human.length, human7d: human.filter((m) => m.at >= now - 7 * DAY).length },
     timing: { firstMatch: medianHours(toFirstMatch), firstMessage: medianHours(toFirstMessage), firstReciprocal: medianHours(toFirstReciprocal), checkedMatches: newMemberMatches.length },

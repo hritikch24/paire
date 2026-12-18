@@ -90,3 +90,29 @@ export function cityDensity(cities: unknown[], min = MIN_COHORT): { cities: { ci
 export function share(part: number, whole: number): number | null {
   return whole >= MIN_COHORT ? Math.round((part / whole) * 1000) / 10 : null;
 }
+
+export type OrderRow = { uid: unknown; createdAt: unknown; mode?: unknown; status?: unknown; source?: string };
+/** Same rule as the revenue report: UPI orders are paid once approved, the others once paid. */
+const isPaid = (order: OrderRow) => order.status === (order.source === "upi" ? "approved" : "paid");
+const orderTime = (value: unknown) => {
+  if (typeof value === "number") return value;
+  const ms = (value as { toMillis?: () => number } | null)?.toMillis?.();
+  return typeof ms === "number" ? ms : 0;
+};
+
+/**
+ * Checkout funnel since `since`: members who opened a checkout (an order was created
+ * for them) and how many of those have a paid order in the same window. Test-mode
+ * orders and excluded accounts are left out.
+ */
+export function checkoutFunnel(orders: OrderRow[], since: number, excluded: (uid: string) => boolean): { started: number; paid: number; rate: number | null } {
+  const started = new Set<string>(), paid = new Set<string>();
+  for (const order of orders) {
+    if (typeof order.uid !== "string" || !order.uid || excluded(order.uid) || order.mode === "test") continue;
+    if (orderTime(order.createdAt) < since) continue;
+    started.add(order.uid);
+    if (isPaid(order)) paid.add(order.uid);
+  }
+  return { started: started.size, paid: paid.size, rate: share(paid.size, started.size) };
+}
+

@@ -1,4 +1,4 @@
-import { cityDensity, firstReciprocalAt, isAutomated, medianHours, MIN_COHORT, retention, share, weeklyReciprocal } from "../src/lib/growthMetrics";
+import { checkoutFunnel, cityDensity, firstReciprocalAt, isAutomated, medianHours, MIN_COHORT, retention, share, weeklyReciprocal } from "../src/lib/growthMetrics";
 import { customerCounts } from "../src/lib/revenue";
 
 const DAY = 86_400_000;
@@ -73,5 +73,28 @@ describe("accounts left out", () => {
       order("6", "c", "refunded"), order("7", "d", "chargeback"), order("8", "e", "refunded", { mode: "test" }), order("9", "f", "failed")
     ], [], new Set(["t"]));
     expect(result).toEqual({ payingMembers: 2, refundedOrders: 2, refundedRupees: 698 });
+  });
+});
+
+describe("checkout funnel", () => {
+  const ts = (ms: number) => ({ toMillis: () => ms });
+  it("counts distinct members who opened and paid, without test orders or excluded accounts", () => {
+    const orders = [
+      { uid: "a", createdAt: 1000, status: "created" },
+      { uid: "a", createdAt: ts(2000), status: "paid" },
+      { uid: "b", createdAt: 1500, status: "created" },
+      { uid: "c", createdAt: 1500, status: "approved", source: "upi" },
+      { uid: "g", createdAt: 1500, status: "approved", source: "razorpay" },
+      { uid: "d", createdAt: 1500, status: "paid", mode: "test" },
+      { uid: "bot", createdAt: 1500, status: "paid" },
+      { uid: "e", createdAt: 10, status: "paid" },
+      { uid: null, createdAt: 1500, status: "paid" },
+      { uid: "f", createdAt: "soon", status: "paid" }
+    ];
+    expect(checkoutFunnel(orders, 500, (uid) => uid === "bot")).toEqual({ started: 4, paid: 2, rate: null });
+  });
+  it("gives a rate once 20 members started", () => {
+    const orders = Array.from({ length: 20 }, (_, i) => ({ uid: `m${i}`, createdAt: 900, status: i < 5 ? "paid" : "created" }));
+    expect(checkoutFunnel(orders, 0, () => false)).toEqual({ started: 20, paid: 5, rate: 25 });
   });
 });

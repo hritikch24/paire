@@ -67,7 +67,7 @@ These are worked out on the server from data Paire already stores, when the owne
 | city density | self-declared city of members active in 30 days |
 | safety | reports filed in 7 and 30 days (counts only) |
 
-**Not measured yet:** first_like_sent, first_note_sent and checkout_started need server-side counters in the like and checkout paths. Proposed in `PRODUCT_REQUESTS.md`, not built.
+**Server-derived funnel steps (batch 8):** `growth.funnel30.sentLike` / `sentNote` (new members in 30 days who have sent a like / a like with a note; count queries, note text never read), `matched`, `messaged`, `twoWay`, and `growth.checkout30` `{started, paid, rate}` from existing order records (test-mode orders excluded; paid = revenue report rule). Rates appear from 20 people.
 
 **Privacy rules:**
 - Every rate, median and city needs at least 20 people (`MIN_COHORT`); smaller groups show "—" or "Smaller cities (grouped)".

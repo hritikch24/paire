@@ -2,6 +2,12 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-18 · batch 8: like, note and checkout steps on Metrics
+
+- Metrics now shows "New members, step by step (last 30 days)": account → started profile → finished profile → sent a like → sent a note with a like → got a match → sent a message → had a two-way chat.
+- "Checkouts, all members (last 30 days)": members who opened a checkout and how many paid.
+- Worked out from records Paire already keeps; the like, payment and checkout code is unchanged. Note text is never read. See PRODUCT_REQUESTS #6.
+
 ## 2026-12-18 · batch 7: Vouch for a friend (Paire Lab 05)
 
 - `/vouch/`: pick how you know a friend and up to three qualities, then add one optional sentence. The page writes a line the friend can put on their own dating profile ("My college friend says I'm…"). You send it to them; they decide.
