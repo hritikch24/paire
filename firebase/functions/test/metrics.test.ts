@@ -1,4 +1,5 @@
-import { deviceKey, istDay, isBot, pageKey, sourceKey } from "../src/lib/metrics";
+import { deviceKey, istDay, isBot, pageKey, sourceKey, TOOL_EVENTS, toolEvent } from "../src/lib/metrics";
+import { SITE_PAGES } from "../src/lib/sitePages";
 
 describe("anonymous visit counting", () => {
   test("only known pages become keys", () => {
@@ -29,5 +30,27 @@ describe("anonymous visit counting", () => {
     expect(deviceKey("Mozilla/5.0 (Linux; Android 15) Mobile")).toBe("phone");
     expect(deviceKey("Mozilla/5.0 (Macintosh; Intel Mac OS X 15_0)")).toBe("computer");
     expect(istDay(Date.parse("2026-10-13T19:00:00Z"))).toBe("2026-10-14");
+  });
+
+  test("every generated site page gets its own key; unknown paths stay other", () => {
+    expect(pageKey("/compare/tinder/")).toBe("compare-tinder");
+    expect(pageKey("/pricing?utm_source=x")).toBe("pricing");
+    expect(pageKey("/dating-bio/")).toBe("dating-bio");
+    expect(pageKey("/compare/tinder/extra/")).toBe("other");
+    expect(pageKey("/pricing/../../admin/")).toBe("other");
+    for (const path of SITE_PAGES) {
+      expect(path).toMatch(/^[a-z0-9-]+(\/[a-z0-9-]+)*\/$/);
+      expect(pageKey(`/${path}`)).not.toBe("other");
+    }
+    expect(SITE_PAGES.length).toBeLessThan(400);
+  });
+
+  test("tool events: only listed page and event pairs count", () => {
+    expect(toolEvent("vibe-quiz", "quiz_completed")).toBe("quiz_completed");
+    expect(toolEvent("dating-bio", "bio_checked")).toBe("bio_checked");
+    expect(toolEvent("dating-bio", "quiz_completed")).toBeUndefined();
+    expect(toolEvent("pricing", "bio_checked")).toBeUndefined();
+    expect(toolEvent("vibe-quiz", { e: 1 })).toBeUndefined();
+    for (const events of Object.values(TOOL_EVENTS)) for (const event of events) expect(event).toMatch(/^[a-z_]{3,30}$/);
   });
 });

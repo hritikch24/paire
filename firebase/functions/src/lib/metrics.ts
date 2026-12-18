@@ -3,6 +3,8 @@
  * user IDs. A page view adds 1 to today's totals by page, source and device; the
  * browser itself says whether it's its first visit today (localStorage).
  */
+import { SITE_PAGES } from "./sitePages";
+
 export const METRICS_SHARDS = 10;
 
 /** India's calendar day, "2026-10-13". */
@@ -10,13 +12,27 @@ export const istDay = (now = Date.now()) => new Date(now + 5.5 * 3_600_000).toIS
 
 export const DUET_EVENTS = ["duet_started", "duet_created", "duet_shared", "duet_compared", "duet_downloaded", "duet_app_opened"] as const;
 
+/**
+ * Anonymous action counts for the free no-sign-up tools, by page key. Nothing about
+ * what a visitor typed or chose is ever sent: only which step happened.
+ */
+export const TOOL_EVENTS: Readonly<Record<string, readonly string[]>> = {
+  "vibe-quiz": ["quiz_started", "quiz_completed", "quiz_shared", "quiz_app_opened"],
+  "dating-bio": ["bio_checked", "bio_example_copied", "bio_prompt_copied", "bio_shared", "bio_app_opened"]
+};
+
+/** Event name for a tool page, or undefined when the pair isn't on the list. */
+export function toolEvent(page: string, event: unknown): string | undefined {
+  return typeof event === "string" && TOOL_EVENTS[page]?.includes(event) ? event : undefined;
+}
+
 const PAGES = ["/date-duet/", "/circles/", "/vibe-quiz/", "/", "/app/", "/diwali-together/", "/garba-nights/", "/privacy/", "/terms/", "/safety/", "/community-guidelines/", "/refunds/", "/contact/", "/delete-account/", "/auth/action/"];
 
 /** Known pages only (Firestore map keys can't hold "/" or "."). */
 export function pageKey(path: unknown): string {
   if (typeof path !== "string") return "other";
   const clean = path.split(/[?#]/)[0].replace(/\/?$/, "/");
-  const page = clean.startsWith("/app/") ? "/app/" : PAGES.includes(clean) ? clean : "other";
+  const page = clean.startsWith("/app/") ? "/app/" : PAGES.includes(clean) || SITE_PAGES.includes(clean.slice(1)) ? clean : "other";
   return page === "/" ? "home" : page.replace(/^\/|\/$/g, "").replace(/\//g, "-");
 }
 

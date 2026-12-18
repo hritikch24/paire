@@ -68,7 +68,7 @@ export const guidesB = [
       ["What should I write in my dating bio?", "One thing you love, one specific detail about you, and an easy question or invitation someone can reply to."],
       ["What is a good dating bio for men in India?", "Be specific and warm: mention a real interest, something you're learning or a favourite place, and end with a question. Avoid lists of demands."]
     ],
-    related: ["guides/first-message-examples/", "guides/first-date-ideas-india/", "features/", "verification/"]
+    related: ["dating-bio/", "guides/first-message-examples/", "guides/first-date-ideas-india/", "features/", "verification/"]
   },
   {
     path: "guides/first-message-examples/", parent, crumb: "First message examples", published: D, updated: D, eyebrow: "GUIDE · CONVERSATIONS",
@@ -101,7 +101,7 @@ export const guidesB = [
       ["What is a good first message on a dating app?", "Mention something specific from their profile, add a little about you, and ask one easy question, for example: 'Your Ladakh photo has me jealous. Was it as cold as it looks?'"],
       ["Should I send a note with a like?", "Yes. On Paire a like with a note shows you read their profile, and some people only accept likes with notes."]
     ],
-    related: ["guides/dating-profile-bio-examples/", "guides/first-date-ideas-india/", "features/", "compare/hinge/"]
+    related: ["guides/dating-profile-bio-examples/", "dating-bio/", "guides/first-date-ideas-india/", "features/", "compare/hinge/"]
   },
   {
     path: "guides/dating-app-for-serious-relationships-india/", parent, crumb: "Serious relationships", published: D, updated: D, eyebrow: "GUIDE · INTENTIONS",

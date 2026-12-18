@@ -2,7 +2,7 @@ import { DocumentSnapshot, FieldValue, Query, Timestamp } from "firebase-admin/f
 import { HttpsError, onCall, onRequest } from "firebase-functions/v2/https";
 import { adminAuth, db } from "./admin";
 import { REGION } from "./config";
-import { DUET_EVENTS, deviceKey, istDay, isBot, METRICS_SHARDS, pageKey, sourceKey } from "./lib/metrics";
+import { DUET_EVENTS, deviceKey, istDay, isBot, METRICS_SHARDS, pageKey, sourceKey, TOOL_EVENTS, toolEvent } from "./lib/metrics";
 import { readRevenueMetrics } from "./revenue";
 
 /**
@@ -25,8 +25,13 @@ export const trackVisit = onRequest({ region: REGION, maxInstances: 10, memory: 
   const source = sourceKey({ utm: body.s, referrer: body.r, fbclid: body.f, gclid: body.g });
   const shard = Math.floor(Math.random() * METRICS_SHARDS);
   if (body.e !== undefined) {
-    if (page !== "date-duet" || !(DUET_EVENTS as readonly unknown[]).includes(body.e)) { response.sendStatus(400); return; }
-    await db.doc(`metricsDays/${day}_${shard}`).set({ day, dateDuet: { [String(body.e)]: FieldValue.increment(1) } }, { merge: true });
+    if (page === "date-duet" && (DUET_EVENTS as readonly unknown[]).includes(body.e)) {
+      await db.doc(`metricsDays/${day}_${shard}`).set({ day, dateDuet: { [String(body.e)]: FieldValue.increment(1) } }, { merge: true });
+      response.sendStatus(204); return;
+    }
+    const event = toolEvent(page, body.e);
+    if (!event) { response.sendStatus(400); return; }
+    await db.doc(`metricsDays/${day}_${shard}`).set({ day, tools: { [page]: { [event]: FieldValue.increment(1) } } }, { merge: true });
     response.sendStatus(204); return;
   }
   const firstToday = body.n === 1;
@@ -74,12 +79,17 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
   const visitDocs = await db.collection("metricsDays").where("day", ">=", days[0]).get();
   const daily = Object.fromEntries(days.map((day) => [day, { views: 0, visitors: 0, signups: 0 }]));
   const pages: Counts = {}, sources: Counts = {}, devices: Counts = {}, dateDuet: Counts = Object.fromEntries(DUET_EVENTS.map(event => [event, 0]));
+  const tools: Record<string, Counts> = Object.fromEntries(Object.entries(TOOL_EVENTS).map(([page, events]) => [page, Object.fromEntries(events.map((event) => [event, 0]))]));
   for (const doc of visitDocs.docs) {
     const row = daily[doc.get("day")];
     if (!row) continue;
     row.views += doc.get("views") ?? 0;
     row.visitors += doc.get("visitors") ?? 0;
-    if (doc.get("day") >= days[23]) addInto(dateDuet, doc.get("dateDuet"));
+    if (doc.get("day") >= days[23]) {
+      addInto(dateDuet, doc.get("dateDuet"));
+      const toolCounts = doc.get("tools");
+      if (toolCounts && typeof toolCounts === "object") for (const page of Object.keys(tools)) addInto(tools[page], (toolCounts as Record<string, unknown>)[page]);
+    }
     addInto(pages, doc.get("pages")); addInto(sources, doc.get("sources")); addInto(devices, doc.get("devices"));
   }
 
@@ -187,12 +197,13 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
       today: daily[days[29]],
       last7: days.slice(23).reduce((sum, day) => ({ views: sum.views + daily[day].views, visitors: sum.visitors + daily[day].visitors }), { views: 0, visitors: 0 }),
       daily: days.map((day) => ({ day, ...daily[day] })),
-      pages: top(pages), sources: top(sources), devices: top(devices)
+      pages: top(pages, 25), sources: top(sources), devices: top(devices)
     },
     accounts,
     returning,
     notifications,
     dateDuet,
+    tools,
     people: { newSignups: newPeople.map(describe), recentLogins: seenPeople.map(describe) },
     profiles: {
       total: profiles - testDocs.length,

@@ -50,12 +50,19 @@
   ];
   var root = document.getElementById("quiz");
   var scores, step;
+  // Anonymous step counts for the owner's Metrics (once per page load each). Only the
+  // step name is sent, never an answer or result.
+  var sent = {};
+  function track(e) {
+    if (sent[e] || navigator.webdriver) return; sent[e] = 1;
+    try { var body = JSON.stringify({ p: "/vibe-quiz/", e: e }); if (navigator.sendBeacon) navigator.sendBeacon("/v/", new Blob([body], { type: "text/plain" })); } catch (err) {}
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function intro() {
     root.innerHTML = '<div class="quiz-start"><button class="button" id="quiz-go" type="button">Start the quiz <span aria-hidden="true">→</span></button></div>';
     document.getElementById("quiz-go").onclick = start;
   }
-  function start() { scores = { cozy: 0, night: 0, spark: 0, movie: 0 }; step = 0; ask(); }
+  function start() { track("quiz_started"); scores = { cozy: 0, night: 0, spark: 0, movie: 0 }; step = 0; ask(); }
   function ask() {
     var item = QUESTIONS[step];
     var html = '<p class="eyebrow">QUESTION ' + (step + 1) + ' OF ' + QUESTIONS.length + '</p><div class="quiz-progress" aria-hidden="true"><span style="width:' + (step / QUESTIONS.length) * 100 + '%"></span></div><p class="quiz-q">' + esc(item.q) + '</p><div class="quiz-options">';
@@ -85,8 +92,13 @@
       '<div class="quiz-actions">' + (mine ? '<a class="ghost" id="quiz-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + shareUrl(key)) + '">Share on WhatsApp</a><button class="ghost" type="button" id="quiz-share">Share or copy link</button>' : '') + '<button class="ghost" type="button" id="quiz-again">' + (mine ? "Take it again" : "Take the quiz") + '</button></div>' +
       '<p class="fine" id="quiz-note" role="status"></p></div>';
     document.getElementById("quiz-again").onclick = start;
+    if (mine) track("quiz_completed");
+    root.querySelector('a[href^="/app/"]').addEventListener("click", function () { track("quiz_app_opened"); });
+    var wa = document.getElementById("quiz-wa");
+    if (wa) wa.addEventListener("click", function () { track("quiz_shared"); });
     var share = document.getElementById("quiz-share");
     if (share) share.onclick = function () {
+      track("quiz_shared");
       var url = shareUrl(key), note = document.getElementById("quiz-note");
       if (navigator.share) { navigator.share({ title: "What's your dating vibe?", text: text, url: url }).catch(function () {}); return; }
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { note.textContent = "Link copied. Send it to your group chat!"; }, function () { note.textContent = url; });

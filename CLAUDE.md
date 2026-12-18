@@ -41,3 +41,5 @@ Read `docs/presence-and-paid-chat.md`. Paid sending, Unlimited Chat sales and pr
 ## Other docs
 
 `README.md` (overview), `PROJECT_STATE.md` (state), `docs/launch-web.md` (web launch and variables), `docs/architecture.md`, `FIX_LOG.md` (detailed history).
+
+Growth work (free tools, analytics events, marketing handoff): start at `docs/growth/STATE.md`. After adding a content page, run `node apps/web/scripts/site-pages.mjs` so metrics count it by name.

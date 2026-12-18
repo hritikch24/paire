@@ -72,6 +72,10 @@
     <p class="m-section">DATE DUET · LAST 7 DAYS</p>
     <div class="m-grid" id="date-duet-funnel"></div>
     <p class="m-sub">Anonymous action counts: started, created, shared/copied, compared, image exports and app-link clicks. These are actions, not unique people, delivered invitations or account sign-ups.</p>
+
+    <p class="m-section">FREE TOOLS · LAST 7 DAYS</p>
+    <div class="m-grid" id="tools-funnel"></div>
+    <p class="m-sub">Anonymous step counts from the vibe quiz and the dating bio checker. Nothing a visitor typed or picked is sent; these show only that a step happened.</p>
     <p class="m-section">WHO JOINED AND WHO'S ON</p>
     <div class="m-panels m-two">
       <div class="m-panel"><h3>New sign-ups, last 7 days</h3><ul class="m-people" id="new-people"></ul></div>
@@ -131,7 +135,9 @@
       return `<li><b>${esc(p.name)}</b><small>${esc(details)}</small><time>${esc(ago(p.at))}</time></li>`;
     }).join("") : `<li><small>${esc(empty)}</small></li>`;
   };
-  const PAGE_NAMES = { home: "Home", app: "Web app (/app/)", "diwali-together": "Diwali Together", "garba-nights": "Garba Nights (old link)", "auth-action": "Email links (/auth/action/)", other: "Other" };
+  const PAGE_NAMES = { home: "Home", app: "Web app (/app/)", "diwali-together": "Diwali Together", "garba-nights": "Garba Nights (old link)", "auth-action": "Email links (/auth/action/)", "dating-bio": "Dating bio checker", "vibe-quiz": "Vibe quiz", "date-duet": "Date Duet", other: "Other (unlisted pages)" };
+    // Nested site pages arrive as "compare-tinder"; show them as their real path.
+    const pagePath = (n) => { for (const prefix of ["indians-abroad", "dating", "compare", "guides", "circles"]) if (n.startsWith(`${prefix}-`)) return `/${prefix}/${n.slice(prefix.length + 1)}/`; return `/${n}/`; };
 
   async function load() {
     $("updated").textContent = "Refreshing…";
@@ -144,6 +150,8 @@
       $("payment-note").textContent = `Sales include ₹${fmt((m.plus.manualRupees ?? 0) + (m.unlimitedChat?.manualRupees ?? 0))} in owner-confirmed receipts awaiting gateway confirmation. Complimentary passes and test payments are excluded. Refunds and chargebacks are excluded once recorded.`;
       cards("premium-24h", m.premium24h ? [[fmt(m.premium24h.buyers), "unique Premium buyers"], [fmt(m.premium24h.orders), "Premium purchases"], [`₹${fmt(m.premium24h.rupees)}`, "Premium revenue"], [fmt(m.premium24h.manualOrders), "owner-confirmed purchases"]] : [["—", "Recent purchases unavailable; refresh shortly"]]);
       cards("date-duet-funnel", m.dateDuet ? [[fmt(m.dateDuet.duet_started), "Duets started"], [fmt(m.dateDuet.duet_created), "invite links created"], [fmt(m.dateDuet.duet_shared), "share / copy actions"], [fmt(m.dateDuet.duet_compared), "blueprints compared"], [fmt(m.dateDuet.duet_downloaded), "story cards exported"], [fmt(m.dateDuet.duet_app_opened), "app-link clicks"]] : [["—", "Duet activity unavailable"]]);
+      const tq = m.tools?.["vibe-quiz"], tb = m.tools?.["dating-bio"];
+      cards("tools-funnel", m.tools ? [[fmt(tq?.quiz_started ?? 0), "vibe quizzes started"], [fmt(tq?.quiz_completed ?? 0), "vibe quizzes finished"], [fmt(tq?.quiz_shared ?? 0), "quiz results shared"], [fmt(tq?.quiz_app_opened ?? 0), "quiz app-link clicks"], [fmt(tb?.bio_checked ?? 0), "bios checked"], [fmt((tb?.bio_example_copied ?? 0) + (tb?.bio_prompt_copied ?? 0)), "bio lines copied"], [fmt(tb?.bio_shared ?? 0), "bio checker shares"], [fmt(tb?.bio_app_opened ?? 0), "bio checker app-link clicks"]] : [["—", "Tool activity unavailable"]]);
       cards("returning", [[fmt(m.returning?.active24h ?? 0), "returning members active, 24 hours"], [fmt(m.returning?.active7d ?? 0), "returning members active, 7 days"], [fmt(m.returning?.signIns24h ?? 0), "returning sign-ins, 24 hours"], [fmt(m.returning?.signIns7d ?? 0), "returning sign-ins, 7 days"]]);
       cards("notifications", [[fmt(m.notifications?.browsers ?? 0), "registered browsers"], [fmt(m.notifications?.attempts7d ?? 0), "reminder attempts"], [fmt(m.notifications?.acceptedMembers7d ?? 0), "member reminders accepted"], [fmt(m.notifications?.opens7d ?? 0), "reminder opens"]]);
       people("new-people", m.people?.newSignups ?? [], "No new sign-ups this week.");
@@ -153,7 +161,7 @@
       const short = (day) => new Date(`${day}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
       $("axis-start").textContent = short(m.visits.daily[0].day); $("axis-end").textContent = short(m.visits.daily.at(-1).day);
       list("sources", m.visits.sources, (n) => SOURCE_NAMES[n] || (n.startsWith("utm_") ? `Link tag: ${n.slice(4)}` : n[0].toUpperCase() + n.slice(1)));
-      list("pages", m.visits.pages, (n) => PAGE_NAMES[n] || `/${n}/`);
+      list("pages", m.visits.pages, (n) => PAGE_NAMES[n] || pagePath(n));
       list("devices", m.visits.devices, (n) => n[0].toUpperCase() + n.slice(1));
       $("updated").textContent = `Updated ${new Date(m.generatedAt).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}`;
     } catch {
