@@ -50,6 +50,9 @@ Source is the evidence. Where a row says "assumption", nobody has re-checked it 
 | First-party visit counts and owner Metrics | LIVE | Cookieless counts; owner page at /metrics | `firebase/functions/src/metrics.ts` |
 | Per-page counts for all site pages, tool step counts | LIVE | Functions deployed 18 Dec | `docs/web-changes.md` |
 | Vouch for a friend (Paire Lab 05) | LIVE | Consent-based, nothing stored | `apps/web/site/vouch/` |
+| Love language quiz (Paire Lab 06) | LIVE | Reflection quiz, original questions; not the book's assessment; answers stay in the browser | `apps/web/site/love-language-quiz/`, `apps/web/site/lab/` |
+| Texting style quiz (Paire Lab 07) | LIVE | Reflection quiz with tips to keep a new chat going; answers stay in the browser | `apps/web/site/texting-style-quiz/`, `apps/web/site/lab/` |
+| Funnel steps on Metrics (like, note, checkout) | LIVE | Derived from existing records; note text never read | `firebase/functions/src/metrics.ts` |
 | North star and growth funnel on Metrics | LIVE | Counts only, minimum cohort 20 | `firebase/functions/src/lib/growthMetrics.ts` |
 | Campaign landing pages (/c/<slug>/) | LIVE | Data-driven, validated, noindex; see CAMPAIGN_CONTRACT.md | `apps/web/content/campaigns.mjs` |
 | Meta Pixel | INACTIVE unless configured | Only when `PAIRE_META_PIXEL_ID` is set | `apps/web/scripts/build.mjs` |

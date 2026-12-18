@@ -15,6 +15,7 @@ For the marketing agent and anyone posting for Paire. Read this, then `PRODUCT_F
 - **Dating bio checker** (/dating-bio/): "Paste your bio, get six writing tips and a safety check. Nothing you type leaves your browser." Don't say "AI" or "more matches", and nothing about scoring people.
 - **Conversation cards** (/conversation-cards/): 64 original questions in eight decks; one link shares the same deck with a date. Answers are never typed or stored.
 - **First-date ideas** (/date-ideas/): public first-date ideas by city and budget. Never imply Paire partners with, books or recommends specific venues.
+- **Love language quiz** (/love-language-quiz/) and **Texting style quiz** (/texting-style-quiz/): 2-minute reflection quizzes; answers stay in the browser. Call them "for fun" or "reflection", never "scientific", "accurate" or "proven". Don't use "The 5 Love Languages" as our name or imply any link with the book.
 - Tag links per channel, e.g. `utm_source=threads_cards`, `x_ideas`, `ig_bio`.
 
 ## Every post

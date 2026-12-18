@@ -19,6 +19,9 @@
 | /dating-bio/ | "Fix your bio" give-first posts | LIVE |
 | /conversation-cards/ | "Questions to ask" posts, first-date nerves | LIVE |
 | /date-ideas/ | "What to do on a first date in <city>" posts | LIVE |
+| /vouch/ | Friends and wingmates; "my friend deserves someone great" posts | LIVE |
+| /love-language-quiz/ | "How do you feel cared for?" posts; reflection only | LIVE |
+| /texting-style-quiz/ | Texting habits, voice notes, "dry texter" talk; tips to keep a chat going | LIVE |
 | /trust/, /safety/, /verification/ | Women-first and trust messaging | LIVE |
 | /pricing/ | When someone asks about cost | LIVE |
 | /dating/delhi/, /dating/gurugram/, /dating/noida/ | Delhi NCR local posts | LIVE |

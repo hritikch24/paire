@@ -2,6 +2,15 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-18 · batch 9: two reflection quizzes (Paire Lab 06 and 07)
+
+- `/love-language-quiz/`: eight everyday questions on how you like to feel cared for (kind words, time together, helping hands, thoughtful gifts, closeness). Shows your mix, a line for your profile and a question to ask a match.
+- `/texting-style-quiz/`: eight questions on how you chat when getting to know someone (voice notes, quick replies, paragraphs, memes, let's-just-meet), with a tip to keep a new chat going. Aimed at the one-way chat problem from batch 4.
+- One shared engine in `apps/web/site/lab/` (`quiz-core.mjs` scoring, `quiz.mjs` page runner, DOM only). Every question has one option per result, ties go to the latest answers, and the mix always adds up to 100 and leads with the result.
+- Answers never leave the browser. A shared link carries only the result key (`?r=voice&utm_source=quiz_share`), and a friend's link shows their result without a mix.
+- Labelled as reflection, not a scientific test. The love-language page credits Gary Chapman's book and says it isn't the official assessment and isn't connected with the author or publisher.
+- Also: share images, sitemap, llms.txt, homepage Lab line, cross-links from the other Lab pages, Metrics cards, and campaign tool options.
+
 ## 2026-12-18 · batch 8: like, note and checkout steps on Metrics
 
 - Metrics now shows "New members, step by step (last 30 days)": account → started profile → finished profile → sent a like → sent a note with a like → got a match → sent a message → had a two-way chat.

@@ -83,7 +83,7 @@ test("date ideas: no named venues, prices or partnerships; links and city pages 
 });
 
 test("new tool pages: one H1, canonical, share image, FAQ, and only step names are sent", () => {
-  for (const page of ["conversation-cards", "date-ideas", "dating-bio", "vibe-quiz", "vouch"]) {
+  for (const page of ["conversation-cards", "date-ideas", "dating-bio", "vibe-quiz", "vouch", "love-language-quiz", "texting-style-quiz"]) {
     const html = read(`site/${page}/index.html`);
     assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, page);
     assert.match(html, new RegExp(`<link rel="canonical" href="%SITE_URL%/${page}/">`), page);

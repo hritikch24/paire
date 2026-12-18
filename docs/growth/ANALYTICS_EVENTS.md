@@ -16,6 +16,7 @@ Keys use the path without the outer slashes, with "/" turned into "-" (`/compare
 - `duet_invite` and `duet_result`: shared Date Duet links.
 - `cards_share`: shared conversation cards.
 - `vouch_share`: the link inside a sent vouch.
+- `quiz_share`: a shared love-language or texting-style quiz result (`?r=<result key>` shows the friend's result; never their answers).
 - `c_…`: campaign pages.
 
 ## Tool steps
@@ -42,6 +43,7 @@ Body `{ p: "/tool/", e: "event" }`. Each event is sent at most once per page loa
 | /date-ideas/ | ideas_copied, ideas_shared | copy the list; share the page |
 | /date-ideas/ | ideas_duet_opened, ideas_app_opened | link to Date Duet / to /app/ |
 | /vouch/ | vouch_created, vouch_copied, vouch_shared, vouch_app_opened | vouch written / copied / sent / app link |
+| /love-language-quiz/, /texting-style-quiz/ | quiz_started, quiz_completed, quiz_line_copied, quiz_shared, quiz_app_opened | first answer / result shown / profile line copied / result shared / app link |
 | /c/<slug>/ (page key `campaign`) | campaign_cta_clicked, campaign_app_opened | the tool button / any app link on a campaign page |
 
 Storage: `metricsDays/{day}_{shard}.tools.{page}.{event}` (new), and the existing `dateDuet.{event}`. `getMetrics` returns 7-day totals as `tools` and `dateDuet`.

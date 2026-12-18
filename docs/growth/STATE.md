@@ -12,6 +12,8 @@ Last updated: 18 Dec 2026, Claude (PROMPT 1 session 1).
 - **Batch 5 (live 18 Dec, `main` `03f1016`):** optional city field on onboarding's Basics step (#8).
 - **Batch 6 (live 18 Dec, `main` `5651cb6`):** Date Duet link tags and next-step links.
 - **Batch 7 (live 18 Dec, `main` `e5c985c`):** `/vouch/` (Vouch for a friend, Lab 05); functions redeployed.
+- **Batch 8 (live 18 Dec, `main` `50eb390`):** Metrics funnel steps: sent a like, sent a note, matched, messaged, two-way chat; checkouts opened vs paid (PRODUCT_REQUESTS #6). First reading: 250 of 371 new members liked, 36 matched, 4 messaged, 0 two-way; 29 checkouts opened, 14 paid.
+- **Batch 9 (18 Dec):** `/love-language-quiz/` (Lab 06) and `/texting-style-quiz/` (Lab 07) on one shared quiz engine (`apps/web/site/lab/`). Reflection quizzes; answers stay in the browser.
 - Handoff docs: `docs/growth/` (start with `MARKETING_HANDOFF.md` and `PRIORITIZED_BACKLOG.md`).
 
 ## How to deploy a batch (owner approved on 18 Dec)

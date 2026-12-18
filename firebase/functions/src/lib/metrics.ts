@@ -22,6 +22,8 @@ export const TOOL_EVENTS: Readonly<Record<string, readonly string[]>> = {
   "conversation-cards": ["cards_started", "cards_completed", "cards_shared", "cards_duet_opened", "cards_app_opened"],
   "date-ideas": ["ideas_generated", "ideas_copied", "ideas_shared", "ideas_duet_opened", "ideas_app_opened"],
   vouch: ["vouch_created", "vouch_copied", "vouch_shared", "vouch_app_opened"],
+  "love-language-quiz": ["quiz_started", "quiz_completed", "quiz_line_copied", "quiz_shared", "quiz_app_opened"],
+  "texting-style-quiz": ["quiz_started", "quiz_completed", "quiz_line_copied", "quiz_shared", "quiz_app_opened"],
   campaign: ["campaign_cta_clicked", "campaign_app_opened"]
 };
 
