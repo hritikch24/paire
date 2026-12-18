@@ -38,6 +38,10 @@ describe("anonymous visit counting", () => {
     expect(pageKey("/dating-bio/")).toBe("dating-bio");
     expect(pageKey("/compare/tinder/extra/")).toBe("other");
     expect(pageKey("/pricing/../../admin/")).toBe("other");
+    expect(pageKey("/c/fix-your-bio/")).toBe("campaign");
+    expect(pageKey("/c/winter-first-dates-delhi/?utm_source=x")).toBe("campaign");
+    expect(pageKey("/c/Bad_Slug/")).toBe("other");
+    expect(pageKey("/c/fix/extra/")).toBe("other");
     for (const path of SITE_PAGES) {
       expect(path).toMatch(/^[a-z0-9-]+(\/[a-z0-9-]+)*\/$/);
       expect(pageKey(`/${path}`)).not.toBe("other");
@@ -51,6 +55,8 @@ describe("anonymous visit counting", () => {
     expect(toolEvent("dating-bio", "quiz_completed")).toBeUndefined();
     expect(toolEvent("pricing", "bio_checked")).toBeUndefined();
     expect(toolEvent("vibe-quiz", { e: 1 })).toBeUndefined();
+    expect(toolEvent("campaign", "campaign_cta_clicked")).toBe("campaign_cta_clicked");
+    expect(toolEvent("campaign", "bio_checked")).toBeUndefined();
     for (const events of Object.values(TOOL_EVENTS)) for (const event of events) expect(event).toMatch(/^[a-z_]{3,30}$/);
   });
 });

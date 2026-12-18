@@ -22,6 +22,8 @@ import { abroad, secondChances, trust } from "../content/growth.mjs";
 import { core } from "../content/core.mjs";
 import { guidesA } from "../content/guides-a.mjs";
 import { guidesB } from "../content/guides-b.mjs";
+import { campaigns, validateCampaign } from "../content/campaigns.mjs";
+import { renderCampaign } from "./campaign-pages.mjs";
 import { closeDiwali, diwaliOpen, expireCampaigns } from "./seasonal.mjs";
 import { FOOTER, renderPage, stripHtml } from "./render-pages.mjs";
 import { seoConfig, sitemapXml } from "./seo.mjs";
@@ -134,6 +136,17 @@ const linkable = [
 for (const page of contentPages) {
   mkdirSync(resolve(output, page.path), { recursive: true });
   writeFileSync(resolve(output, page.path, "index.html"), (renderPage(page, { origin, pages: linkable, extraHead: `${pixel}${visitBeacon}` })));
+}
+
+// Campaign landing pages (/c/<slug>/) from content/campaigns.mjs: validated, noindex,
+// never in the sitemap. Drafts are built only with PAIRE_CAMPAIGN_DRAFTS=1 (local preview).
+const istToday = new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10);
+for (const campaign of campaigns) {
+  const problems = validateCampaign(campaign, { imageExists: (file) => existsSync(resolve(web, "site/c/images", file)) });
+  if (problems.length) throw new Error(`Campaign ${campaign.slug}: ${problems.join("; ")}`);
+  if (campaign.status === "draft" && process.env.PAIRE_CAMPAIGN_DRAFTS !== "1") continue;
+  mkdirSync(resolve(output, "c", campaign.slug), { recursive: true });
+  writeFileSync(resolve(output, "c", campaign.slug, "index.html"), renderCampaign(campaign, { origin, pixel, today: istToday }));
 }
 
 // IndexNow (Bing, Yandex, Seznam…; ChatGPT search reads Bing's index): the key file is

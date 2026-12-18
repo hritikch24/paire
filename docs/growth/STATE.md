@@ -6,7 +6,8 @@ Last updated: 18 Dec 2026, Claude (PROMPT 1 session 1).
 
 - Branch **`labs-dec-2026`** in `~/Projects/muse`. Each batch is fast-forwarded to `main` after tests.
 - **Batch 1 (live 18 Dec):** /dating-bio/, vibe quiz counts, named page metrics, free tools on Metrics, docs. Functions `trackVisit` and `getMetrics` deployed; `main` at `5e6e714` deployed by Vercel.
-- **Batch 2 (deploying 18 Dec):** /conversation-cards/, /date-ideas/, share images, /features/ fix. Needs the same two functions redeployed (new tool events), then a push to `main`.
+- **Batch 2 (live 18 Dec):** /conversation-cards/, /date-ideas/, share images, /features/ fix (`main` `19174cd`; functions redeployed; IndexNow 200 for 63 URLs).
+- **Batch 3 (deploying 18 Dec):** campaign pages `/c/<slug>/` from `apps/web/content/campaigns.mjs` (see `CAMPAIGN_CONTRACT.md`).
 - Handoff docs: `docs/growth/` (start with `MARKETING_HANDOFF.md` and `PRIORITIZED_BACKLOG.md`).
 
 ## How to deploy a batch (owner approved on 18 Dec)
@@ -27,10 +28,10 @@ See `PRODUCT_REQUESTS.md`: #1 Metrics exposure, #2 outreach automation. (#4 depl
 
 ## How to test
 
-- Website: `node --test apps/web/test/*.test.mjs` (59 tests).
+- Website: `node --test apps/web/test/*.test.mjs` (64 tests).
 - Functions: in `firebase/functions`, `npm run lint && npm run typecheck && npm test`. Three KraftAI contract tests need `KRAFTAI_SOURCE_DIR` pointing at a KraftAI `origin/main` checkout. The sibling `kanoon-simplified` is on an old branch.
 - After adding a content page, run `node apps/web/scripts/site-pages.mjs` (a test fails if you forget).
 
 ## Next up
 
-Campaign landing infrastructure (`/c/<slug>/` from a data file), then the north-star and funnel aggregates on Metrics, then Paire Weekend and friend matchmaking (`PRIORITIZED_BACKLOG.md`).
+North-star and funnel aggregates on Metrics (counts only, minimum cohort sizes), then Paire Weekend and friend matchmaking via Duos (`PRIORITIZED_BACKLOG.md`).

@@ -2,7 +2,12 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
-## 2026-12-18 · batch 2 (branch `labs-dec-2026`)
+## 2026-12-18 · batch 3: campaign landing infrastructure
+
+- Campaign pages at `/c/<slug>/` built from `apps/web/content/campaigns.mjs`. Validation rejects unknown tools, features or cities, bad dates, links or markup in copy, and banned claims. Pages are noindex and kept out of the sitemap, with date-gated notices and the link tag added to page views. Events: `campaign_cta_clicked`, `campaign_app_opened`; one Metrics page key, `campaign`.
+- First campaigns: `/c/fix-your-bio/` and `/c/winter-first-dates-delhi/` (20 Dec – 2 Jan).
+
+## 2026-12-18 · batch 2 (deployed 18 Dec, main `19174cd`)
 
 - **New: Paire Lab 03, conversation cards** (/conversation-cards/). Eight decks of eight original questions: interests, travel, food, first dates, values, goals, intentions, just for fun. Share links carry the deck and shuffle number only.
 - **New: Paire Lab 04, first-date ideas** (/date-ideas/). 22 curated idea types filtered by budget, indoors or outdoors, time, little walking and quiet. A city weather or travel note links the city page. Ideas map to Date Duet where they match. No named venues, prices or partnerships.

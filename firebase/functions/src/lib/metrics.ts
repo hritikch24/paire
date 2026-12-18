@@ -20,8 +20,12 @@ export const TOOL_EVENTS: Readonly<Record<string, readonly string[]>> = {
   "vibe-quiz": ["quiz_started", "quiz_completed", "quiz_shared", "quiz_app_opened"],
   "dating-bio": ["bio_checked", "bio_example_copied", "bio_prompt_copied", "bio_shared", "bio_app_opened"],
   "conversation-cards": ["cards_started", "cards_completed", "cards_shared", "cards_duet_opened", "cards_app_opened"],
-  "date-ideas": ["ideas_generated", "ideas_copied", "ideas_shared", "ideas_duet_opened", "ideas_app_opened"]
+  "date-ideas": ["ideas_generated", "ideas_copied", "ideas_shared", "ideas_duet_opened", "ideas_app_opened"],
+  campaign: ["campaign_cta_clicked", "campaign_app_opened"]
 };
+
+/** Campaign landing pages (/c/<slug>/) share one page key; the campaign is the link tag. */
+const CAMPAIGN_PATH = /^\/c\/[a-z0-9][a-z0-9-]{1,38}[a-z0-9]\/$/;
 
 /** Event name for a tool page, or undefined when the pair isn't on the list. */
 export function toolEvent(page: string, event: unknown): string | undefined {
@@ -34,6 +38,7 @@ const PAGES = ["/date-duet/", "/circles/", "/vibe-quiz/", "/", "/app/", "/diwali
 export function pageKey(path: unknown): string {
   if (typeof path !== "string") return "other";
   const clean = path.split(/[?#]/)[0].replace(/\/?$/, "/");
+  if (CAMPAIGN_PATH.test(clean)) return "campaign";
   const page = clean.startsWith("/app/") ? "/app/" : PAGES.includes(clean) || SITE_PAGES.includes(clean.slice(1)) ? clean : "other";
   return page === "/" ? "home" : page.replace(/^\/|\/$/g, "").replace(/\//g, "-");
 }

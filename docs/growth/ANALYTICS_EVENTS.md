@@ -34,6 +34,7 @@ Body `{ p: "/tool/", e: "event" }`. Each event is sent at most once per page loa
 | /date-ideas/ | ideas_generated | "Show date ideas" (city and choices are not sent) |
 | /date-ideas/ | ideas_copied, ideas_shared | copy the list; share the page |
 | /date-ideas/ | ideas_duet_opened, ideas_app_opened | link to Date Duet / to /app/ |
+| /c/<slug>/ (page key `campaign`) | campaign_cta_clicked, campaign_app_opened | the tool button / any app link on a campaign page |
 
 Storage: `metricsDays/{day}_{shard}.tools.{page}.{event}` (new), and the existing `dateDuet.{event}`. `getMetrics` returns 7-day totals as `tools` and `dateDuet`.
 
