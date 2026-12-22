@@ -4,7 +4,6 @@ import { ChatScreen } from "../src/screens/ChatScreen";
 import type { ChatAccess } from "../src/services/chatAccessService";
 
 const NOW = Date.now();
-const lockedAccess = { enforced: true, unlimited: false, premiumUntil: null, legacyCutoff: null, legacyGraceUntil: null, enforceFrom: NOW - 1000, unlock: { priceInr: 49 } } as unknown as ChatAccess;
 let mockAccess: ChatAccess | undefined;
 let mockPolicy: { freeSender: boolean } | undefined;
 let mockMatchExtra: Record<string, unknown> = {};
@@ -57,7 +56,6 @@ const mount = async () => {
   await act(async () => { tree = renderer.create(<ChatScreen />); });
   return tree;
 };
-const send = (tree: renderer.ReactTestRenderer) => tree.root.findByProps({ testID: "chat-send" });
 afterEach(() => { mockAccess = undefined; mockPolicy = undefined; mockMatchExtra = {}; });
 
 
