@@ -9,6 +9,7 @@ export { onMessageCreated } from "./messages";
 export { blockUser, onReportCreated } from "./safety";
 export { submitReport, getMyReports, getReportReviewQueue, reviewReport } from "./reports";
 export { deleteAccount, onAuthUserDeleted } from "./account";
+export { requestMutualDelete, answerMutualDelete } from "./mutualDelete";
 export { syncAccountChecks } from "./accountChecks";
 export { requestAuthEmail } from "./authEmails";
 export { getMetrics, trackVisit } from "./metrics";

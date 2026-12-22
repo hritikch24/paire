@@ -16,6 +16,8 @@ import { Icon } from "../components/Icon";
 import { IconButton } from "../components/IconButton";
 import { MuseInput } from "../components/MuseInput";
 import { SecondaryButton } from "../components/MuseButton";
+import { MutualDeleteSheet } from "../components/MutualDeleteSheet";
+import { answerMutualDelete } from "../services/accountService";
 import { LoadingView } from "../components/States";
 import { showToast } from "../components/Toast";
 import { features } from "../config/features";
@@ -132,6 +134,8 @@ export function ChatScreen() {
   const contactDialogOpen = useRef(false);
   const contactIssue = Platform.OS === "web" ? chatContactIssue(text) : null;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mutualDeleteMode, setMutualDeleteMode] = useState<"ask" | "answer" | null>(null);
+  const [withdrawing, setWithdrawing] = useState(false);
   const [giftOpen, setGiftOpen] = useState(false);
   const [giftRequestOpen, setGiftRequestOpen] = useState(false);
   const [requestedGiftPlan, setRequestedGiftPlan] = useState<import("../services/giftService").GiftPlanId | undefined>();
@@ -383,6 +387,21 @@ export function ChatScreen() {
       : [])
   ];
 
+  // A "delete together" request that is still open (not declined, not lapsed).
+  const openMutualDelete = match?.mutualDelete?.status === "pending" && match.mutualDelete.expiresAt > Date.now() ? match.mutualDelete : null;
+  const withdrawMutualDelete = async () => {
+    if (withdrawing) return;
+    setWithdrawing(true);
+    try {
+      await answerMutualDelete(matchId, "cancel", null);
+      showToast("Request withdrawn.");
+    } catch (error) {
+      showToast(friendlyError(error, "Couldn't withdraw that. Please try again."), "error");
+    } finally {
+      setWithdrawing(false);
+    }
+  };
+
   const pairMenu: ActionSheetOption[] = [
     {
       label: "View profile",
@@ -412,6 +431,9 @@ export function ChatScreen() {
       : []),
     ...(Platform.OS === "web" && active && sendPolicy?.giftSales === true
       ? [{ label: "Gift premium", icon: "gift-outline" as const, testID: "chat-gift-premium", onPress: () => { setRequestedGiftPlan(undefined); setGiftOpen(true); } }, { label: "Ask for a Plus gift", icon: "gift-outline" as const, testID: "chat-request-gift", onPress: () => setGiftRequestOpen(true) }]
+      : []),
+    ...(active && !group && match && !openMutualDelete
+      ? [{ label: "Delete both accounts together", icon: "heart-circle-outline" as const, testID: "chat-delete-together", onPress: () => setMutualDeleteMode("ask") }]
       : []),
     {
       label: `Report ${name}`,
@@ -682,6 +704,24 @@ export function ChatScreen() {
         ) : null}
       </XStack>
 
+      {openMutualDelete && active && !group ? (
+        <YStack testID="mutual-delete-banner" marginHorizontal="$3" marginTop="$2" padding="$3" gap="$2" borderRadius={16} backgroundColor="$primarySoft">
+          <Text fontSize="$3" fontWeight="700" color="$primary">
+            {openMutualDelete.requestedBy === uid ? `Waiting for ${name.split(" ")[0]}` : `${name.split(" ")[0]} wants to delete both accounts`}
+          </Text>
+          <Text fontSize="$2" color="$textMuted">
+            {openMutualDelete.requestedBy === uid
+              ? "Nothing is deleted unless they say yes. You can withdraw this any time before then."
+              : "It only happens if you agree. Saying no keeps everything as it is."}
+          </Text>
+          {openMutualDelete.requestedBy === uid ? (
+            <SecondaryButton testID="mutual-delete-withdraw" onPress={() => void withdrawMutualDelete()} loading={withdrawing}>Withdraw request</SecondaryButton>
+          ) : (
+            <SecondaryButton testID="mutual-delete-review" onPress={() => setMutualDeleteMode("answer")}>Review request</SecondaryButton>
+          )}
+        </YStack>
+      ) : null}
+
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
         {match === undefined || (active && !messagesLoaded) ? (
           <LoadingView />
@@ -860,6 +900,7 @@ export function ChatScreen() {
       </KeyboardAvoidingView>
 
       <ActionSheet visible={menuOpen} onClose={() => setMenuOpen(false)} options={menuOptions} />
+      {mutualDeleteMode ? <MutualDeleteSheet visible mode={mutualDeleteMode} matchId={matchId} name={name} onClose={() => setMutualDeleteMode(null)} /> : null}
       {GiftSheetView ? <GiftSheetView visible matchId={matchId} name={name} requestedPlan={requestedGiftPlan} onClose={() => setGiftOpen(false)} /> : null}
       {GiftRequestView ? <GiftRequestView matchId={matchId} onClose={() => setGiftRequestOpen(false)} onGift={plan => { setRequestedGiftPlan(plan); setGiftOpen(true); }} /> : null}
       <ActionSheet

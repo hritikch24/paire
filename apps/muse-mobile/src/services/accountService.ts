@@ -188,3 +188,38 @@ export async function deleteAccount(password: string | null) {
   await firebaseSignOut(auth).catch(() => undefined);
   clearLocalSession();
 }
+
+export type MutualDeleteAnswer = "accept" | "decline" | "cancel";
+
+/** Password (or a fresh Google sign-in) first, then a new token so the server sees the fresh sign-in time. */
+async function confirmIdentity(password: string | null) {
+  if (password === null) await reauthenticateWithGoogle();
+  else await reauthenticate(password);
+  await auth.currentUser?.getIdToken(true);
+}
+
+/** Asks the person you matched with to delete both accounts together. Nothing is deleted until they say yes. */
+export async function requestMutualDelete(matchId: string, password: string | null) {
+  requireAccountChanges();
+  await confirmIdentity(password);
+  await callFunction("requestMutualDelete", { matchId });
+}
+
+/**
+ * Answers a "delete together" request. Accepting erases both accounts and signs this device out,
+ * so it returns true; saying no or withdrawing your own request returns false.
+ */
+export async function answerMutualDelete(matchId: string, answer: MutualDeleteAnswer, password: string | null): Promise<boolean> {
+  requireAccountChanges();
+  if (answer === "accept") {
+    await confirmIdentity(password);
+    const uid = auth.currentUser?.uid;
+    if (uid) await unregisterPushToken(uid).catch(() => undefined);
+  }
+  const result = await callFunction<{ deleted: boolean }>("answerMutualDelete", { matchId, action: answer }, 120_000);
+  if (result.deleted) {
+    await firebaseSignOut(auth).catch(() => undefined);
+    clearLocalSession();
+  }
+  return result.deleted;
+}

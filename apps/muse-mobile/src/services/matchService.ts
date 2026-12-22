@@ -48,6 +48,15 @@ export function normalizeMatch(id: string, data: DocumentData): Match {
           )
         : {},
     firstMoveBy: typeof data.firstMoveBy === "string" ? data.firstMoveBy : null,
+    mutualDelete:
+      data.mutualDelete && typeof data.mutualDelete === "object" && typeof data.mutualDelete.requestedBy === "string"
+        ? {
+            status: data.mutualDelete.status === "declined" ? "declined" : "pending",
+            requestedBy: data.mutualDelete.requestedBy,
+            requestedAt: toMillis(data.mutualDelete.requestedAt, 0),
+            expiresAt: toMillis(data.mutualDelete.expiresAt, 0)
+          }
+        : null,
     endReason: data.endReason
   };
 }

@@ -189,7 +189,17 @@ export type Match = {
   sparks?: Record<string, string>;
   /** "I'll message first": only this member can send the first message. */
   firstMoveBy?: string | null;
+  /** "Delete together": one of you asked to erase both accounts and is waiting for the other's yes. */
+  mutualDelete?: MutualDeleteRequest | null;
   endReason?: string;
+};
+
+/** Written only by Cloud Functions. `declined` is kept so the asker can't ask again straight away. */
+export type MutualDeleteRequest = {
+  status: "pending" | "declined";
+  requestedBy: string;
+  requestedAt: number;
+  expiresAt: number;
 };
 
 /** Two friends dating together. */
