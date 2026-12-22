@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { Platform } from "react-native";
 import { Text, XStack, YStack } from "tamagui";
+import { balanceStyle, isWeb, onWeb, webMotionStyle } from "../theme/ui";
 import { IconButton } from "./IconButton";
 import { Screen } from "./Screen";
 
@@ -31,18 +33,25 @@ export function OnboardingLayout({ step, total, title, subtitle, onBack, footer,
             <YStack
               key={index}
               flex={1}
-              height={5}
+              height={isWeb ? 6 : 5}
               borderRadius={3}
               backgroundColor={index < step ? "$primary" : "$border"}
+              {...onWeb({ style: webMotionStyle() })}
             />
           ))}
         </XStack>
+        {/* Browser: say it in words as well as in the bar (the bar itself already announces the step). */}
+        {Platform.OS === "web" ? (
+          <Text fontSize="$1" color="$textMuted" minWidth={48} textAlign="right" aria-hidden>
+            {`${step} of ${total}`}
+          </Text>
+        ) : null}
       </XStack>
       <YStack gap="$2" marginBottom="$5">
-        <Text fontSize="$8" fontWeight="700" accessibilityRole="header">
+        <Text fontSize="$8" fontWeight="700" accessibilityRole="header" {...onWeb({ style: balanceStyle })}>
           {title}
         </Text>
-        {subtitle ? <Text color="$textMuted" fontSize="$4">{subtitle}</Text> : null}
+        {subtitle ? <Text color="$textMuted" fontSize="$4" {...onWeb({ lineHeight: 24, style: { textWrap: "pretty" } })}>{subtitle}</Text> : null}
       </YStack>
       <YStack gap="$5">{children}</YStack>
     </Screen>
