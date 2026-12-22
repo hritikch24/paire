@@ -10,6 +10,7 @@ import { Linking, Platform } from "react-native";
 import { Text, YStack } from "tamagui";
 import { ChipGroup } from "../components/Chip";
 import { DeleteAccountSheet } from "../components/DeleteAccountSheet";
+import { PhoneNumberSheet } from "../components/PhoneNumberSheet";
 import { RangeSlider } from "../components/RangeSlider";
 import { Screen } from "../components/Screen";
 import { ScreenHeader } from "../components/ScreenHeader";
@@ -50,6 +51,9 @@ import {
   withSettingsDefaults
 } from "../utils/profile";
 import { serverLabel } from "../utils/serverAddress";
+import { maskPhone } from "../utils/phone";
+import { loadPhone } from "../services/phoneService";
+import { isSupportView } from "../services/supportMode";
 import { PALETTES } from "../theme/palettes";
 import type { AppStackParamList } from "../navigation/types";
 
@@ -64,6 +68,13 @@ export function SettingsScreen() {
   const [pushPermission, setPushPermission] = useState<PushPermission>("undetermined");
   const [locating, setLocating] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  // Optional mobile number: private, unverified, browser app only.
+  const showPhone = Platform.OS === "web" && !isSupportView;
+  const [phone, setPhone] = useState<string | null>(null);
+  const [phoneOpen, setPhoneOpen] = useState(false);
+  useEffect(() => {
+    if (showPhone && uid) void loadPhone(uid).then((stored) => setPhone(stored?.e164 ?? null));
+  }, [showPhone, uid]);
   const [diwaliOpen, setDiwaliOpen] = useState(false);
   const testServerOrigin = useTestServerStore((state) => state.origin);
   const themeName = useAppearanceStore((state) => PALETTES[state.palette].name);
@@ -409,6 +420,16 @@ export function SettingsScreen() {
 
         <SettingsSection title="Account">
           <SettingsRow icon="mail-outline" label="Email" value={email} showDivider={false} />
+          {showPhone && uid ? (
+            <SettingsRow
+              testID="settings-phone"
+              icon="call-outline"
+              label="Mobile number"
+              description="Optional and private. Only for recovery and security alerts."
+              value={phone ? maskPhone(phone) : "Add"}
+              onPress={() => setPhoneOpen(true)}
+            />
+          ) : null}
           {hasPasswordLogin() ? <SettingsRow
             icon="key-outline"
             label="Change password"
@@ -441,6 +462,9 @@ export function SettingsScreen() {
       </YStack>
 
       <DeleteAccountSheet visible={deleteOpen} onClose={() => setDeleteOpen(false)} />
+      {showPhone && uid ? (
+        <PhoneNumberSheet visible={phoneOpen} uid={uid} stored={phone} onClose={() => setPhoneOpen(false)} onSaved={setPhone} />
+      ) : null}
       <DiwaliSheet visible={diwaliOpen} onClose={() => setDiwaliOpen(false)} onSaved={() => { setDiwaliOpen(false); showToast("Your Diwali plans are saved.", "success"); }} />
     </Screen>
   );

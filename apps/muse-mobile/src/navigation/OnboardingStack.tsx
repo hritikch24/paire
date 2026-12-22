@@ -1,7 +1,9 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useState } from "react";
+import { Platform } from "react-native";
 import { BasicsScreen } from "../screens/onboarding/BasicsScreen";
 import { InterestsScreen } from "../screens/onboarding/InterestsScreen";
+import { PhoneScreen } from "../screens/onboarding/PhoneScreen";
 import { PhotosScreen } from "../screens/onboarding/PhotosScreen";
 import { useAuthStore } from "../store/authStore";
 import { firstIncompleteStep } from "../utils/profile";
@@ -16,6 +18,7 @@ export function OnboardingStack() {
   return (
     <Stack.Navigator initialRouteName={initialRouteName} screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Basics" component={BasicsScreen} />
+      {Platform.OS === "web" ? <Stack.Screen name="Phone" component={PhoneScreen} /> : null}
       <Stack.Screen name="Photos" component={PhotosScreen} />
       <Stack.Screen name="Interests" component={InterestsScreen} />
     </Stack.Navigator>

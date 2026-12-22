@@ -5,7 +5,8 @@ rules_version = '2';
 //   active match with. Discovery never reads it from clients; it goes through the
 //   getDiscoverFeed Cloud Function.
 // - users/{uid}/private/*, users/{uid}/devices/*: owner only (email, birth date,
-//   preferences, precise location, push tokens).
+//   preferences, precise location, push tokens). private/phone (optional mobile number)
+//   is the member's alone: support sessions can't read it, and nothing else reads it but Admin code.
 // - swipes, matches (create), blocks, discovery, moderation, limits, superLikes:
 //   written only by Cloud Functions (Admin SDK bypasses these rules).
 // - matches/{id}: participants may send messages, mark read, or unmatch.
@@ -262,10 +263,21 @@ service cloud.firestore {
         && optNumber(d, 'updatedAt');
     }
 
+    // Optional mobile number, kept unverified (no SMS is sent). E.164 only; the app normalises it.
+    function validPhone(d) {
+      return d.keys().hasOnly(['e164', 'country', 'verified', 'updatedAt'])
+        && d.keys().hasAll(['e164', 'country', 'verified', 'updatedAt'])
+        && d.e164 is string && d.e164.matches('^[+][1-9][0-9]{6,14}$')
+        && d.country is string && d.country.matches('^[A-Z]{2}$')
+        && d.verified == false
+        && d.updatedAt is number;
+    }
+
     function validPrivate(docId, d) {
       return (docId == 'info' && validInfo(d))
         || (docId == 'settings' && validSettings(d))
-        || (docId == 'safetyPlan' && validSafetyPlan(d));
+        || (docId == 'safetyPlan' && validSafetyPlan(d))
+        || (docId == 'phone' && validPhone(d));
     }
 
     // Gender decides who sends free (a woman, while runtime/trust.womenSendFree is on), so a client
@@ -291,7 +303,8 @@ service cloud.firestore {
       allow delete: if false;
 
       match /private/{docId} {
-        allow read: if isReadUser(uid);
+        // The mobile number is for the member alone: not even a support session reads it.
+        allow read: if isReadUser(uid) && (docId != 'phone' || !isSupport());
         allow delete: if mayWrite() && isUser(uid);
         allow create, update: if mayWrite() && isUser(uid) && validPrivate(docId, request.resource.data);
       }

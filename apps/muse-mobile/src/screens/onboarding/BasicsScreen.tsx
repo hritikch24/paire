@@ -1,7 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
-import { Keyboard } from "react-native";
+import { Keyboard, Platform } from "react-native";
 import { Text, XStack, YStack } from "tamagui";
 import { ChipGroup } from "../../components/Chip";
 import { GhostButton, PrimaryButton } from "../../components/MuseButton";
@@ -69,7 +69,8 @@ export function BasicsScreen() {
         profile,
         settings
       );
-      navigation.navigate("Photos");
+      // The browser app offers an optional, skippable mobile-number step here; the native apps go straight on.
+      navigation.navigate(Platform.OS === "web" ? "Phone" : "Photos");
     } catch (error) {
       showToast(friendlyError(error, "We couldn't save that. Please try again."), "error");
     } finally {

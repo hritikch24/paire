@@ -13,6 +13,8 @@ export type AuthStackParamList = {
 
 export type OnboardingStackParamList = {
   Basics: undefined;
+  /** Browser app only: optional mobile number, skippable. */
+  Phone: undefined;
   Photos: undefined;
   Interests: undefined;
 };
