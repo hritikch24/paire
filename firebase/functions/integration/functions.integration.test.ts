@@ -355,8 +355,20 @@ describe("discovery, matching and chat", () => {
     await expect(sendMessage(jules, matchId, alexa.uid, "Hello?")).rejects.toThrow();
   });
 
-  test("deleting an account erases the member's data", async () => {
+  test("an optional mobile number stays in the member's private document and nowhere shared", async () => {
+    const number = "+919876543210";
+    await admin.doc(`users/${jules.uid}/private/phone`).set({ e164: number, country: "IN", verified: false, updatedAt: 1 });
+    // What a match, discovery or the public profile carry never includes it (members only ever read these).
+    const shared = await Promise.all([admin.doc(`users/${jules.uid}`).get(), admin.doc(`discovery/${jules.uid}`).get(), admin.doc(`matches/${matchId}`).get()]);
+    for (const snap of shared) expect(JSON.stringify(snap.data() ?? {})).not.toContain("9876543210");
+    const feed = await alexa.call<unknown>("getDiscoverFeed", {});
+    expect(JSON.stringify(feed)).not.toContain("9876543210");
+  });
+
+  test("deleting an account erases the member's data, including a saved mobile number", async () => {
+    await admin.doc(`users/${jules.uid}/private/phone`).set({ e164: "+919876543210", country: "IN", verified: false, updatedAt: 1 });
     await jules.call("deleteAccount");
+    expect((await admin.doc(`users/${jules.uid}/private/phone`).get()).exists).toBe(false);
     expect((await admin.doc(`users/${jules.uid}`).get()).exists).toBe(false);
     expect((await admin.doc(`users/${jules.uid}/private/settings`).get()).exists).toBe(false);
     expect((await admin.doc(`discovery/${jules.uid}`).get()).exists).toBe(false);
