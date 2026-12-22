@@ -32,3 +32,26 @@ export function closeDiwali(html, now = Date.now()) {
     .replace(/<h2 id="closed-title">([\s\S]*?)<\/h2>/, '<h1 id="closed-title">$1</h1>')
     .replace(/<html\b/, '<html data-campaign="closed"');
 }
+
+export const STRANGER_MEET_LAST_DAY = "2027-01-02";
+export const strangerMeetOpen = (now = Date.now()) => istToday(now) <= STRANGER_MEET_LAST_DAY;
+
+const MEET_ENDED = { title: "Stranger Meet has ended | Paire", description: "Stranger Meet, the New Year edition of Paire, ran from 20 December to 2 January and has ended. Paire is still here for likes with notes and mutual matches." };
+
+/**
+ * The Stranger Meet page after 2 January IST: the open blocks (<!--meet-open-->…<!--/meet-open-->, incl. the
+ * FAQ markup) are removed so crawlers never read "this New Year" copy once it is over. Before then the page is
+ * unchanged. Only a page that carries the markers is touched.
+ */
+export function closeStrangerMeet(html, now = Date.now()) {
+  if (strangerMeetOpen(now) || !html.includes("<!--meet-open-->")) return html;
+  const openTitle = html.match(/<title>([\s\S]*?)<\/title>/)?.[1];
+  const openDescription = html.match(/<meta name="description" content="([^"]*)">/)?.[1];
+  let out = html
+    .replace(/<!--meet-open-->[\s\S]*?<!--\/meet-open-->/g, "")
+    .replace(/<h2 id="closed-title">([\s\S]*?)<\/h2>/, '<h1 id="closed-title">$1</h1>')
+    .replace('data-meet="open"', 'data-meet="closed"');
+  if (openTitle) out = out.split(openTitle).join(MEET_ENDED.title);
+  if (openDescription) out = out.split(openDescription).join(MEET_ENDED.description);
+  return out.replace(/(<a class="btn btn-small btn-primary" href=")[^"]*(" data-meet-join>)/, "$1/app/$2");
+}

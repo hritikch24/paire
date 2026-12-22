@@ -1,5 +1,6 @@
 import { DiscoveryRoutes } from "../components/DiscoveryRoutes";
 import { FestiveBanner } from "../components/FestiveBanner";
+import { StrangerMeetCard } from "../components/StrangerMeetCard";
 import { FESTIVE_QUESTION } from "../data/festive";
 import { useWebScreenActive } from "../hooks/useWebScreenActive";
 import { DiscoverEmpty } from "../components/DiscoverEmpty";
@@ -625,6 +626,13 @@ function DiscoveryExperience() {
         </XStack>
       ) : null}
 
+
+      {/* Stranger Meet, New Year edition (20 Dec – 2 Jan IST): web only, closable, gone when the window ends. */}
+      {Platform.OS === "web" && mode !== "duo" ? (
+        <YStack paddingHorizontal="$4" marginBottom="$3">
+          <StrangerMeetCard closable onOpen={() => navigation.navigate("StrangerMeet")} />
+        </YStack>
+      ) : null}
 
       {/* Christmas & New Year (20 Dec – 2 Jan IST): gone once she has added her plan, closed it, or the season ends. */}
       {Platform.OS === "web" && mode !== "duo" ? (

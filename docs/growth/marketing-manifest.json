@@ -116,6 +116,11 @@
     {
       "path": "/diwali-together/",
       "status": "do_not_use"
+    },
+    {
+      "path": "/stranger-meet/",
+      "status": "do_not_use",
+      "note": "New Year edition, built 22 Dec 2026, not deployed; promote only after the owner approves and the Cloud Functions are live"
     }
   ],
   "seasonal": [

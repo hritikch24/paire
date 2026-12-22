@@ -40,6 +40,10 @@ export function useWebLinks() {
         const id=event;
         navigate = () => navigation.navigate("App",{screen:"EventRoom",params:{id}});
         url.searchParams.delete("event");
+      } else if (url.searchParams.get("explore") === "newyear") {
+        // Stranger Meet: New Year edition. The screen itself shows a closed state outside 20 Dec – 2 Jan IST.
+        navigate=()=>navigation.navigate("App",{screen:"StrangerMeet"});
+        url.searchParams.delete("explore");
       } else if (["vibes","metro","weekend","friends","events"].includes(url.searchParams.get("explore")??"")) {
         const mode=url.searchParams.get("explore") as "vibes"|"metro"|"weekend"|"friends"|"events";
         navigate=()=>navigation.navigate("App",{screen:"ExploreDiscovery",params:{mode}});

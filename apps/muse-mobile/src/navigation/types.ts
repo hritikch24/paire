@@ -37,6 +37,8 @@ export type AppStackParamList = {
   WorkCircles: undefined;
   WorkCircle: { circle: WorkSector };
   ExploreDiscovery: {mode:"vibes"|"metro"|"weekend"|"friends"|"events"};
+  /** Browser app only: Stranger Meet, New Year edition (20 Dec 2026 to 2 Jan 2027 IST). */
+  StrangerMeet: undefined;
   EventAdmin: undefined;
   EventRoom: { id: string };
   WeddingNods: undefined;

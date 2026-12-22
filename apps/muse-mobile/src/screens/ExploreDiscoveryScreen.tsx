@@ -15,6 +15,7 @@ import { useWebScreenActive } from '../hooks/useWebScreenActive';
 import { useAuthStore } from '../store/authStore';
 import { ChipGroup } from '../components/Chip';
 import { FriendIntroductions } from '../components/FriendIntroductions';
+import { INTRO_CITIES } from '../data/introCities';
 import {
   MAX_WEEKEND_PICKS,
   WEEKEND_EMOJI,
@@ -37,20 +38,7 @@ type Room = {
   closesAt: number;
 };
 type Cursor = { id: string; time: number } | null;
-const cities = [
-  'Delhi NCR',
-  'Mumbai',
-  'Bengaluru',
-  'Hyderabad',
-  'Chennai',
-  'Kolkata',
-  'Pune',
-  'Kochi',
-  'Jaipur',
-  'Lucknow',
-  'Ahmedabad',
-  'Nagpur'
-];
+const cities: readonly string[] = INTRO_CITIES;
 type Intro = {
   state: 'off' | 'waiting' | 'intro' | 'matched';
   shared?: string[];
