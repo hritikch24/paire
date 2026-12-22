@@ -7,9 +7,11 @@
 - `utm_source` must be 1–30 characters of `a-z A-Z 0-9 _ -`. Anything else is dropped and the visit counts under its referrer. It shows on Metrics as "Link tag: <tag>".
 - Use one tag per channel and account, e.g. `x_paire`, `threads_paire`, `ig_paire`, `bsky_paire`, `peerlist_paire`, `fb_group_delhi`. Don't put personal data, names or campaign secrets in a tag.
 - `utm_medium` and `utm_campaign` are allowed but not counted. Only `utm_source` is.
+- One tag per post tells you which post worked, for example `x_ny_how`, `bsky_ny_safe`, `th_ny_tip`, `pl_ny_ship`, `fb_ny_events`, `ig_ny_how`. Keep it to 30 characters.
+- `/stranger-meet/` keeps the visitor's own `utm_source` on its button into the app (anything else is tagged `stranger-meet`), so the tag follows the visitor from the post to the app.
 - Links into the app (`/app/?utm_source=...`) are counted on the /app/ page.
 
-## Landing pages that exist (18 Dec 2026)
+## Landing pages that exist (18 Dec 2026; /stranger-meet/ added 22 Dec)
 
 | Page | Use for | Status |
 |---|---|---|
@@ -27,6 +29,7 @@
 | /dating/delhi/, /dating/gurugram/, /dating/noida/ | Delhi NCR local posts | LIVE |
 | /indians-abroad/ (+ /uae/, /uk/, /usa/) | NRI posts (say plainly that Paire is India-first) | LIVE |
 | /wedding/ | Wedding season (claims only from `docs/marketing/wedding-nods-facts.md`) | LIVE |
+| /stranger-meet/ | New Year edition: pick plans and a city, introduced if another adult there picked one too. Open 20 Dec to 2 Jan IST; it says it is not an event and promises nothing | LIVE (22 Dec 2026) until 2 Jan 2027, then stop |
 | /diwali-together/ | Do not use (ended) | INACTIVE |
 
 ## Campaign landing pages (/c/<slug>/)

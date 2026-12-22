@@ -1,4 +1,4 @@
-# Paire feature inventory (18 Dec 2026)
+# Paire feature inventory (18 Dec 2026; New Year release rows added 22 Dec 2026)
 
 Status key:
 - **LIVE**: on production and usable by members.
@@ -24,6 +24,9 @@ Source is the evidence. Where a row says "assumption", nobody has re-checked it 
 | Discover shortcuts (Vibe match, Metro…) | LIVE | Labelled entry points, opt-in introductions | `docs/discovery-introductions-release.md` (27 Nov) |
 | Paire Weekend | LIVE | Opt-in weekend introductions by shared activity and city; shared activities only; no times or places; ends Monday | `/app/?explore=weekend`, `firebase/functions/src/introductions.ts`, `docs/discovery-introductions-release.md` |
 | Friend introductions | LIVE | Introduce two people you know (matches or Duo partner); both must say yes; introducer never told the outcome; opt-out; 3 a day; 30-day pair cooldown | `/app/?explore=friends`, `firebase/functions/src/friendIntros.ts` |
+| Stranger Meet, New Year edition | LIVE, date-gated | Opt-in fourth introduction mode (`/app/?explore=newyear`) and public page /stranger-meet/; up to 3 plans and 1 of 12 cities; shared plans only; nothing hosted or checked; open 20 Dec 2026 to 2 Jan 2027 IST, plans expire 3 Jan | `docs/PRD-stranger-meet-2026.md`, live site 22 Dec |
+| Delete both accounts together | LIVE | Either person in a chat asks; the other has 24 hours; both sign in fresh first; a decline starts a 7 day cooldown | `docs/web-changes.md` 22 Dec, `firebase/functions/src/index.ts` |
+| Optional mobile number | LIVE | Skippable step and a Settings row; private, unverified, no code or text sent | `docs/web-changes.md` 22 Dec, live /privacy/ |
 | Event rooms | LIVE | Released 27 Nov with 44 functions | `docs/event-rooms-release.md` |
 | Work Circles | LIVE | Self-declared work-sector badge, browser only | `docs/work-circles.md` |
 | Wedding Nods | LIVE | Private interest signals between guests at the same wedding | `docs/wedding-nods.md` |

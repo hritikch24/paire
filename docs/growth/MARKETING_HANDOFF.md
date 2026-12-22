@@ -4,6 +4,9 @@ For the marketing agent and anyone posting for Paire. Read this, then `PRODUCT_F
 
 ## What you can promote now
 
+- **Stranger Meet, New Year edition** (/stranger-meet/, live 22 Dec 2026, open to 2 Jan 2027 IST): "Pick your New Year plans and your city. If another adult there picked the same, Paire introduces you and you each choose." It is not an event: Paire does not host, book or check any party or venue, and promises no introduction. Say that messaging is paid; the page itself does not. Stop on 3 Jan.
+- **Delete both accounts together** and **optional mobile number** (live 22 Dec): claims and limits are in `PRODUCT_FACTS.md`. Neither is described on a public page yet (PRODUCT_REQUESTS #10).
+- **The one statistic** in `PRODUCT_FACTS.md` (from our own data, dated, "matched", no counts).
 - **Date Duet** (/date-duet/): co-design a first date by link. Free, no account.
 - **Dating vibe quiz** (/vibe-quiz/): playful and shareable. It's not a compatibility score.
 - **Paire Weekend** (paire.in/app/?explore=weekend): "Up for something this weekend? Pick what you'd enjoy and meet someone who picked the same." Say Paire introduces people and both choose. Never say Paire organises, hosts or guarantees meetups or dates, and never promise someone will be there. Adults 18+.

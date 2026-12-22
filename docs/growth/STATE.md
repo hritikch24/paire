@@ -1,6 +1,6 @@
 # Growth state (durable; update at the end of every session)
 
-Last updated: 18 Dec 2026, Claude (PROMPT 1 session 1).
+Last updated: 22 Dec 2026, Claude (growth lead, docs only).
 
 ## Where things are
 
@@ -16,6 +16,7 @@ Last updated: 18 Dec 2026, Claude (PROMPT 1 session 1).
 - **Batch 9 (live 18 Dec, `main` `50e23f5`):** `/love-language-quiz/` (Lab 06) and `/texting-style-quiz/` (Lab 07) on one shared quiz engine (`apps/web/site/lab/`). Reflection quizzes; answers stay in the browser.
 - **Batch 10 (live 18 Dec, `main` `512ef6c`):** Paire Weekend, a third opt-in introduction mode (`/app/?explore=weekend`): up to three activities and a city for this weekend; introductions show shared activities only. Functions `discoveryIntroduction`, `deleteAccount` and `onAuthUserDeleted`, plus the `weekendIntroMembers` TTL in `firestore.indexes.json`.
 - **Batch 11 (live 18 Dec, `main` `5521c5a`):** friend introductions (Matches → Friend introductions, `/app/?explore=friends`). New function `friendIntroduction`; `deleteAccount` and `onAuthUserDeleted` redeployed; `friendIntros` TTL in `firestore.indexes.json`.
+- **22 Dec release (`release-2026-12-22`, `main` `d86013f`, live):** Stranger Meet New Year edition, delete both accounts together, optional mobile number, web UI polish. Marketing was cleared to promote them on 22 Dec (docs only, see `CHANGELOG.md`). Open gaps for the product team are in `PRODUCT_REQUESTS.md` #10. Promotion ends 2 Jan 2027.
 - Handoff docs: `docs/growth/` (start with `MARKETING_HANDOFF.md` and `PRIORITIZED_BACKLOG.md`).
 
 ## How to deploy a batch (owner approved on 18 Dec)

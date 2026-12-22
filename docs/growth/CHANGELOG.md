@@ -2,6 +2,12 @@
 
 Newest first. Production deploys are also logged in `docs/web-changes.md`.
 
+## 2026-12-22 · growth: Stranger Meet cleared for marketing (docs only)
+
+- `marketing-manifest.json`: `/stranger-meet/` changed from `do_not_use` to `live`, with the claims it may carry, its window (20 Dec to 2 Jan 2027 IST) and the line that messaging must still be disclosed as paid. Added `features_live_22dec` (delete together, optional mobile number), `allowed_stats` and UTM tag guidance. New `never_claim` entries.
+- `PRODUCT_FACTS.md`, `CAMPAIGN_CONTRACT.md`, `MARKETING_HANDOFF.md`, `FEATURE_STATUS.md`: the same facts in prose. No code, page or app copy changed.
+- `PRODUCT_REQUESTS.md` #10: gaps found when checking the live site with curl (public pages that do not yet mention the 22 Dec release, stale Diwali text, and others).
+
 ## 2026-12-18 · batch 11: friend introductions
 
 - Matches has a new **Friend introductions** row. Members can pick two people they already know on Paire (two matches, or their Duo partner and a match) and introduce them: "Priya thinks you two would get on".

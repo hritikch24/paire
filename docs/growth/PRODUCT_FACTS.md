@@ -1,4 +1,4 @@
-# Paire product facts for marketing (checked 18 Dec 2026)
+# Paire product facts for marketing (checked 18 Dec 2026; New Year additions checked 22 Dec 2026)
 
 This is the only list of claims marketing may use. If a claim isn't here, don't make it. Check again before quoting prices: they come from the live /pricing/ page and can change.
 
@@ -32,11 +32,15 @@ This is the only list of claims marketing may use. If a claim isn't here, don't 
 - Members confirm their email; known disposable inboxes are blocked.
 - There is no caste field. Religion is optional and never used to filter or rank.
 - Your exact location is never shown. Location is off by default.
+- **Stranger Meet, New Year edition** (/stranger-meet/, open 20 Dec 2026 to 2 Jan 2027, India time): free to join and optional. A member picks up to three broad plans (midnight countdown, dinner or chai, lights walk or market, party or get-together) and one of twelve cities. If another adult in the same city picked at least one of the same plans, Paire introduces the two and each chooses whether to connect. Paire does not host, book or check any party, venue or host, nobody from Paire attends, and no introduction is promised. Always say it is not an event.
+- **Delete both accounts together** (from a chat): either person can ask, the other has 24 hours to agree, and both sign in fresh first. Never say everything is erased: safety reports and financial records are kept as /delete-account/ explains. Never give a number of accounts deleted.
+- **Optional mobile number** at sign-up or in Settings: skippable, private, never shown to other members, never used for matching, ads or marketing. No code or text message is sent and it is stored as unverified. Never say verified, OTP or SMS.
+- **One statistic, and only this one:** from our own data on 22 Dec 2026, about 1 in 3 of the women who joined more than a week ago matched within their first week; about 12% of all members did (organic). Say "from our own data" and the date, say "matched" (never couples, dating or found love), give no member counts, and re-count before reusing it after 2 Jan 2027. A match is a conversation, not a couple.
 - Free tools that need no sign-up (the Paire Lab): Date Duet (/date-duet/), the dating vibe quiz (/vibe-quiz/), the dating bio checker (/dating-bio/; text never leaves the browser), conversation cards (/conversation-cards/; answers are never typed or stored) and first-date ideas (/date-ideas/; public places only, no named venues or partnerships).
 
 ## Never claim
 
-User counts, member numbers in any city, successful matches or marriages, safety guarantees, ID or background checks, "verified profiles" for everyone, report response times, hosted events or that Paire runs a meetup, testimonials or reviews, "as seen in", AI features that are switched off (AI matching, server selfie checks), active Diwali Together.
+Any line that says what share of members pair within days, or counts accounts deleted together, is false: the only pairing figures marketing may use are in the statistic above. User counts, member numbers in any city, successful matches or marriages, safety guarantees, ID or background checks, "verified profiles" for everyone, report response times, hosted events or that Paire runs a meetup, testimonials or reviews, "as seen in", AI features that are switched off (AI matching, server selfie checks), active Diwali Together.
 
 ## Always disclose
 

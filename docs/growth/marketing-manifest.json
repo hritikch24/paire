@@ -1,6 +1,6 @@
 {
   "product": "paire",
-  "updated": "2026-12-18",
+  "updated": "2026-12-22",
   "site": "https://www.paire.in",
   "app": "https://www.paire.in/app/",
   "audience": "Adults 18+ in India (Delhi NCR focus); Indians abroad welcome",
@@ -20,7 +20,13 @@
     "that Paire runs a meetup",
     "testimonials or reviews",
     "AI matching or server photo checks (switched off)",
-    "Diwali Together as active"
+    "Diwali Together as active",
+    "that Stranger Meet is an event, a party or a meetup that Paire hosts, runs, books or checks",
+    "that an introduction, a match or company is promised or likely",
+    "a number of accounts deleted together (deleted accounts cannot be counted)",
+    "any pairing-speed or pairing-share line other than allowed_stats (earlier owner drafts of such lines were false)",
+    "that the optional mobile number is verified, texted, used for matching, or shown to other members",
+    "that deleting accounts erases every record (safety reports and financial records are kept as /delete-account/ explains)"
   ],
   "pricing_checked": "2026-12-18",
   "pricing_inr": {
@@ -47,7 +53,9 @@
     "pattern": "^[A-Za-z0-9_-]{1,30}$",
     "counted": [
       "utm_source"
-    ]
+    ],
+    "example": "x_ny_how",
+    "note": "Only utm_source is counted on Metrics; use one tag per post, for example <channel>_<campaign>_<angle>, 1 to 30 characters. /stranger-meet/ carries the visitor's own UTM tags into the app link."
   },
   "landing_pages": [
     {
@@ -119,8 +127,24 @@
     },
     {
       "path": "/stranger-meet/",
-      "status": "do_not_use",
-      "note": "New Year edition, built 22 Dec 2026, not deployed; promote only after the owner approves and the Cloud Functions are live"
+      "status": "live",
+      "angle": "New Year edition: pick up to 3 plans (countdown, dinner or chai, lights walk or market, party or get-together) and a city; if another adult in the same city picked one too, both are introduced and each decides whether to connect. Free to join, optional, adults 18+.",
+      "window": {
+        "from": "2026-12-20",
+        "to": "2027-01-02",
+        "tz": "Asia/Kolkata"
+      },
+      "approved": "Owner asked for promotion on 22 Dec 2026; release d86013f is live (Firebase functions and Vercel)",
+      "link_format": "https://www.paire.in/stranger-meet/?utm_source=<tag>",
+      "claims_allowed": [
+        "open 20 Dec 2026 to 2 Jan 2027, India time",
+        "up to 3 broad plans and one of 12 cities (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, Pune, Kochi, Jaipur, Lucknow, Ahmedabad, Nagpur)",
+        "introduced only when another adult in the same city picked at least one of the same plans; each person chooses whether to connect",
+        "free to join and optional; leave any time and the plan is deleted",
+        "Paire does not host, book or check any party, venue or host, and nobody from Paire attends; introductions are not promised"
+      ],
+      "must_say_in_posts": "18+ only, our own app, paid to send messages, meet in public places; a match is a conversation, not a couple",
+      "note": "Stop promoting after 2 Jan 2027: the page then reads 'ended' and closeStrangerMeet strips it from the sitemap, llms.txt and homepage. The page FAQ does not state that messaging is paid, so every post must."
     }
   ],
   "seasonal": [
@@ -138,5 +162,24 @@
     "docs/growth/CAMPAIGN_CONTRACT.md",
     "docs/growth/BRAND_GUIDELINES.md",
     "docs/growth/MARKETING_HANDOFF.md"
+  ],
+  "features_live_22dec": [
+    {
+      "id": "delete_together",
+      "claim": "Either person in a match can ask to delete both accounts together; the other person has 24 hours to agree, and both sign in fresh first. A decline starts a 7 day cooldown.",
+      "limits": "Do not say everything is erased: safety reports and financial records are kept as /delete-account/ explains. Do not give a count. Not yet described on any public page."
+    },
+    {
+      "id": "optional_mobile_number",
+      "claim": "A mobile number at sign-up is optional (skip for now). It is kept private, never shown to other members, never used for matching, ads or marketing; no code or text message is sent.",
+      "limits": "Never say verified, OTP or SMS. The privacy policy lists it as stored unverified."
+    }
+  ],
+  "allowed_stats": [
+    {
+      "claim": "About 1 in 3 of the women who joined more than a week ago matched within their first week; about 12% of all members did (organic).",
+      "as_of": "2026-12-22",
+      "rules": "Always say 'from our own data' and the date. Say 'matched', never 'couples', 'dating' or 'found love'. Do not state member counts. Re-count before reusing after 2 Jan 2027. A match is a conversation, not a couple."
+    }
   ]
 }
