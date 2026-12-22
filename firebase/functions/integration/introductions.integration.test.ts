@@ -189,7 +189,7 @@ describe("Stranger Meet: New Year edition (mode newyear)", () => {
     expect(stored.until).toBe(NEWYEAR_CLOSES_AT);
     expect(stored.expireAt.toMillis()).toBe(NEWYEAR_CLOSES_AT);
     // No shared plan, no introduction.
-    await ny(c, "join", { city: "Kochi", picks: ["lights"] });
+    await ny(c, "join", { city: "Kochi", picks: ["countdown"] });
     expect((await ny(c, "check")).state).toBe("waiting");
     await ny(b, "join", { city: "Kochi", picks: ["party", "lights"] });
     const intro = await ny(b, "check");
