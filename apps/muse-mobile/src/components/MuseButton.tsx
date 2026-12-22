@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactElement } from "react";
 import { useWindowDimensions } from "react-native";
 import { Button, Spinner, styled, useTheme } from "tamagui";
+import { FOCUS_RING, mergeStyle, onWeb, webMotionStyle } from "../theme/ui";
 
 const textProps = {
   numberOfLines: 2,
@@ -56,6 +57,18 @@ const GhostButtonBase = styled(Button, {
   disabledStyle: { opacity: 0.5 }
 });
 
+// Browser polish only (hover, keyboard focus ring, press transition); native buttons are unchanged.
+const WEB_HOVER = {
+  primary: { backgroundColor: "$primaryPressed" },
+  secondary: { backgroundColor: "$backgroundSoft", borderColor: "$primary" },
+  ghost: { backgroundColor: "$primarySoft" }
+} as const;
+function webButton(kind: keyof typeof WEB_HOVER, style: unknown) {
+  const extras = onWeb({ hoverStyle: WEB_HOVER[kind], focusVisibleStyle: FOCUS_RING, cursor: "pointer" });
+  const motion = webMotionStyle();
+  return { ...extras, style: Object.keys(motion).length ? mergeStyle(motion, style as never) : style } as object;
+}
+
 type BaseProps = ComponentProps<typeof PrimaryButtonBase>;
 type MuseButtonProps = BaseProps & { loading?: boolean; leftIcon?: ReactElement };
 
@@ -81,6 +94,7 @@ export function PrimaryButton({ loading, leftIcon, disabled, ...props }: MuseBut
       accessibilityState={{ disabled: Boolean(disabled || loading), busy: Boolean(loading) }}
       {...sizing}
       {...props}
+      {...webButton("primary", props.style)}
       disabled={disabled || loading}
       icon={spinner ?? leftIcon}
     />
@@ -96,6 +110,7 @@ export function SecondaryButton({ loading, leftIcon, disabled, ...props }: MuseB
       accessibilityState={{ disabled: Boolean(disabled || loading), busy: Boolean(loading) }}
       {...sizing}
       {...props}
+      {...webButton("secondary", props.style)}
       disabled={disabled || loading}
       icon={spinner ?? leftIcon}
     />
@@ -109,6 +124,7 @@ export function GhostButton({ loading, leftIcon, disabled, ...props }: MuseButto
       accessibilityRole="button"
       accessibilityState={{ disabled: Boolean(disabled || loading), busy: Boolean(loading) }}
       {...props}
+      {...webButton("ghost", props.style)}
       disabled={disabled || loading}
       icon={spinner ?? leftIcon}
     />

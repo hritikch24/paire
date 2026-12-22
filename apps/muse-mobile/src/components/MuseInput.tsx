@@ -3,6 +3,7 @@ import { Platform } from "react-native";
 import type { TextInput, TextInputProps } from "react-native";
 import { Input, Text, XStack, YStack, styled } from "tamagui";
 import { noteActivity } from "../services/activity";
+import { fieldFocusStyle, mergeStyle, onWeb, webMotionStyle } from "../theme/ui";
 import { IconButton } from "./IconButton";
 
 const StyledInput = styled(Input, {
@@ -65,7 +66,9 @@ export const MuseInput = forwardRef<TextInput, MuseInputProps>((props, ref) => {
     if (typeof ref === "function") ref(node);
     else if (ref) ref.current = node;
   };
-  return <StyledInput ref={setRef as never} {...(props as object)} {...({ onChangeText } as object)} {...(web as object)} type={inputTypeFor(props)} />;
+  // Browser polish: a halo instead of a thicker border (no 0.5 px layout shift) and a short colour transition.
+  const polish = onWeb({ focusStyle: fieldFocusStyle(), style: mergeStyle(webMotionStyle(), props.style as never) });
+  return <StyledInput ref={setRef as never} {...(polish as object)} {...(props as object)} {...({ onChangeText } as object)} {...(web as object)} type={inputTypeFor(props)} />;
 });
 MuseInput.displayName = "MuseInput";
 
@@ -96,6 +99,7 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(
             accessibilityLabel={label ?? inputProps.placeholder}
             borderColor={error ? "$error" : "$border"}
             paddingRight={accessory ? 52 : undefined}
+            {...onWeb({ focusStyle: fieldFocusStyle(Boolean(error)) })}
             {...inputProps}
           />
           {accessory ? (
@@ -105,7 +109,7 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(
           ) : null}
         </XStack>
         <XStack justifyContent="space-between" gap="$2">
-          <Text fontSize="$1" color={error ? "$error" : "$textMuted"} flex={1}>
+          <Text fontSize="$1" color={error ? "$error" : "$textMuted"} flex={1} {...onWeb({ role: error ? "alert" : undefined, accessibilityLiveRegion: "polite" })}>
             {error || helper || ""}
           </Text>
           {showCount && inputProps.maxLength ? (

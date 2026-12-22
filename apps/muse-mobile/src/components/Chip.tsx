@@ -1,5 +1,6 @@
 import { Pressable } from "react-native";
 import { Text, XStack } from "tamagui";
+import { onWeb, webMotionStyle } from "../theme/ui";
 
 type ChipProps = {
   label: string;
@@ -24,6 +25,8 @@ export function Chip({ label, emoji, selected, onPress, disabled, testID, size =
       borderColor={selected ? "$primary" : "$border"}
       backgroundColor={selected ? "$primarySoft" : "$backgroundStrong"}
       opacity={disabled ? 0.5 : 1}
+      // Browser only: a 44 px-tall target for the medium chip, a hover cue and a short transition.
+      {...onWeb({ minHeight: size === "sm" ? 32 : 40, justifyContent: "center", hoverStyle: disabled || !onPress ? undefined : { borderColor: "$primary" }, style: webMotionStyle() })}
     >
       {emoji ? <Text fontSize={size === "sm" ? "$1" : "$2"}>{emoji}</Text> : null}
       <Text
@@ -47,8 +50,8 @@ export function Chip({ label, emoji, selected, onPress, disabled, testID, size =
       aria-pressed={Boolean(selected)}
       aria-disabled={Boolean(disabled)}
       accessibilityLabel={label}
-      hitSlop={4}
-      style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.97 : 1 }] })}
+      hitSlop={size === "sm" ? 6 : 4}
+      style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.97 : 1 }], ...(onWeb({ cursor: disabled ? "not-allowed" : "pointer", borderRadius: 999 }) as object) })}
     >
       {content}
     </Pressable>
