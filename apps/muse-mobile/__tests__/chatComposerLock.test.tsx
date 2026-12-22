@@ -31,6 +31,8 @@ jest.mock("../src/components/MuseInput", () => ({ MuseInput: "MuseInput" }));
 jest.mock("../src/components/MuseButton", () => ({ SecondaryButton: "SecondaryButton" }));
 jest.mock("../src/components/States", () => ({ LoadingView: "LoadingView" }));
 jest.mock("../src/components/Toast", () => ({ showToast: jest.fn() }));
+jest.mock("../src/components/MutualDeleteSheet", () => ({ MutualDeleteSheet: "MutualDeleteSheet" }));
+jest.mock("../src/services/accountService", () => ({ answerMutualDelete: jest.fn() }));
 jest.mock("../src/hooks/useChatAccess", () => ({ useChatAccess: () => ({ data: mockAccess, refetch: jest.fn() }) }));
 jest.mock("../src/hooks/useSendPolicy", () => ({ useSendPolicy: () => ({ data: mockPolicy }) }));
 jest.mock("../src/hooks/useMemberProfile", () => ({ useMemberProfile: () => ({ data: undefined }) }));

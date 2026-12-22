@@ -429,6 +429,20 @@ describe("matches and messages", () => {
     await seed({ "moderation/alexa": { status: "banned", emailVerified: true, chatAccess: { unlimited: true } } });
     await assertFails(send());
   });
+  test("a delete-together request is written only by Cloud Functions, and both people can read it", async () => {
+    const request = { status: "pending", requestedBy: "alexa", requestedAt: 1, expiresAt: 2 };
+    await seed({ "matches/alexa_jules": matchDoc() });
+    // Neither member, nor anyone else, can start, fake or answer it from the app.
+    await assertFails(dbFor("alexa").doc("matches/alexa_jules").update({ mutualDelete: request }));
+    await assertFails(dbFor("jules").doc("matches/alexa_jules").update({ mutualDelete: request }));
+    await assertFails(dbFor("outsider").doc("matches/alexa_jules").update({ mutualDelete: request }));
+    await seed({ "matches/alexa_jules": { ...matchDoc(), mutualDelete: request } });
+    await assertFails(dbFor("jules").doc("matches/alexa_jules").update({ "mutualDelete.status": "declined" }));
+    await assertFails(dbFor("alexa").doc("matches/alexa_jules").update({ mutualDelete: firebase.firestore.FieldValue.delete() }));
+    await assertSucceeds(dbFor("jules").doc("matches/alexa_jules").get());
+    await assertFails(dbFor("outsider").doc("matches/alexa_jules").get());
+  });
+
   test("only participants can read a match", async () => {
     await seed({ "matches/alexa_jules": matchDoc() });
     await assertSucceeds(dbFor("alexa").doc("matches/alexa_jules").get());
