@@ -8,6 +8,7 @@ describe("anonymous visit counting", () => {
     expect(pageKey("/diwali-together")).toBe("diwali-together");
     expect(pageKey("/diwali-together/#v=chai&d=2026-11-08&c=Pune")).toBe("diwali-together");
     expect(pageKey("/garba-nights")).toBe("garba-nights");
+    expect(pageKey("/stranger-meet/?utm_source=page-share&utm_campaign=stranger-meet-2026")).toBe("stranger-meet");
     expect(pageKey("/auth/action/?mode=x")).toBe("auth-action");
     expect(pageKey("/wp-admin.php")).toBe("other");
     expect(pageKey(42)).toBe("other");
@@ -57,6 +58,9 @@ describe("anonymous visit counting", () => {
     expect(toolEvent("vibe-quiz", { e: 1 })).toBeUndefined();
     expect(toolEvent("campaign", "campaign_cta_clicked")).toBe("campaign_cta_clicked");
     expect(toolEvent("campaign", "bio_checked")).toBeUndefined();
+    expect(toolEvent("stranger-meet", "meet_app_opened")).toBe("meet_app_opened");
+    expect(toolEvent("stranger-meet", "meet_shared")).toBe("meet_shared");
+    expect(toolEvent("stranger-meet", "bio_checked")).toBeUndefined();
     for (const events of Object.values(TOOL_EVENTS)) for (const event of events) expect(event).toMatch(/^[a-z_]{3,30}$/);
   });
 });

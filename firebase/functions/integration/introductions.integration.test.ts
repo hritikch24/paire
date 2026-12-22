@@ -6,6 +6,8 @@ import {
 } from "../src/introductions";
 import { pairId } from "../src/lib/ids";
 import { weekendEnds, weekendKey } from "../src/lib/weekend";
+import { purgeUserData } from "../src/account";
+import { NEWYEAR_CLOSES_AT } from "../src/lib/newYear";
 const req = (uid: string, data: object) =>
   ({ auth: { uid, token: {} }, data }) as never;
 const call = (uid: string, action: string, extra = {}) =>
@@ -152,4 +154,106 @@ test("expiry between decisions prevents a match even before TTL removes the docu
   expect(await call(b, "continue", {ticket: intro.ticket})).toMatchObject({state:"waiting"});
   expect(await call(a, "status")).toMatchObject({state:"off"});
   expect((await db.doc("matches/" + pairId(a,b)).get()).exists).toBe(false);
+});
+
+describe("Stranger Meet: New Year edition (mode newyear)", () => {
+  const ist = (iso: string) => Date.parse(iso + "+05:30");
+  const realNow = Date.now.bind(Date);
+  // The clock is moved into (or out of) the edition window so these tests keep working after 2 Jan 2027.
+  const setClock = (at: number) => {
+    const started = realNow();
+    jest.spyOn(Date, "now").mockImplementation(() => at + (realNow() - started));
+  };
+  afterEach(() => jest.restoreAllMocks());
+  const ny = (uid: string, action: string, extra = {}) =>
+    discoveryIntroduction.run(req(uid, { mode: "newyear", action, ...extra }));
+
+  test("a city and up to three plans; only a shared plan is shown; both must say yes; ends at the close", async () => {
+    setClock(ist("2026-12-28T10:00:00"));
+    const a = await seed("man", "coffee"),
+      b = await seed("woman", "art"),
+      c = await seed("woman", "music");
+    await expect(ny(a, "join", { city: "Kochi", picks: ["countdown", "club"] })).rejects.toThrow();
+    await expect(ny(a, "join", { city: "Kochi", picks: ["chai"] })).rejects.toThrow();
+    await expect(ny(a, "join", { city: "Atlantis", picks: ["dinner"] })).rejects.toThrow();
+    await expect(ny(a, "join", { city: "Kochi", picks: ["countdown", "dinner", "lights", "party"] })).rejects.toThrow();
+    await expect(ny(a, "join", { city: "Kochi", picks: [] })).rejects.toThrow();
+    expect(await ny(a, "join", { city: "Kochi", picks: ["countdown", "dinner"] })).toMatchObject({
+      state: "waiting", city: "Kochi", picks: ["countdown", "dinner"],
+    });
+    // Changing plans while waiting updates them in place.
+    expect(await ny(a, "join", { city: "Kochi", picks: ["dinner", "party"] })).toMatchObject({ picks: ["dinner", "party"] });
+    const stored = (await db.doc("newYearIntroMembers/" + a).get()).data()!;
+    // The edition, city and plans: no times, places or anything else.
+    expect(Object.keys(stored).sort()).toEqual(["bucket", "city", "cursor", "edition", "expireAt", "picks", "until"]);
+    expect(stored.until).toBe(NEWYEAR_CLOSES_AT);
+    expect(stored.expireAt.toMillis()).toBe(NEWYEAR_CLOSES_AT);
+    // No shared plan, no introduction.
+    await ny(c, "join", { city: "Kochi", picks: ["lights"] });
+    expect((await ny(c, "check")).state).toBe("waiting");
+    await ny(b, "join", { city: "Kochi", picks: ["party", "lights"] });
+    const intro = await ny(b, "check");
+    if (!("ticket" in intro)) throw Error("Expected a New Year pair");
+    expect(intro).toMatchObject({ state: "intro", shared: ["party"], profile: { uid: a }, city: "Kochi" });
+    // A's other pick is never shown to B.
+    expect(JSON.stringify(intro)).not.toContain("dinner");
+    const id = pairId(a, b);
+    await ny(b, "continue", { ticket: intro.ticket });
+    expect((await db.doc("matches/" + id).get()).exists).toBe(false);
+    expect((await db.doc("swipes/" + a + "/outgoing/" + b).get()).exists).toBe(false);
+    expect(await ny(a, "continue", { ticket: intro.ticket })).toMatchObject({ state: "matched", matchId: id });
+    expect((await db.doc("matches/" + id).get()).get("source")).toBe("newyear");
+    await ny(a, "leave");
+    expect((await db.doc("newYearIntroMembers/" + a).get()).exists).toBe(false);
+    expect((await ny(a, "status")).state).toBe("off");
+  });
+
+  test("a different city or a Weekend plan is never introduced", async () => {
+    setClock(ist("2026-12-28T10:00:00"));
+    const a = await seed("man", "coffee"),
+      b = await seed("woman", "art"),
+      c = await seed("woman", "music");
+    await ny(a, "join", { city: "Pune", picks: ["countdown"] });
+    await ny(b, "join", { city: "Mumbai", picks: ["countdown"] });
+    expect((await ny(b, "check")).state).toBe("waiting");
+    // Paire Weekend uses its own pool: a weekend member in the same city is not a New Year candidate.
+    await discoveryIntroduction.run(req(c, { mode: "weekend", action: "join", city: "Pune", picks: ["chai"] }));
+    expect((await ny(c, "status")).state).toBe("off");
+    await ny(b, "leave");
+    await ny(b, "join", { city: "Pune", picks: ["countdown"] });
+    expect((await ny(b, "check")).state).toBe("intro");
+  });
+
+  test("closed before 20 Dec and from 3 Jan 00:00 IST; a plan stops at the close even before TTL removes it", async () => {
+    const a = await seed("man", "coffee"),
+      b = await seed("woman", "art");
+    setClock(ist("2026-12-19T23:59:00"));
+    await expect(ny(a, "join", { city: "Kochi", picks: ["dinner"] })).rejects.toThrow(/isn't open/);
+    setClock(ist("2027-01-03T00:00:00"));
+    await expect(ny(a, "join", { city: "Kochi", picks: ["dinner"] })).rejects.toThrow(/isn't open/);
+    jest.restoreAllMocks();
+
+    setClock(ist("2027-01-02T23:58:00"));
+    await ny(a, "join", { city: "Kochi", picks: ["dinner"] });
+    await ny(b, "join", { city: "Kochi", picks: ["dinner"] });
+    const intro = await ny(b, "check");
+    if (!("ticket" in intro)) throw Error("Expected an introduction on the last day");
+    await ny(a, "continue", { ticket: intro.ticket });
+    jest.restoreAllMocks();
+
+    setClock(ist("2027-01-03T00:01:00"));
+    // The second yes arrives after the close: no match, and both plans read as off.
+    expect(await ny(b, "continue", { ticket: intro.ticket })).toMatchObject({ state: "off" });
+    expect((await db.doc("matches/" + pairId(a, b)).get()).exists).toBe(false);
+    expect((await ny(a, "status")).state).toBe("off");
+  });
+
+  test("deleting an account erases the member's New Year plan", async () => {
+    setClock(ist("2026-12-28T10:00:00"));
+    const a = await seed("man", "coffee");
+    await ny(a, "join", { city: "Kochi", picks: ["lights"] });
+    expect((await db.doc("newYearIntroMembers/" + a).get()).exists).toBe(true);
+    await purgeUserData(a);
+    expect((await db.doc("newYearIntroMembers/" + a).get()).exists).toBe(false);
+  });
 });

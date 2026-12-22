@@ -24,6 +24,7 @@ export const TOOL_EVENTS: Readonly<Record<string, readonly string[]>> = {
   vouch: ["vouch_created", "vouch_copied", "vouch_shared", "vouch_app_opened"],
   "love-language-quiz": ["quiz_started", "quiz_completed", "quiz_line_copied", "quiz_shared", "quiz_app_opened"],
   "texting-style-quiz": ["quiz_started", "quiz_completed", "quiz_line_copied", "quiz_shared", "quiz_app_opened"],
+  "stranger-meet": ["meet_app_opened", "meet_shared"],
   campaign: ["campaign_cta_clicked", "campaign_app_opened"]
 };
 
@@ -35,7 +36,7 @@ export function toolEvent(page: string, event: unknown): string | undefined {
   return typeof event === "string" && TOOL_EVENTS[page]?.includes(event) ? event : undefined;
 }
 
-const PAGES = ["/date-duet/", "/circles/", "/vibe-quiz/", "/", "/app/", "/diwali-together/", "/garba-nights/", "/privacy/", "/terms/", "/safety/", "/community-guidelines/", "/refunds/", "/contact/", "/delete-account/", "/auth/action/"];
+const PAGES = ["/date-duet/", "/circles/", "/vibe-quiz/", "/", "/app/", "/diwali-together/", "/stranger-meet/", "/garba-nights/", "/privacy/", "/terms/", "/safety/", "/community-guidelines/", "/refunds/", "/contact/", "/delete-account/", "/auth/action/"];
 
 /** Known pages only (Firestore map keys can't hold "/" or "."). */
 export function pageKey(path: unknown): string {

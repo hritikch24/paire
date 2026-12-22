@@ -15,6 +15,7 @@ import { candidateLatLng, isCandidateForViewer } from "./lib/prefs";
 import { consumeDailyQuota } from "./quota";
 import { requireVerifiedUsers, verifiedUsers } from "./trust";
 import { cleanPicks, sharedPicks, weekendEnds, weekendKey } from "./lib/weekend";
+import { NEWYEAR_CLOSES_AT, NEWYEAR_EDITION, cleanNewYearPicks, newYearOpen, sharedNewYearPicks } from "./lib/newYear";
 
 const DAY = 86400000;
 const CITIES = [
@@ -66,7 +67,7 @@ function accepts(m: Member, other: Member) {
 /**
  * `other`'s card for `me`, or null unless both are visible to and eligible for each other and
  * have no match, block or swipe between them. Also used by friend introductions (mode "friend").
- * `weekendShared`: the activities both picked for Paire Weekend (only these are shown).
+ * `weekendShared`: the activities both picked for Paire Weekend or Stranger Meet (only these are shown).
  */
 export async function review(
   tx: Transaction,
@@ -75,14 +76,14 @@ export async function review(
   mode: string,
   weekendShared: string[] = [],
 ) {
-  const shared =
-    mode === "weekend"
-      ? weekendShared
-      : me.entry.vibes.filter((v) => other.entry.vibes.includes(v));
+  const planned = mode === "weekend" || mode === "newyear";
+  const shared = planned
+    ? weekendShared
+    : me.entry.vibes.filter((v) => other.entry.vibes.includes(v));
   if (
     !accepts(me, other) ||
     !accepts(other, me) ||
-    ((mode === "vibes" || mode === "weekend") && !shared.length)
+    ((mode === "vibes" || planned) && !shared.length)
   )
     return null;
   const a = me.uid,
@@ -111,7 +112,7 @@ export const discoveryIntroduction = onCall(
     const uid = requireAuth(request),
       { mode, action, city, ticket, picks } = request.data ?? {};
     if (
-      !["vibes", "metro", "weekend"].includes(mode) ||
+      !["vibes", "metro", "weekend", "newyear"].includes(mode) ||
       !["status", "join", "check", "leave", "pass", "continue"].includes(action)
     )
       throw new HttpsError("invalid-argument", "Choose a discovery option.");
@@ -121,8 +122,24 @@ export const discoveryIntroduction = onCall(
     const chosen = mode === "weekend" && action === "join" ? cleanPicks(picks) : null;
     if (mode === "weekend" && action === "join" && (!CITIES.includes(city) || !chosen))
       throw new HttpsError("invalid-argument", "Choose a city and up to three things you'd enjoy.");
+    // Stranger Meet (New Year edition): a city and 1-3 New Year plans, only while the edition is open.
+    const chosenNewYear = mode === "newyear" && action === "join" ? cleanNewYearPicks(picks) : null;
+    if (mode === "newyear" && action === "join") {
+      if (!newYearOpen(Date.now()))
+        throw new HttpsError("failed-precondition", "Stranger Meet: New Year edition isn't open right now.");
+      if (!CITIES.includes(city) || !chosenNewYear)
+        throw new HttpsError("invalid-argument", "Choose a city and up to three New Year plans.");
+    }
+    const planned = mode === "weekend" || mode === "newyear";
+    const sharedOf = mode === "newyear" ? sharedNewYearPicks : sharedPicks;
     const pool = db.collection(
-        mode === "metro" ? "metroCircleMembers" : mode === "weekend" ? "weekendIntroMembers" : "vibeIntroMembers",
+        mode === "metro"
+          ? "metroCircleMembers"
+          : mode === "weekend"
+            ? "weekendIntroMembers"
+            : mode === "newyear"
+              ? "newYearIntroMembers"
+              : "vibeIntroMembers",
       ),
       self = pool.doc(uid);
     if (["join", "check"].includes(action))
@@ -137,11 +154,13 @@ export const discoveryIntroduction = onCall(
           ? "vibes"
           : mode === "weekend"
             ? state.get("weekend") + "|" + state.get("city")
-            : state.get("city");
+            : mode === "newyear"
+              ? NEWYEAR_EDITION + "|" + state.get("city")
+              : state.get("city");
       const waiting = {
         state: "waiting",
         city: state.get("city") ?? null,
-        ...(mode === "weekend" ? { picks: state.get("picks") ?? [] } : {}),
+        ...(planned ? { picks: state.get("picks") ?? [] } : {}),
       };
       if (action === "leave") {
         tx.delete(self);
@@ -169,6 +188,14 @@ export const discoveryIntroduction = onCall(
           "failed-precondition",
           "Add a vibe to your profile first.",
         );
+      if (mode === "newyear" && chosenNewYear && !(active && peer)) {
+        // This edition only: the plan ends when it closes (3 Jan 2027, 00:00 IST). Re-joining while
+        // waiting just updates the city and plans; a pending introduction is shown as usual.
+        const plan = { bucket: NEWYEAR_EDITION + "|" + city, city, picks: chosenNewYear, edition: NEWYEAR_EDITION, cursor: null };
+        if (active) tx.update(self, plan);
+        else tx.set(self, { ...plan, until: NEWYEAR_CLOSES_AT, expireAt: new Date(NEWYEAR_CLOSES_AT) });
+        return { state: "waiting", city, picks: chosenNewYear };
+      }
       if (mode === "weekend" && chosen && !(active && peer)) {
         // This weekend only: the plan ends at Monday 00:00 IST. Re-joining while waiting
         // just updates the city and activities; a pending introduction is shown as usual.
@@ -203,7 +230,7 @@ export const discoveryIntroduction = onCall(
         const other = await member(tx, peer);
         const card =
           linked && (await verifiedUsers([peer], tx)).has(peer)
-            ? await review(tx, me, other, mode, sharedPicks(state.get("picks"), slot.get("picks")))
+            ? await review(tx, me, other, mode, sharedOf(state.get("picks"), slot.get("picks")))
             : null;
         const clear = { peer: null, ticket: null, accepted: false, bucket };
         if (!card || action === "pass") {
@@ -267,7 +294,7 @@ export const discoveryIntroduction = onCall(
           me,
           await member(tx, candidate.id),
           mode,
-          sharedPicks(state.get("picks"), candidate.get("picks")),
+          sharedOf(state.get("picks"), candidate.get("picks")),
         );
         if (!card) continue;
         const token = randomUUID(),

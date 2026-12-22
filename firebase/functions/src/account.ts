@@ -59,6 +59,7 @@ export async function purgeUserData(uid: string): Promise<void> {
   await db.doc(`vibeIntroMembers/${uid}`).delete();
   await db.doc(`metroCircleMembers/${uid}`).delete();
   await db.doc(`weekendIntroMembers/${uid}`).delete();
+  await db.doc(`newYearIntroMembers/${uid}`).delete();
   await purgeFriendIntros(uid);
   await deleteQueryResults(db.collection("introHistory").where("members","array-contains",uid));
   await db.doc(`eventAttribution/${uid}`).delete();

@@ -10,6 +10,8 @@ import { PrimaryButton, SecondaryButton } from "../../components/MuseButton";
 import type { AuthStackParamList } from "../../navigation/types";
 import { useState } from "react";
 import { GoogleButton } from "../../components/GoogleButton";
+import { StrangerMeetCard } from "../../components/StrangerMeetCard";
+import { strangerMeetOpen } from "../../data/strangerMeet";
 
 const HIGHLIGHTS: Array<{ icon: IconName; title: string; text: string }> = [
   { icon: "mail-unread-outline", title: "Likes that say something", text: "Add a note to any like. It opens your chat if you match." },
@@ -28,12 +30,21 @@ export function WelcomeScreen() {
     if(route==="vibes" || route==="metro" || route==="weekend" || route==="events") return route;
     return params.get("wedding")==="1"?"wedding":null;
   });
+  const [meetChosen,setMeetChosen]=useState(() => Platform.OS === "web" && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("explore")==="newyear");
+  // Stranger Meet (New Year edition): like the routes above, this only remembers the choice in the address; nothing is saved until the member signs in and joins.
+  function chooseMeet(){
+    const url=new URL(window.location.href);
+    url.pathname="/app/";
+    for(const key of ["wedding","explore","event","slot","deck","profile","chat","circle","admin","edition","discover","duo","circles"]) url.searchParams.delete(key);
+    url.searchParams.set("explore","newyear");
+    window.history.replaceState(window.history.state,"",url.href);setChoice(null);setMeetChosen(true);
+  }
   function choose(mode:DiscoveryRoute){
     const url=new URL(window.location.href);
     url.pathname="/app/";
     for(const key of ["wedding","explore","event","slot","deck","profile","chat","circle","admin","edition","discover","duo","circles"]) url.searchParams.delete(key);
     url.searchParams.set(mode==="wedding"?"wedding":"explore",mode==="wedding"?"1":mode);
-    window.history.replaceState(window.history.state,"",url.href);setChoice(mode);
+    window.history.replaceState(window.history.state,"",url.href);setChoice(mode);setMeetChosen(false);
   }
   return (
     <YStack flex={1} backgroundColor="$background">
@@ -59,6 +70,7 @@ export function WelcomeScreen() {
           </XStack>
         </YStack>
         }
+        {Platform.OS==="web" && strangerMeetOpen() ? <YStack gap="$2"><StrangerMeetCard variant="hero" onOpen={chooseMeet}/>{meetChosen?<Text testID="welcome-meet-note" accessibilityLiveRegion="polite" color="$textMuted">Sign in or create an account and we'll take you straight to Stranger Meet. Free, for adults 18+. Nothing is saved until you join.</Text>:null}</YStack> : null}
         <YStack gap="$4">
           {HIGHLIGHTS.map((item) => (
             <XStack key={item.title} gap="$3" alignItems="flex-start">
