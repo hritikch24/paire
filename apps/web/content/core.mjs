@@ -81,7 +81,7 @@ export const core = [
 <li><strong>Seasonal editions</strong>: Diwali Together ran from 24 October to 10 November 2026, and a Christmas and New Year edition runs from 20 December 2026 to 2 January 2027. Editions are voluntary, and Paire never organises events.</li>
 </ul>
 <h2>Paire AI</h2>
-<p>Paire AI suggests icebreakers based on what you have in common, helps you write a bio, and can rank profiles by shared vibes if you turn on AI matching (opt-in, using only the profile choices you select). It also warns you about scam-style messages in chat.</p>
+<p>Paire AI suggests icebreakers based on what you have in common and helps you write a bio. Optional AI matching by shared vibes (opt-in, using only the profile choices you select) is not active yet; basic matching works without it. It also warns you about scam-style messages in chat.</p>
 <h2>Real people, checked</h2>
 <p>Members confirm their email; known disposable inboxes are blocked. Photo verification is a separate check and is not required for every profile. Read <a href="/verification/">how verification works</a>.</p>
 <h2>India-specific details</h2>
