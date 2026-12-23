@@ -61,6 +61,11 @@ describe("anonymous visit counting", () => {
     expect(toolEvent("stranger-meet", "meet_app_opened")).toBe("meet_app_opened");
     expect(toolEvent("stranger-meet", "meet_shared")).toBe("meet_shared");
     expect(toolEvent("stranger-meet", "bio_checked")).toBeUndefined();
+    expect(toolEvent("home", "page_app_opened")).toBe("page_app_opened");
+    expect(toolEvent(pageKey("/guides/first-message-examples/"), "page_app_opened")).toBe("page_app_opened");
+    expect(toolEvent("pricing", "page_app_opened")).toBe("page_app_opened");
+    expect(toolEvent("other", "page_app_opened")).toBeUndefined();
+    expect(toolEvent("pricing", "quiz_completed")).toBeUndefined();
     for (const events of Object.values(TOOL_EVENTS)) for (const event of events) expect(event).toMatch(/^[a-z_]{3,30}$/);
   });
 });

@@ -2,7 +2,7 @@ import { DocumentSnapshot, FieldValue, Query, Timestamp } from "firebase-admin/f
 import { HttpsError, onCall, onRequest } from "firebase-functions/v2/https";
 import { adminAuth, db } from "./admin";
 import { REGION } from "./config";
-import { DUET_EVENTS, deviceKey, istDay, isBot, METRICS_SHARDS, pageKey, sourceKey, TOOL_EVENTS, toolEvent } from "./lib/metrics";
+import { DUET_EVENTS, deviceKey, istDay, isBot, METRICS_SHARDS, PAGE_APP_OPENED, pageKey, sourceKey, TOOL_EVENTS, toolEvent } from "./lib/metrics";
 import { readRevenueMetrics } from "./revenue";
 import { checkoutFunnel, cityDensity, firstReciprocalAt, isAutomated, medianHours, MIN_COHORT, OrderRow, retention, share, Thread, weeklyReciprocal } from "./lib/growthMetrics";
 
@@ -81,6 +81,7 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
   const daily = Object.fromEntries(days.map((day) => [day, { views: 0, visitors: 0, signups: 0 }]));
   const pages: Counts = {}, sources: Counts = {}, devices: Counts = {}, dateDuet: Counts = Object.fromEntries(DUET_EVENTS.map(event => [event, 0]));
   const tools: Record<string, Counts> = Object.fromEntries(Object.entries(TOOL_EVENTS).map(([page, events]) => [page, Object.fromEntries(events.map((event) => [event, 0]))]));
+  const pageAppOpens: Counts = {};
   for (const doc of visitDocs.docs) {
     const row = daily[doc.get("day")];
     if (!row) continue;
@@ -90,6 +91,12 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
       addInto(dateDuet, doc.get("dateDuet"));
       const toolCounts = doc.get("tools");
       if (toolCounts && typeof toolCounts === "object") for (const page of Object.keys(tools)) addInto(tools[page], (toolCounts as Record<string, unknown>)[page]);
+      if (toolCounts && typeof toolCounts === "object") {
+        for (const [page, events] of Object.entries(toolCounts as Record<string, unknown>)) {
+          const count = events && typeof events === "object" ? (events as Counts)[PAGE_APP_OPENED] : undefined;
+          if (typeof count === "number") pageAppOpens[page] = (pageAppOpens[page] ?? 0) + count;
+        }
+      }
     }
     addInto(pages, doc.get("pages")); addInto(sources, doc.get("sources")); addInto(devices, doc.get("devices"));
   }
@@ -208,6 +215,7 @@ async function buildMetrics(): Promise<Record<string, unknown>> {
     notifications,
     dateDuet,
     tools,
+    pageAppOpens: top(pageAppOpens, 25),
     people: { newSignups: newPeople.map(describe), recentLogins: seenPeople.map(describe) },
     profiles: {
       total: profiles - testDocs.length,

@@ -24,3 +24,16 @@ document.querySelectorAll('[data-vibe]').forEach(button => button.addEventListen
     document.querySelectorAll(`[data-campaign-item="${id}"]`).forEach(node => { node.hidden = !open; });
   });
 })();
+
+// Home page: count taps on any "open the app" link (anonymous, once per page load; see docs/growth/ANALYTICS_EVENTS.md).
+(() => {
+  if (location.pathname !== '/' || navigator.webdriver) return;
+  let sent = false;
+  document.addEventListener('click', event => {
+    const link = event.target.closest && event.target.closest('a[href^="/app/"]');
+    if (!link || sent) return;
+    sent = true;
+    const body = JSON.stringify({ p: '/', e: 'page_app_opened' });
+    try { if (navigator.sendBeacon) navigator.sendBeacon('/v/', new Blob([body], { type: 'text/plain' })); else fetch('/v/', { method: 'POST', body, keepalive: true }); } catch (e) { /* counting is best effort */ }
+  });
+})();

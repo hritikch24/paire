@@ -10,6 +10,9 @@ const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;"
 const json = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 export const stripHtml = (html) => html.replace(/<li>/g, "\n- ").replace(/<(h2|h3)[^>]*>/g, "\n\n## ").replace(/<\/(p|h2|h3|ul|ol|table|tr)>/g, "\n").replace(/<td[^>]*>/g, " | ").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\n{3,}/g, "\n\n").trim();
 
+/** Anonymous count of taps on any "Open Paire" link from a content page: page key + one event, once per load. */
+export const CTA_TRACK = `<script>(function(){if(navigator.webdriver)return;var s=0;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/app/"]');if(!a||s)return;s=1;var b=JSON.stringify({p:location.pathname,e:'page_app_opened'});try{if(navigator.sendBeacon)navigator.sendBeacon('/v/',new Blob([b],{type:'text/plain'}));else fetch('/v/',{method:'POST',body:b,keepalive:true})}catch(x){}})})()</script>`;
+
 const NAV = `<nav aria-label="Main"><a href="/guides/">Guides</a><a href="/dating/">Cities</a><a href="/compare/">Compare</a><a href="/pricing/">Pricing</a><a href="/verification/">Safety &amp; verification</a></nav>`;
 
 /** The Diwali Together link is only in the footer while the campaign runs (it is rebuilt on each deploy). */
@@ -81,14 +84,16 @@ export function renderPage(page, { origin, pages, extraHead = "" }) {
 <h1>${page.h1}</h1>
 <p class="article-lede">${page.lede}</p>
 ${isArticle ? `<p class="article-meta">Updated <time datetime="${page.updated}">${human(page.updated)}</time> · By the Paire team</p>` : ""}
+${page.type !== "hub" ? `<p class="article-open"><a class="button small" href="${appHref}">Open Paire free <span aria-hidden="true">↗</span></a><span class="fine">18+ · Works in your browser, nothing to install · Sending messages is paid</span></p>` : ""}
 ${page.summary ? `<div class="article-summary"><strong>In short</strong><ul>${page.summary.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
 <div class="article-body">${page.body ?? ""}</div>
 ${hubList}
 ${page.faq?.length ? `<section class="article-faq"><h2>Questions people ask</h2>${page.faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</section>` : ""}
-<aside class="article-cta"><div><strong>${esc(page.cta ?? "Find your Paire.")}</strong><span>Free to join. Every like can carry a note, women set the rules, and Paire Plus reveals who likes you.</span></div><a class="button" href="${appHref}">Open Paire <span aria-hidden="true">↗</span></a></aside>
+<aside class="article-cta"><div><strong>${esc(page.cta ?? "Find your Paire.")}</strong><span>Free to join and match, 18+. Every like can carry a note, women set the rules, and Paire Plus reveals who likes you. Sending messages is paid; meet in public places.</span></div><a class="button" href="${appHref}">Open Paire <span aria-hidden="true">↗</span></a></aside>
 ${related.length ? `<section class="article-related"><h2>Keep reading</h2><div class="hub-grid">${related.map((p) => `<a class="hub-card" href="/${p.path}"><strong>${esc(p.crumb ?? p.h1.replace(/<[^>]+>/g, ""))}</strong><span>${esc(p.description)}</span></a>`).join("")}</div></section>` : ""}
 </main>
 ${FOOTER}
+${CTA_TRACK}
 </body>
 </html>
 `;

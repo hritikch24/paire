@@ -31,9 +31,16 @@ export const TOOL_EVENTS: Readonly<Record<string, readonly string[]>> = {
 /** Campaign landing pages (/c/<slug>/) share one page key; the campaign is the link tag. */
 const CAMPAIGN_PATH = /^\/c\/[a-z0-9][a-z0-9-]{1,38}[a-z0-9]\/$/;
 
+/** A tap on any "Open Paire" link from the home page or a generated content page (guides, cities…). */
+export const PAGE_APP_OPENED = "page_app_opened";
+let contentKeys: Set<string> | undefined;
+const isContentPage = (page: string) => (contentKeys ??= new Set(["home", ...SITE_PAGES.map((path) => pageKey(`/${path}`))])).has(page);
+
 /** Event name for a tool page, or undefined when the pair isn't on the list. */
 export function toolEvent(page: string, event: unknown): string | undefined {
-  return typeof event === "string" && TOOL_EVENTS[page]?.includes(event) ? event : undefined;
+  if (typeof event !== "string") return undefined;
+  if (TOOL_EVENTS[page]?.includes(event)) return event;
+  return event === PAGE_APP_OPENED && isContentPage(page) ? event : undefined;
 }
 
 const PAGES = ["/date-duet/", "/circles/", "/vibe-quiz/", "/", "/app/", "/diwali-together/", "/stranger-meet/", "/garba-nights/", "/privacy/", "/terms/", "/safety/", "/community-guidelines/", "/refunds/", "/contact/", "/delete-account/", "/auth/action/"];

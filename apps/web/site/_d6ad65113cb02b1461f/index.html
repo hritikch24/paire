@@ -114,6 +114,9 @@
       <div class="m-panel"><h3>Most viewed pages</h3><ul class="m-list" id="pages"></ul></div>
       <div class="m-panel"><h3>Devices</h3><ul class="m-list" id="devices"></ul></div>
     </div>
+    <div class="m-panels" style="margin-top:12px">
+      <div class="m-panel"><h3>“Open Paire” taps by page (7 days)</h3><ul class="m-list" id="app-opens"></ul></div>
+    </div>
     <p class="m-note">Visits are counted without cookies or IP addresses: each browser counts once a day as a visitor. Ad blockers and bots aren't counted, so real traffic is a little higher. Add <b>?utm_source=insta_reel1</b> (any name) to links in ads and bios to see each one separately here. "Logged in" is anyone whose session was active in that window.</p>
   </section>
 </main>
@@ -190,6 +193,7 @@
       list("sources", m.visits.sources, (n) => SOURCE_NAMES[n] || (n.startsWith("utm_") ? `Link tag: ${n.slice(4)}` : n[0].toUpperCase() + n.slice(1)));
       list("pages", m.visits.pages, (n) => PAGE_NAMES[n] || pagePath(n));
       list("devices", m.visits.devices, (n) => n[0].toUpperCase() + n.slice(1));
+      list("app-opens", m.pageAppOpens ?? [], (n) => PAGE_NAMES[n] || pagePath(n));
       $("updated").textContent = `Updated ${new Date(m.generatedAt).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}`;
     } catch {
       $("updated").textContent = "Couldn't refresh. Check your connection.";
