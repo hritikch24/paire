@@ -93,7 +93,7 @@ export const guidesA = [
       ["Where do I report a dating app scam in India?", "Report it in the app, then call the national cybercrime helpline 1930 or file a complaint at cybercrime.gov.in. In an emergency, call 112."],
       ["Should I give my number to a match?", "Wait until you're comfortable. Staying on the app keeps report, block and scam warnings available."]
     ],
-    related: ["guides/dating-scams-india/", "guides/how-to-spot-fake-dating-profiles/", "verification/", "guides/first-date-ideas-india/"]
+    related: ["guides/dating-scams-india/", "guides/how-to-spot-fake-dating-profiles/", "guides/safe-ways-to-meet-new-people-delhi-ncr/", "verification/", "guides/first-date-ideas-india/"]
   },
   {
     path: "guides/dating-scams-india/", parent, crumb: "Dating scams in India", published: D, updated: D, eyebrow: "GUIDE · SCAMS",

@@ -83,7 +83,7 @@ ${NOTE}`,
     faq: [
       ["Is Paire like Bumble?", "Both put women in control. Paire makes messaging first optional for women and adds controls before a match: notes-only likes, incognito and private photos. Paire Plus reveals who likes you."],
       ["Do women have to message first on Paire?", "No. Women can choose \"I'll message first\" if they want that; otherwise either person can start."],
-      ["Is Paire safe for women?", "Paire requires confirmed email before liking or chatting, shows photo-check badges separately, offers free women-first privacy controls, and has report, block and scam warnings in every chat."]
+      ["How does Paire put women in control?", "Paire requires confirmed email before liking or chatting, shows photo-check badges separately, offers free women-first privacy controls, and has report, block and scam warnings in every chat. No app can guarantee a safe date, so meet in a public place."]
     ],
     related: ["compare/tinder/", "compare/hinge/", "guides/dating-apps-for-women-india/", "verification/"]
   },

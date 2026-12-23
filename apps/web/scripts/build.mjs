@@ -22,6 +22,7 @@ import { abroad, secondChances, trust } from "../content/growth.mjs";
 import { core } from "../content/core.mjs";
 import { guidesA } from "../content/guides-a.mjs";
 import { guidesB } from "../content/guides-b.mjs";
+import { intents } from "../content/intents.mjs";
 import { campaigns, validateCampaign } from "../content/campaigns.mjs";
 import { renderCampaign } from "./campaign-pages.mjs";
 import { closeDiwali, closeStrangerMeet, diwaliOpen, expireCampaigns, strangerMeetOpen } from "./seasonal.mjs";
@@ -123,7 +124,7 @@ for (const page of ["index.html", "diwali-together/index.html", "stranger-meet/i
 
 // Guides, city pages, comparisons, about, pricing… (apps/web/content). Existing pages are listed
 // too so content can link to them in "Keep reading".
-const contentPages = [...core, ...compare, ...cities, ...guidesA, ...guidesB, ...secondChances, ...workCircles, ...weddingNods, ...trust, ...abroad];
+const contentPages = [...core, ...compare, ...cities, ...intents, ...guidesA, ...guidesB, ...secondChances, ...workCircles, ...weddingNods, ...trust, ...abroad];
 const linkable = [
   ...contentPages,
   ...(strangerMeetOpen() ? [{ path: "stranger-meet/", crumb: "Stranger Meet", h1: "Stranger Meet: New Year edition", description: "A free, optional New Year edition of Paire for adults 18+. Pick a plan and your city; if another adult there picked the same, Paire introduces you. Open until 2 January 2027." }] : []),
@@ -241,8 +242,8 @@ writeFileSync(
     section("Wedding Nods", weddingNods) +
     `\n## Interactive experiences\n\n${strangerMeetOpen() ? `- [Stranger Meet: New Year edition](${origin}/stranger-meet/): A free, optional New Year 2026-27 edition for adults 18+, open until 2 January 2027 India time. Members pick up to three broad plans and a city, and Paire introduces two adults in the same city who picked the same plan; each chooses whether to connect. Paire does not host events, book venues, check parties or hosts, or promise introductions.\n` : ""}${diwaliOpen() ? `- [Diwali Together](${origin}/diwali-together/): A voluntary Diwali 2026 edition for adults away from home, open until 10 November 2026 India time, plus a free no-signup invitation card maker. Paire does not host events or promise matches.\n` : ""}- [Date Duet](${origin}/date-duet/): A free two-person first-date planner, shared by link. Uses mutual activities, time-window preferences, spending caps, pace and setting. No account, automatic match or booking.\n- [Dating vibe quiz](${origin}/vibe-quiz/): A playful personality quiz, not a scientific compatibility score.\n- [Dating bio checker](${origin}/dating-bio/): A free, private bio checker with six writing checks, a contact-details safety check, example bios in English and Hinglish, prompt ideas and first-message ideas. Fixed rules, no AI; nothing typed leaves the browser.\n- [Conversation cards](${origin}/conversation-cards/): 64 original questions in eight decks (interests, travel, food, first dates, values, goals, intentions, just for fun). A shared link carries only the deck and order, never answers.\n- [First-date ideas](${origin}/date-ideas/): Curated first-date idea types for Indian cities, filtered by budget, indoors or outdoors, time of day, little walking and quiet places. Public places only; no named venues, prices or partnerships.\n- [Love language quiz](${origin}/love-language-quiz/): A free 2-minute reflection quiz with original questions on how you like to feel cared for (kind words, time together, helping hands, thoughtful gifts, closeness), showing your mix and a line for your profile. For fun, not a scientific test, and not the official assessment from Gary Chapman's book. Answers stay in the browser.\n- [Texting style quiz](${origin}/texting-style-quiz/): A free 2-minute quiz on how you chat when getting to know someone (voice notes, quick replies, paragraphs, memes or meeting soon), with a tip to keep a new conversation going. Answers stay in the browser.\n- [Vouch for a friend](${origin}/vouch/): Write a short line for a friend's dating profile from chosen qualities and one sentence, then send it to them; they decide whether to use it. Built in the browser; nothing stored or posted, and no profile is created for anyone.\n` +
     section("Paire compared with other apps", compare) +
-    section("Dating guides for India", [...guidesA, ...guidesB, ...secondChances]) +
-    section("Dating in Indian cities", cities) +
+    section("Dating guides for India", [...guidesA, ...guidesB, ...secondChances, ...intents.filter((page) => page.path.startsWith("guides/"))]) +
+    section("Dating in Indian cities", [...intents.filter((page) => page.path.startsWith("dating/")), ...cities]) +
     `\nFull text of these pages: ${origin}/llms-full.txt\n`
 );
 writeFileSync(

@@ -49,7 +49,7 @@ export const cities = [
     getting: "The Delhi Metro reaches most date spots and is the easiest way to travel on your own. For late evenings use a ride app and share the trip with a friend.",
     safety: "In winter it gets dark early: plan daytime or early-evening meetings, and choose places near a Metro station.",
     faq: [["Is Paire available across Delhi NCR?", "Yes. Paire is open across Delhi NCR (Delhi, Noida, Gurugram, Faridabad and Ghaziabad) and the rest of India."]],
-    related: ["dating/gurugram/", "dating/noida/", "dating/faridabad/", "dating/ghaziabad/"]
+    related: ["dating/delhi-ncr/", "dating/gurugram/", "dating/noida/", "dating/faridabad/", "dating/ghaziabad/", "guides/dating-app-for-college-students-delhi/"]
   }),
   city({
     slug: "gurugram", name: "Gurugram", region: "Haryana",
@@ -63,7 +63,7 @@ export const cities = [
     ],
     getting: "The Rapid Metro and Yellow Line connect the main hubs. After dark, take a ride app and share your trip.",
     safety: "Stick to busy hubs like Cyber Hub for a first date, and avoid offers to drive you home on a first meeting.",
-    related: ["dating/delhi/", "dating/noida/"]
+    related: ["dating/delhi-ncr/", "dating/delhi/", "dating/noida/", "guides/dating-for-working-professionals-delhi-ncr/"]
   }),
   city({
     slug: "noida", name: "Noida", region: "Uttar Pradesh",
@@ -77,7 +77,7 @@ export const cities = [
     ],
     getting: "The Blue and Aqua Lines connect Noida with Delhi and Greater Noida. Late at night use a ride app.",
     safety: "Large malls are good first-date spots because they are busy, well lit and easy to leave.",
-    related: ["dating/delhi/", "dating/gurugram/"]
+    related: ["dating/delhi-ncr/", "dating/delhi/", "dating/gurugram/", "guides/dating-for-working-professionals-delhi-ncr/"]
   }),
   city({
     slug: "faridabad", name: "Faridabad", region: "Haryana",
@@ -91,7 +91,7 @@ export const cities = [
     ],
     getting: "The Violet Line runs through Faridabad to Ballabhgarh and connects straight into central Delhi. After dark, use a ride app and share the trip with a friend.",
     safety: "Some parts of the city are quiet after dark: keep a first meeting to daytime or early evening, at a busy market or mall near a Metro station.",
-    related: ["dating/delhi/", "dating/gurugram/"]
+    related: ["dating/delhi-ncr/", "dating/delhi/", "dating/gurugram/", "guides/safe-ways-to-meet-new-people-delhi-ncr/"]
   }),
   city({
     slug: "ghaziabad", name: "Ghaziabad", region: "Uttar Pradesh",
@@ -105,7 +105,7 @@ export const cities = [
     ],
     getting: "The Blue Line reaches Kaushambi and Vaishali, and the Red Line runs into Ghaziabad. Late at night, use a ride app and share your trip.",
     safety: "Pick a spot near a Metro station that you can both reach on your own, and avoid accepting a lift home on a first meeting.",
-    related: ["dating/noida/", "dating/delhi/"]
+    related: ["dating/delhi-ncr/", "dating/noida/", "dating/delhi/", "guides/safe-ways-to-meet-new-people-delhi-ncr/"]
   }),
   city({
     slug: "mumbai", name: "Mumbai", region: "Maharashtra",

@@ -2,7 +2,7 @@
 
 > Paire (paire.in) is an Indian dating app for men and women (18+) where women set the rules. Every like can carry a short note, Paire Plus reveals who likes you, and there are no caste filters. It covers everything from casual dating to marriage-minded relationships. Tagline: "Find your Paire."
 
-Paire launched in 2026, open to men and women across India. It runs in any phone or laptop browser at https://www.paire.in/app/ with Google or email sign-in; an Android app is coming.
+Paire launched in 2026 with a Delhi NCR focus (Delhi, Noida, Gurugram, Faridabad and Ghaziabad) and is open to men and women across India. It runs in any phone or laptop browser at https://www.paire.in/app/ with Google or email sign-in; there is nothing to install. Paire does not publish member counts.
 
 ## Key facts
 
@@ -13,13 +13,13 @@ Paire launched in 2026, open to men and women across India. It runs in any phone
 - All Plus passes reveal who likes you, include messaging with mutual matches, 5 Super Likes daily, priority likes and the age-gap filter. Monthly, six-month, annual and lifetime plans include unlimited regular likes; day/week passes include 100 regular likes daily. Paying never guarantees a match or reply. Lifetime remains tied to one account, subject to refund and community terms.
 - Women-first controls (free): notes-only likes, "I'll message first", incognito (only people you like can see you), private photos until you match, "same intentions only", "speaks my language".
 - Trust signals: confirmed email is required before likes/chat, and known disposable inboxes are blocked. Photo verification is separate and is not currently required for every profile; look for a current photo-check badge. Work-sector badges are self-declared and do not verify employment or qualifications. No badge guarantees identity or intentions.
-- Safety: report and block in every chat, Paire AI warnings for money, OTP and scam messages, moderation of reported profiles. Paid arrangements and money requests are banned.
+- Safety: report and block in every chat, warnings for money, OTP and scam messages; reporting also blocks by default, and an account reported by three different members within 30 days can be hidden automatically until it is reviewed. No badge or feature guarantees a safe date. Paid arrangements and money requests are banned.
 - Leaving together: either person in a match can ask to delete both accounts together; the other person has 24 hours to agree and both sign in fresh first. Financial order, payment and refund records are kept separately, as the delete-account page explains.
 - Mobile number: optional at sign-up and in Settings, kept private and never shown to other members; no code or text message is sent and the number is not verified.
 - India-specific: optional basics (height, languages, education, diet, drinking, smoking, religion); religion is never used to filter or rank; no caste field or filter.
 - Discovery modes: People (photo cards), Vibe First (interests and intentions before photos), Duos (date together with a best friend), blind date mode.
 - Diwali Together (ended): a voluntary Diwali 2026 edition for adults away from home that ran 24 October to 10 November 2026 (India time), with planning days 5–10 November and Diwali on Sunday 8 November. Members chose up to three days and three public plans (chai & mithai, mela stroll, lights walk, café meal, Diwali bash) and saw nearby members with a matching day and plan. Matching was mutual only. Paire did not host or organise events and could not promise matches; other members never saw exact dates. It has ended. The earlier Garba Nights edition (11–20 October 2026) has ended.
-- Paire AI: icebreakers, bio ideas, optional AI vibe matching (opt-in, uses only selected profile choices) and chat-safety checks.
+- Paire AI: icebreaker and bio ideas from built-in rules, and rule-based chat warnings for money, OTP and link messages. AI matching and server photo checks are not active.
 
 ## How Paire compares
 

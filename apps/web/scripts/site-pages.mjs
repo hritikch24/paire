@@ -14,6 +14,7 @@ import { core } from "../content/core.mjs";
 import { abroad, secondChances, trust } from "../content/growth.mjs";
 import { guidesA } from "../content/guides-a.mjs";
 import { guidesB } from "../content/guides-b.mjs";
+import { intents } from "../content/intents.mjs";
 import { weddingNods } from "../content/wedding-nods.mjs";
 import { workCircles } from "../content/work-circles.mjs";
 
@@ -21,7 +22,7 @@ import { workCircles } from "../content/work-circles.mjs";
 export const INTERACTIVE_PAGES = ["conversation-cards/", "date-ideas/", "dating-bio/", "love-language-quiz/", "texting-style-quiz/", "vouch/"];
 
 export function sitePages() {
-  const content = [...core, ...compare, ...cities, ...guidesA, ...guidesB, ...secondChances, ...workCircles, ...weddingNods, ...trust, ...abroad].map((page) => page.path);
+  const content = [...core, ...compare, ...cities, ...intents, ...guidesA, ...guidesB, ...secondChances, ...workCircles, ...weddingNods, ...trust, ...abroad].map((page) => page.path);
   return [...new Set([...content, ...INTERACTIVE_PAGES])].sort();
 }
 

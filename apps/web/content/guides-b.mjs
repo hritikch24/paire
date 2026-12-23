@@ -101,7 +101,7 @@ export const guidesB = [
       ["What is a good first message on a dating app?", "Mention something specific from their profile, add a little about you, and ask one easy question, for example: 'Your Ladakh photo has me jealous. Was it as cold as it looks?'"],
       ["Should I send a note with a like?", "Yes. On Paire a like with a note shows you read their profile, and some people only accept likes with notes."]
     ],
-    related: ["guides/dating-profile-bio-examples/", "dating-bio/", "conversation-cards/", "guides/first-date-ideas-india/", "features/", "compare/hinge/"]
+    related: ["guides/how-to-start-a-conversation-on-a-dating-app/", "guides/dating-profile-bio-examples/", "dating-bio/", "conversation-cards/", "guides/first-date-ideas-india/", "features/"]
   },
   {
     path: "guides/dating-app-for-serious-relationships-india/", parent, crumb: "Serious relationships", published: D, updated: D, eyebrow: "GUIDE · INTENTIONS",

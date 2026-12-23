@@ -29,7 +29,7 @@ export const core = [
 <h2>Who Paire is for</h2>
 <p>Paire is for adult men and women in India looking for anything from casual dating to marriage-minded relationships. You say what you are looking for, and you can choose to see only people who want the same thing. Paire is open to members in every city and town across India.</p>
 <h2>How Paire works</h2>
-<p>You sign up with Google or email, confirm your email, and add a profile and interests. Photo checks are shown separately when available. Then you can browse people as photo cards, try <a href="/features/">Vibe First</a> to see interests before photos, team up with a best friend for a double date with <a href="/features/">Duos</a>, or join an occasional seasonal edition, like <a href="/diwali-together/">Diwali Together</a> in 2026. Paire runs in any phone or laptop browser at <a href="/app/">paire.in/app</a>; an Android app is on the way.</p>
+<p>You sign up with Google or email, confirm your email, and add a profile and interests. Photo checks are shown separately when available. Then you can browse people as photo cards, try <a href="/features/">Vibe First</a> to see interests before photos, team up with a best friend for a double date with <a href="/features/">Duos</a>, or join an occasional seasonal edition, like <a href="/diwali-together/">Diwali Together</a> in 2026. Paire runs in any phone or laptop browser at <a href="/app/">paire.in/app</a>; there is nothing to install.</p>
 <h2>Safety and privacy</h2>
 <p>Every chat has report and block. Paire AI warns you about common scam messages, such as requests for money, OTPs or investment tips. Your exact location is never shown, only an approximate distance. Read more in <a href="/verification/">how verification works</a> and our <a href="/safety/">dating safety guide</a>.</p>
 <h2>Contact</h2>
@@ -81,7 +81,7 @@ export const core = [
 <li><strong>Seasonal editions</strong>: Diwali Together ran from 24 October to 10 November 2026, and a Christmas and New Year edition runs from 20 December 2026 to 2 January 2027. Editions are voluntary, and Paire never organises events.</li>
 </ul>
 <h2>Paire AI</h2>
-<p>Paire AI suggests icebreakers based on what you have in common and helps you write a bio. Optional AI matching by shared vibes (opt-in, using only the profile choices you select) is not active yet; basic matching works without it. It also warns you about scam-style messages in chat.</p>
+<p>Paire AI suggests icebreakers based on what you have in common and helps you write a bio. It also warns you about scam-style messages in chat.</p>
 <h2>Real people, checked</h2>
 <p>Members confirm their email; known disposable inboxes are blocked. Photo verification is a separate check and is not required for every profile. Read <a href="/verification/">how verification works</a>.</p>
 <h2>India-specific details</h2>
