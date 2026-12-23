@@ -26,6 +26,8 @@ export const SITE_PAGES: readonly string[] = [
   "dating/bengaluru/",
   "dating/chennai/",
   "dating/delhi/",
+  "dating/faridabad/",
+  "dating/ghaziabad/",
   "dating/gurugram/",
   "dating/hyderabad/",
   "dating/jaipur/",

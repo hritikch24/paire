@@ -45,6 +45,8 @@ export const CITY_PAGES = {
   delhi: { label: "Delhi", page: "dating/delhi/" },
   gurugram: { label: "Gurugram", page: "dating/gurugram/" },
   noida: { label: "Noida", page: "dating/noida/" },
+  faridabad: { label: "Faridabad", page: "dating/faridabad/" },
+  ghaziabad: { label: "Ghaziabad", page: "dating/ghaziabad/" },
   mumbai: { label: "Mumbai", page: "dating/mumbai/" },
   bengaluru: { label: "Bengaluru", page: "dating/bengaluru/" },
   pune: { label: "Pune", page: "dating/pune/" },

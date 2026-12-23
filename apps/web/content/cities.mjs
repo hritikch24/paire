@@ -49,7 +49,7 @@ export const cities = [
     getting: "The Delhi Metro reaches most date spots and is the easiest way to travel on your own. For late evenings use a ride app and share the trip with a friend.",
     safety: "In winter it gets dark early: plan daytime or early-evening meetings, and choose places near a Metro station.",
     faq: [["Is Paire available across Delhi NCR?", "Yes. Paire is open across Delhi NCR (Delhi, Noida, Gurugram, Faridabad and Ghaziabad) and the rest of India."]],
-    related: ["dating/gurugram/", "dating/noida/"]
+    related: ["dating/gurugram/", "dating/noida/", "dating/faridabad/", "dating/ghaziabad/"]
   }),
   city({
     slug: "gurugram", name: "Gurugram", region: "Haryana",
@@ -78,6 +78,34 @@ export const cities = [
     getting: "The Blue and Aqua Lines connect Noida with Delhi and Greater Noida. Late at night use a ride app.",
     safety: "Large malls are good first-date spots because they are busy, well lit and easy to leave.",
     related: ["dating/delhi/", "dating/gurugram/"]
+  }),
+  city({
+    slug: "faridabad", name: "Faridabad", region: "Haryana",
+    intro: "Faridabad sits on Delhi's southern edge, linked to the city by the Metro's Violet Line. Many people here work in Delhi or Gurugram, so first dates often happen close to home on weekends or near a Metro stop after work.",
+    ideas: [
+      ["Town Park, Sector 12", "a large, well-used public park for a relaxed walk and a conversation"],
+      ["Surajkund", "the historic reservoir and its grounds, best for a daytime outing"],
+      ["Crown Interiorz Mall", "cafés, food and a film; busy, well lit and easy to leave"],
+      ["NIT market area", "local cafés and street food in one of the city's older, busier markets"],
+      ["Sector 15 and 16 markets", "everyday cafés and eateries close to residential sectors"]
+    ],
+    getting: "The Violet Line runs through Faridabad to Ballabhgarh and connects straight into central Delhi. After dark, use a ride app and share the trip with a friend.",
+    safety: "Some parts of the city are quiet after dark: keep a first meeting to daytime or early evening, at a busy market or mall near a Metro station.",
+    related: ["dating/delhi/", "dating/gurugram/"]
+  }),
+  city({
+    slug: "ghaziabad", name: "Ghaziabad", region: "Uttar Pradesh",
+    intro: "Ghaziabad, with Indirapuram, Vaishali and Kaushambi, is one of Delhi NCR's biggest homes for students and young families. Two Metro lines link it with Delhi, so meeting close to home is easy.",
+    ideas: [
+      ["Swarn Jayanti Park, Indirapuram", "a big public park for an easy walk in daylight"],
+      ["Shipra Mall, Indirapuram", "cafés and food courts in a busy, well-lit place"],
+      ["Pacific Mall, Sahibabad", "food, shopping and a film close to the Delhi border"],
+      ["City Forest", "a large green space for a morning walk if you both like the outdoors"],
+      ["Vaishali and Kaushambi markets", "cafés near the Blue Line, convenient for both of you to reach"]
+    ],
+    getting: "The Blue Line reaches Kaushambi and Vaishali, and the Red Line runs into Ghaziabad. Late at night, use a ride app and share your trip.",
+    safety: "Pick a spot near a Metro station that you can both reach on your own, and avoid accepting a lift home on a first meeting.",
+    related: ["dating/noida/", "dating/delhi/"]
   }),
   city({
     slug: "mumbai", name: "Mumbai", region: "Maharashtra",
