@@ -58,6 +58,8 @@ export const SITE_PAGES: readonly string[] = [
   "indians-abroad/uk/",
   "indians-abroad/usa/",
   "love-language-quiz/",
+  "me-vs-family/",
+  "pitch-a-friend/",
   "pricing/",
   "texting-style-quiz/",
   "trust/",

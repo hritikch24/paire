@@ -113,14 +113,16 @@ export const core = [
     title: "Dating Guides for India: Safety, Profiles & First Dates | Paire",
     description: "Practical dating guides for India: compare apps, spot scams, write a profile, start conversations and plan public first dates with clear intentions.",
     h1: "Dating <em>guides</em>",
-    lede: "Honest, practical advice for dating in India, from choosing an app to your first date. Written by the Paire team and kept up to date."
+    lede: "Honest, practical advice for dating in India, from choosing an app to your first date. Written by the Paire team and kept up to date.",
+    related: ["pitch-a-friend/", "me-vs-family/", "vouch/"]
   },
   {
     path: "dating/", crumb: "Dating in your city", type: "hub", eyebrow: "CITIES",
     title: "Dating in Indian Cities: Date Ideas & Safe Places | Paire",
     description: "Find public first-date ideas, local travel tips and dating advice for Delhi, Mumbai, Bengaluru and more Indian cities. Explore Paire's city guides.",
     h1: "Dating in <em>your city</em>",
-    lede: "First-date ideas, safe places to meet and local tips for India's biggest cities. Paire is open across India."
+    lede: "First-date ideas, safe places to meet and local tips for India's biggest cities. Paire is open across India.",
+    related: ["date-ideas/", "pitch-a-friend/", "me-vs-family/"]
   },
   {
     path: "compare/", crumb: "Paire vs other apps", type: "hub", eyebrow: "COMPARE",

@@ -25,6 +25,8 @@ export const TOOL_EVENTS: Readonly<Record<string, readonly string[]>> = {
   "love-language-quiz": ["quiz_started", "quiz_completed", "quiz_line_copied", "quiz_shared", "quiz_app_opened"],
   "texting-style-quiz": ["quiz_started", "quiz_completed", "quiz_line_copied", "quiz_shared", "quiz_app_opened"],
   "stranger-meet": ["meet_app_opened", "meet_shared"],
+  "pitch-a-friend": ["pitch_view", "pitch_consent_ok", "pitch_generated", "pitch_share_native", "pitch_share_download", "pitch_share_copy", "pitch_cta_click"],
+  "me-vs-family": ["family_start", "family_link_sent", "family_parent_done", "family_result_shared", "family_cta_click"],
   campaign: ["campaign_cta_clicked", "campaign_app_opened"]
 };
 
