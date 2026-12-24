@@ -11,5 +11,6 @@
 <text x="72" y="238" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#F0B04A">STRANGER MEET · NEW YEAR EDITION</text>
 <text font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="68" fill="#FBF6EF"><tspan x="72" y="330">You’re a few steps</tspan><tspan x="72" y="406">from <tspan fill="#F0B04A" font-style="italic">your Paire.</tspan></tspan></text>
 <text x="72" y="500" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" fill="#CDBFD2">Free · Optional · Adults 18+ · 20 Dec to 2 Jan</text>
-<text x="72" y="552" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" fill="#CDBFD2" opacity=".8">Meet in public places. Paire doesn’t host or check events.</text>
+<text x="72" y="552" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" fill="#CDBFD2" opacity=".85">Our own app · Sending messages is paid · Meet in public places</text>
+<text x="72" y="584" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#CDBFD2" opacity=".7">Paire doesn’t host or check events.</text>
 </svg>

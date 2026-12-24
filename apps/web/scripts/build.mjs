@@ -25,7 +25,7 @@ import { guidesB } from "../content/guides-b.mjs";
 import { intents } from "../content/intents.mjs";
 import { campaigns, validateCampaign } from "../content/campaigns.mjs";
 import { renderCampaign } from "./campaign-pages.mjs";
-import { closeDiwali, closeStrangerMeet, diwaliOpen, expireCampaigns, strangerMeetOpen } from "./seasonal.mjs";
+import { closeDiwali, closeStrangerMeet, diwaliOpen, expireCampaigns, stampStrangerMeetEdition, strangerMeetEditionPage, strangerMeetOpen } from "./seasonal.mjs";
 import { FOOTER, renderPage, stripHtml } from "./render-pages.mjs";
 import { seoConfig, sitemapXml } from "./seo.mjs";
 
@@ -114,12 +114,18 @@ for (const page of ["index.html", "diwali-together/index.html", "stranger-meet/i
   const file = resolve(output, page);
   writeFileSync(
     file,
-    (page.startsWith("stranger-meet/") ? closeStrangerMeet(expireCampaigns(readFileSync(file, "utf8"))) : closeDiwali(expireCampaigns(readFileSync(file, "utf8"))))
+    (page.startsWith("stranger-meet/") ? stampStrangerMeetEdition(closeStrangerMeet(expireCampaigns(readFileSync(file, "utf8")))) : closeDiwali(expireCampaigns(readFileSync(file, "utf8"))))
       .split("%SITE_URL%").join(origin)
       .replace('content="/og-image.png"', `content="${origin}/og-image.png"`)
       .replace(/<footer class="wrap">[\s\S]*?<\/footer>/, FOOTER)
       .replace("</head>", `${page === "index.html" ? verificationTags : ""}${page.startsWith("date-duet/") ? "" : pixel}${visitBeacon}</head>`)
   );
+}
+
+// Stranger Meet share pages, one per dated edition: the same page with that edition's preview card (noindex).
+for (const [id, dir] of [["christmas", "christmas"], ["newyear", "new-year"]]) {
+  mkdirSync(resolve(output, "stranger-meet", dir), { recursive: true });
+  writeFileSync(resolve(output, "stranger-meet", dir, "index.html"), strangerMeetEditionPage(readFileSync(resolve(output, "stranger-meet/index.html"), "utf8"), id));
 }
 
 // Guides, city pages, comparisons, about, pricing… (apps/web/content). Existing pages are listed

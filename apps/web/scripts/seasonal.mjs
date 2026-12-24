@@ -55,3 +55,37 @@ export function closeStrangerMeet(html, now = Date.now()) {
   if (openDescription) out = out.split(openDescription).join(MEET_ENDED.description);
   return out.replace(/(<a class="btn btn-small btn-primary" href=")[^"]*(" data-meet-join>)/, "$1/app/$2");
 }
+
+import { EDITIONS, editionFor } from "../site/stranger-meet/core.mjs";
+
+/** Build-time skin, so the first paint (and any visitor without JavaScript) matches India's date. */
+export function stampStrangerMeetEdition(html, now = Date.now()) {
+  if (!html.includes('data-meet="open"')) return html;
+  return html.replace('data-meet="open"', `data-meet="open" data-edition="${editionFor(now)}"`);
+}
+
+/** Preview cards for the two dated editions. The New Year card is the existing og.png. */
+export const MEET_SHARE_CARDS = {
+  christmas: { title: "Stranger Meet: Christmas days on Paire", description: "Pick a Christmas plan and your city on Paire. If another adult there picked the same, you're introduced and each choose whether to connect. 18+, free to join, sending messages is paid.", image: "og-christmas.png", alt: "A gold star above a string of warm lights. Stranger Meet, Christmas days on Paire." },
+  newyear: { title: "Stranger Meet: New Year edition on Paire", description: "Pick a New Year plan and your city on Paire. If another adult there picked the same, you're introduced and each choose whether to connect. 18+, free to join, sending messages is paid.", image: "og.png", alt: "A small firework burst above two points joined by a thin golden line. Stranger Meet, New Year edition." }
+};
+
+/**
+ * The page a shared link opens for one edition (/stranger-meet/christmas/, /stranger-meet/new-year/): the
+ * built Stranger Meet page with that edition's preview card. It points its canonical at /stranger-meet/ and is
+ * noindex, so search sees one page. After 2 January it is the ended page, like the main one.
+ */
+export function strangerMeetEditionPage(html, id) {
+  const card = MEET_SHARE_CARDS[id];
+  const edition = EDITIONS[id];
+  if (!card || !edition) throw new Error(`Unknown Stranger Meet edition: ${id}`);
+  let out = html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow,max-image-preview:large">');
+  if (out.includes('data-meet="closed"')) return out;
+  const meta = (attr, key, value) => { out = out.replace(new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(">)`), `$1${value}$2`); };
+  meta("property", "og:title", card.title); meta("name", "twitter:title", card.title);
+  meta("property", "og:description", card.description); meta("name", "twitter:description", card.description);
+  meta("property", "og:image:alt", card.alt); meta("name", "twitter:image:alt", card.alt);
+  out = out.replace(/(<meta property="og:url" content=")([^"]*\/stranger-meet\/)(">)/, `$1$2${edition.path}$3`);
+  out = out.replace(/(<meta (?:property="og:image"|name="twitter:image") content="[^"]*\/stranger-meet\/)og\.png(">)/g, `$1${card.image}$2`);
+  return out;
+}

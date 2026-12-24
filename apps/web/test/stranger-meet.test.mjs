@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
-import { APP_QUERY, CAMPAIGN, EDITION, EVENTS, PLANS, appLink, campaignState, countdownLabel, daysToNewYearsEve, shareLink, statusLine } from "../site/stranger-meet/core.mjs";
-import { closeDiwali, closeStrangerMeet, expireCampaigns, strangerMeetOpen } from "../scripts/seasonal.mjs";
+import { APP_QUERY, CAMPAIGN, DISCLOSURE, EDITION, EDITIONS, EVENTS, PLANS, STANDARD, appLink, campaignState, countdownLabel, daysLeft, daysToNewYearsEve, editionCopy, editionFor, endsLabel, shareLink, statusLine } from "../site/stranger-meet/core.mjs";
+import { MEET_SHARE_CARDS, closeDiwali, closeStrangerMeet, expireCampaigns, stampStrangerMeetEdition, strangerMeetEditionPage, strangerMeetOpen } from "../scripts/seasonal.mjs";
 
 const web = resolve(import.meta.dirname, "..");
 const root = resolve(web, "../..");
@@ -51,7 +51,10 @@ test("links into the app open Stranger Meet and keep only plain UTM words", () =
   const hostile = appLink("?utm_source=<script>&utm_campaign=" + "x".repeat(200) + "&redirect=https://evil.example&utm_medium=a b");
   assert.equal(hostile, `/app/?explore=newyear&utm_source=stranger-meet&utm_campaign=${CAMPAIGN}`);
   for (const bad of [null, undefined, 42, {}]) assert.match(appLink(bad), /^\/app\/\?explore=newyear/);
-  assert.equal(shareLink("https://www.paire.in"), `https://www.paire.in/stranger-meet/?utm_source=page-share&utm_campaign=${CAMPAIGN}`);
+  assert.equal(shareLink("https://www.paire.in"), `https://www.paire.in/stranger-meet/?utm_source=share&utm_medium=friend&utm_campaign=${CAMPAIGN}`);
+  assert.equal(shareLink("https://www.paire.in", "christmas"), `https://www.paire.in/stranger-meet/christmas/?utm_source=share&utm_medium=friend&utm_campaign=${CAMPAIGN}&utm_content=christmas`);
+  assert.equal(shareLink("https://www.paire.in", "newyear"), `https://www.paire.in/stranger-meet/new-year/?utm_source=share&utm_medium=friend&utm_campaign=${CAMPAIGN}&utm_content=newyear`);
+  assert.equal(shareLink("https://www.paire.in", "closed"), `https://www.paire.in/stranger-meet/?utm_source=share&utm_medium=friend&utm_campaign=${CAMPAIGN}`);
 });
 
 test("the page is registered: social image, canonical, one H1, 18+, safety and privacy links", () => {
@@ -127,8 +130,73 @@ test("the build keeps the page unchanged until 2 Jan IST, then closes it: no ope
 
 test("Diwali's closer is never run on this page: after 10 November it would add a second H1", () => {
   const build = read("scripts/build.mjs");
-  assert.match(build, /page\.startsWith\("stranger-meet\/"\) \? closeStrangerMeet\(expireCampaigns\(readFileSync\(file, "utf8"\)\)\) : closeDiwali\(/);
+  assert.match(build, /page\.startsWith\("stranger-meet\/"\) \? stampStrangerMeetEdition\(closeStrangerMeet\(expireCampaigns\(readFileSync\(file, "utf8"\)\)\)\) : closeDiwali\(/);
   // The hazard is real: closeDiwali rewrites any page's #closed-title into an H1.
   assert.equal((closeDiwali(page, ist("2026-12-22T12:00:00")).match(/<h1\b/g) ?? []).length, 2);
   assert.equal(expireCampaigns(page, ist("2027-02-01T00:00:00")), page);
+});
+
+test("editions are India-time skins of the same window: Christmas 24-26 Dec, New Year 30 Dec-2 Jan", () => {
+  assert.equal(editionFor(ist("2026-12-19T23:59:59")), "closed");
+  assert.equal(editionFor(ist("2026-12-23T23:59:59")), "standard");
+  assert.equal(editionFor(ist("2026-12-24T00:00:00")), "christmas");
+  assert.equal(editionFor(ist("2026-12-26T23:59:59")), "christmas");
+  assert.equal(editionFor(ist("2026-12-27T00:00:00")), "standard");
+  assert.equal(editionFor(ist("2026-12-30T00:00:00")), "newyear");
+  assert.equal(editionFor(ist("2027-01-02T23:59:59")), "newyear");
+  assert.equal(editionFor(ist("2027-01-03T00:00:00")), "closed");
+  assert.equal(editionCopy(ist("2026-12-28T10:00:00")), STANDARD);
+  assert.equal(editionCopy(ist("2027-01-05T10:00:00")), STANDARD);
+  for (const edition of Object.values(EDITIONS)) {
+    assert.ok(edition.from >= EDITION.opensOn && edition.to <= EDITION.lastDay, "inside the server window");
+    assert.ok(edition.openers.length >= 3);
+  }
+});
+
+test("the 'ends' pill is a calendar fact", () => {
+  assert.equal(daysLeft(ist("2026-12-24T10:00:00")), 9);
+  assert.equal(endsLabel(ist("2026-12-24T10:00:00")), "Ends 2 Jan · 9 days left");
+  assert.equal(endsLabel(ist("2027-01-01T10:00:00")), "Ends tomorrow, 2 Jan");
+  assert.equal(endsLabel(ist("2027-01-02T10:00:00")), "Last day today");
+  assert.equal(endsLabel(ist("2027-01-03T10:00:00")), "Ended 2 Jan");
+  assert.match(page, /id="ends">Ends 2 Jan</);
+});
+
+test("every Stranger Meet surface says 18+, our own app, paid to send, meet in public", () => {
+  for (const fact of ["18+ only", "our own app", "Sending messages is paid", "Meet in public places"]) assert.ok(DISCLOSURE.includes(fact));
+  const disclosures = page.match(/<p class="disclose[^"]*">([^<]+)<\/p>/g) ?? [];
+  assert.equal(disclosures.length, 2, "hero and closing");
+  for (const line of disclosures) assert.ok(line.includes(DISCLOSURE));
+  const closed = closeStrangerMeet(page, ist("2027-01-03T00:00:00"));
+  assert.match(visible(closed), /18\+ only · Paire is our own app · Free to join · Sending messages is paid · Meet in public places/);
+  for (const svg of ["og.svg", "og-christmas.svg"]) {
+    const card = read(`site/stranger-meet/${svg}`);
+    assert.match(card, /18\+/); assert.match(card, /Our own app · Sending messages is paid · Meet in public places/);
+  }
+  const all = JSON.stringify([EDITIONS, STANDARD, MEET_SHARE_CARDS]);
+  assert.doesNotMatch(all, /guarantee|verified|\bevent\b|hosted|\b\d[\d,]*\+?\s*(?:members|people|singles|users)\b/i);
+  assert.doesNotMatch(all, /\bAI\b/);
+});
+
+test("the build stamps today's edition and writes one noindex share page per edition with its own card", () => {
+  assert.match(stampStrangerMeetEdition(page, ist("2026-12-25T10:00:00")), /data-meet="open" data-edition="christmas"/);
+  assert.match(stampStrangerMeetEdition(page, ist("2026-12-31T10:00:00")), /data-meet="open" data-edition="newyear"/);
+  const closed = closeStrangerMeet(page, ist("2027-01-03T00:00:00"));
+  assert.equal(stampStrangerMeetEdition(closed, ist("2027-01-03T00:00:00")), closed);
+  const built = page.split("%SITE_URL%").join("https://www.paire.in");
+  const xmas = strangerMeetEditionPage(built, "christmas");
+  assert.match(xmas, /<meta name="robots" content="noindex,follow,max-image-preview:large">/);
+  assert.match(xmas, /<link rel="canonical" href="https:\/\/www\.paire\.in\/stranger-meet\/">/);
+  assert.match(xmas, /<meta property="og:url" content="https:\/\/www\.paire\.in\/stranger-meet\/christmas\/">/);
+  assert.match(xmas, /<meta property="og:image" content="https:\/\/www\.paire\.in\/stranger-meet\/og-christmas\.png">/);
+  assert.match(xmas, /<meta name="twitter:image" content="https:\/\/www\.paire\.in\/stranger-meet\/og-christmas\.png">/);
+  assert.match(xmas, /<meta property="og:title" content="Stranger Meet: Christmas days on Paire">/);
+  assert.ok(existsSync(resolve(web, "site/stranger-meet/og-christmas.png")));
+  const ny = strangerMeetEditionPage(built, "newyear");
+  assert.match(ny, /og:url" content="https:\/\/www\.paire\.in\/stranger-meet\/new-year\/"/);
+  assert.match(ny, /og:image" content="https:\/\/www\.paire\.in\/stranger-meet\/og\.png"/);
+  const after = strangerMeetEditionPage(closed, "christmas");
+  assert.match(after, /noindex/); assert.doesNotMatch(after, /og-christmas/);
+  assert.throws(() => strangerMeetEditionPage(built, "diwali"));
+  assert.match(read("scripts/build.mjs"), /\["newyear", "new-year"\]/);
 });
