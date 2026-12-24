@@ -223,5 +223,47 @@ export const cities = [
     getting: "Jaipur Metro covers part of the city; ride apps are easiest at night, and share your trip.",
     safety: "Forts and hilltop spots are better for later dates, in daylight or with friends.",
     related: ["dating/ahmedabad/", "dating/delhi/"]
+  }),
+  city({
+    slug: "lucknow", name: "Lucknow", region: "Uttar Pradesh",
+    intro: "Lucknow is known for its tehzeeb, its food and its old monuments, and newer Gomti Nagar has wide parks and a riverfront. That makes it an easy city for an unhurried first date.",
+    ideas: [
+      ["Hazratganj", "the city's best-known shopping street, with cafés and sweet shops; an evening stroll here is a Lucknow tradition"],
+      ["Janeshwar Mishra Park", "one of the biggest parks in the city, in Gomti Nagar; good for a long walk and a proper talk"],
+      ["Gomti Riverfront", "a walkway along the river, busy in the evening"],
+      ["Bara Imambara and the old city", "heritage and history; a daytime visit works well for a second date"],
+      ["Aminabad and Chowk", "kebabs, chaat and street food in the old markets"]
+    ],
+    getting: "The Lucknow Metro runs north to south through Charbagh and Hazratganj. Ride apps are easiest at night; share your trip with a friend.",
+    safety: "Old-city lanes are crowded and easy to get lost in: meet first at a well-known landmark, and save the old markets for when you know each other.",
+    related: ["dating/delhi/", "dating/noida/"]
+  }),
+  city({
+    slug: "kochi", name: "Kochi", region: "Kerala",
+    intro: "Kochi has an old port town at its heart, a busy modern side in Ernakulam and ferries in between. Sea air, cafés and art make first dates here easy to plan.",
+    ideas: [
+      ["Fort Kochi", "a walk past the Chinese fishing nets and along the beach, with cafés in old colonial buildings"],
+      ["Mattancherry", "antique shops, spice warehouses and galleries for an afternoon of looking around"],
+      ["Marine Drive, Ernakulam", "a long waterfront walkway, popular at sunset"],
+      ["A ferry or Water Metro ride", "a short, cheap trip across the backwaters that gives you something to share"],
+      ["Panampilly Nagar cafés", "quieter places to sit and talk"]
+    ],
+    getting: "The Kochi Metro runs through Ernakulam, and ferries and the Water Metro link the islands. Check the time of the last boat back before an evening in Fort Kochi.",
+    safety: "In the monsoon, plan an indoor backup like a café or gallery, and avoid quiet beach stretches after dark.",
+    related: ["dating/bengaluru/", "dating/chennai/"]
+  }),
+  city({
+    slug: "nagpur", name: "Nagpur", region: "Maharashtra",
+    intro: "Nagpur sits at the centre of India, with lakes, wide roads and a big student population. Evenings by the water are the classic way to meet someone new here.",
+    ideas: [
+      ["Futala Lake", "the city's favourite evening spot, with a lakeside promenade and street food"],
+      ["Ambazari Lake and garden", "a calmer walk by the water"],
+      ["Dharampeth", "cafés and restaurants close together; good for a coffee date"],
+      ["Sitabuldi market", "busy shopping streets in the centre, easy to find and easy to leave"],
+      ["Maharajbagh", "an old garden in the middle of the city for a daytime stroll"]
+    ],
+    getting: "Nagpur Metro links Sitabuldi with much of the city. Ride apps are easiest late in the evening; share your trip with a friend.",
+    safety: "Summers are very hot: plan early-evening meetings, carry water, and keep the first date short.",
+    related: ["dating/pune/", "dating/mumbai/"]
   })
 ];

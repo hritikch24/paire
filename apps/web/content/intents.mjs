@@ -150,7 +150,7 @@ ${BASICS}
 <ul>
 <li><strong>Good signs:</strong> they ask questions back, replies get longer, they pick up a joke.</li>
 <li><strong>Slow replies</strong> aren't always a bad sign. People in NCR commute a lot. One gentle follow-up is fine; three in a row is pressure.</li>
-<li><strong>Not feeling it?</strong> A short, kind “I don't think we're a match, but good luck” beats disappearing.</li>
+<li><strong>Not feeling it?</strong> A short, kind “I don't think we're a match, but good luck” beats disappearing. More wording in <a href="/guides/how-to-end-a-dating-app-chat-politely/">how to end a chat politely</a>.</li>
 </ul>
 <h2>5. Suggest meeting</h2>
 <p>After a good back-and-forth over a few days, suggest something short, public and specific: “Would you want to grab chai near Rajiv Chowk on Saturday afternoon? An hour, no pressure.” A specific day is easier to say yes to than “we should meet sometime”. Plan it together with <a href="/date-duet/">Date Duet</a>, a free first-date planner you share by link.</p>
@@ -261,5 +261,63 @@ ${BASICS}`,
       ["Where should I go for an after-work first date in Gurugram?", "Somewhere busy and close to the Metro, like Cyber Hub or Galleria Market. An hour is enough for a first meeting."]
     ],
     related: ["circles/", "dating/gurugram/", "dating/noida/", "dating/delhi-ncr/", "guides/dating-app-for-serious-relationships-india/", "trust/"]
+  },
+  {
+    path: "guides/how-to-end-a-dating-app-chat-politely/", parent: guides, crumb: "Ending a chat politely", published: "2026-12-25", updated: "2026-12-25", eyebrow: "GUIDE · CONVERSATIONS",
+    title: "How to End a Dating App Chat Politely (Without Ghosting)",
+    description: "How to stop talking to a match kindly: short goodbye messages you can copy, what to say after a first date, and when it is fine to just unmatch or block.",
+    h1: "How to end a chat <em>kindly</em>",
+    lede: "Not every match is your person, and that is normal. A short, clear goodbye takes thirty seconds and saves the other person days of wondering. Here is what to say, and when you don't owe anyone a message at all.",
+    summary: [
+      "One or two sentences is enough: thank them, say it isn't a match, wish them well.",
+      "Don't give a list of reasons or leave the door half open.",
+      "After a first date, a message within a day or two is kinder than going quiet.",
+      "If someone is rude, pushy or asks for money, skip the goodbye: block and report."
+    ],
+    body: `
+<h2>Why a goodbye beats ghosting</h2>
+<p>Going quiet feels easier in the moment, but the other person is left checking their phone and guessing what went wrong. A short, clear message ends things for both of you. It is also easier to write than it seems: you are not explaining yourself, just closing the conversation.</p>
+<h2>The simple formula</h2>
+<ol>
+<li><strong>Thank them</strong> for the chat or the date.</li>
+<li><strong>Say it clearly</strong>: you don't feel it is a match.</li>
+<li><strong>Wish them well</strong> and stop there.</li>
+</ol>
+<p>Skip long reasons. “You're too quiet” or “we're too different” invites an argument and doesn't help anyone. “I don't feel a spark” is complete on its own.</p>
+<h2>Messages you can copy (before you've met)</h2>
+<ul>
+<li>“Hey, I've enjoyed chatting, but I don't think we're a match. Wishing you the best on here.”</li>
+<li>“Thanks for the conversation! I'm not feeling a connection, so I'll step back. Good luck, genuinely.”</li>
+<li>“I've realised I'm looking for something different, and I don't want to waste your time. Take care.”</li>
+<li>“Sach bolun toh mujhe spark feel nahi ho raha. Baat karke achha laga, all the best!”</li>
+</ul>
+<h2>After a first date</h2>
+<p>If you met and don't want a second date, send a message within a day or two, ideally before they ask about the next plan.</p>
+<ul>
+<li>“Thank you for yesterday, I had a nice time. I don't think we're a romantic match, but I hope you find someone great.”</li>
+<li>“It was lovely to meet you. I didn't feel the spark I'm looking for, so I'll be honest rather than go quiet. All the best.”</li>
+</ul>
+<p>If they reply with “okay, take care”, you're done. You don't need to answer again.</p>
+<h2>If they push back</h2>
+<p>Some people ask “why?” or try to change your mind. You can repeat yourself once, kindly: “I've thought about it and my answer is the same. Take care.” After that you can stop replying. You have already been clear, and silence after a clear goodbye is not ghosting.</p>
+<h2>When you don't owe a goodbye</h2>
+<ul>
+<li>They are rude, sexual without your consent, or keep messaging after you've said no.</li>
+<li>They ask for money, an OTP, a gift card or “investment” help. That is a scam pattern: see <a href="/guides/dating-scams-india/">common dating scams in India</a>.</li>
+<li>Anything makes you feel unsafe.</li>
+</ul>
+<p>In these cases, block and report. On Paire, reporting also blocks by default, and blocking, reporting and unmatching are free for every member.</p>
+<h2>Ending things on Paire</h2>
+<p>A chat on Paire only opens after a mutual match. If you just matched and never really talked, unmatching quietly is fine. Once you've been talking for a while or have met, a short message is the kinder choice. Sending messages on Paire is paid, so if you don't have messaging access, unmatching is an acceptable way to close a chat that hadn't gone far.</p>
+${BASICS}
+<h2>Starting the next one better</h2>
+<p>Setting your intention on your profile, and using “same intentions only”, means fewer chats that fizzle because you wanted different things. For the next match, see <a href="/guides/how-to-start-a-conversation-on-a-dating-app/">how to start a conversation that keeps going</a> and <a href="/guides/first-message-examples/">first message examples</a>. If you do meet, keep it in a public place and tell a friend where you're going.</p>`,
+    faq: [
+      ["How do you politely stop talking to someone on a dating app?", "Send one or two sentences: thank them for the chat, say you don't feel it is a match, and wish them well. For example: “I've enjoyed chatting, but I don't think we're a match. Wishing you the best.”"],
+      ["Is it okay to unmatch without saying anything?", "If you only just matched and barely talked, yes. Once you've had a real conversation or met in person, a short goodbye is kinder than disappearing."],
+      ["What should I text after a first date if I'm not interested?", "Within a day or two, thank them, say you didn't feel a romantic spark, and wish them luck. Keep it short and don't list reasons."],
+      ["What if they keep messaging after I say no?", "Repeat yourself once, kindly, then stop replying. If they keep going, are rude or ask for money, block and report them."]
+    ],
+    related: ["guides/how-to-start-a-conversation-on-a-dating-app/", "guides/first-message-examples/", "guides/dating-scams-india/", "guides/dating-app-safety-tips-india/", "conversation-cards/", "texting-style-quiz/"]
   }
 ];
