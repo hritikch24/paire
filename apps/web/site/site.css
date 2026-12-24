@@ -31,3 +31,5 @@
 @media(max-width:1000px){.festive-inner{gap:40px}}
 @media(max-width:700px){.festive{padding-top:60px;padding-bottom:60px}.festive-inner{grid-template-columns:1fr;gap:28px}.festive-art{max-width:300px}}
 .closing-links{font-size:12px;color:var(--muted);line-height:2;max-width:760px;margin:18px auto 0}.closing-links a{border-bottom:1px solid #a4375455}.article-open{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 30px}.article-open .fine{margin:0}
+.festive-ribbon .ribbon-link{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.festive-ribbon{flex-wrap:wrap;row-gap:2px;border-radius:18px}
