@@ -1,3 +1,4 @@
+import { mountFriendShare } from '/friend-share.mjs';
 import { ACTIVITIES, WINDOWS, NOISE, compareChoices, pack, unpack } from './core.mjs';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const introTitle=$('intro').querySelector('h1').innerHTML,introLede=$('intro').querySelector('.lede').textContent;
@@ -13,7 +14,7 @@ const steps=[
  {key:'minutes',title:'How much room for a first hello?',hint:'Choose your maximum length. The shorter preference sets the pace.',options:[{id:30,label:'Up to 30 minutes',sub:'A small, easy hello',icon:'◴'},{id:60,label:'Up to an hour',sub:'Time for one more story',icon:'◷'},{id:90,label:'Up to 90 minutes',sub:'An unhurried start',icon:'◶'}]},
  {key:'noise',title:'And the atmosphere?',hint:'There is no right answer. Just what feels good for you.',options:NOISE.map(x=>({...x,icon:x.id==='quiet'?'≈':x.id==='lively'?'✳':'◇',sub:x.id==='quiet'?'Space to hear each other':x.id==='lively'?'A little energy around you':'Happy with either setting'}))}
 ];
-function view(which){for(const id of ['intro','flow','result'])$(id).hidden=id!==which;$('status').textContent='';}
+function view(which){for(const id of ['intro','flow','result'])$(id).hidden=id!==which;$('friend-share').hidden=which!=='result';$('status').textContent='';}
 function start(){draft={};step=0;stage=original?'respond':'create';event('duet_started');view('flow');ask();}
 function ask(focus=true){const item=steps[step];$('flow-person').textContent=stage==='respond'?'ADD YOUR SIDE OF THE DUET':'YOUR SIDE OF THE DUET';$('step-count').textContent=`${step+1} / ${steps.length}`;$('progress-bar').style.width=`${(step+1)/steps.length*100}%`;$('flow-title').textContent=item.title;$('flow-hint').textContent=item.hint;
  $('choices').innerHTML=item.options.map((o,i)=>{const chosen=item.multi?(draft[item.key]||[]).includes(o.id):draft[item.key]===o.id;return `<button class="choice" type="button" data-option="${i}" aria-pressed="${chosen}"><span class="symbol" aria-hidden="true">${esc(o.icon)}</span><span><strong>${esc(o.label)}</strong><small>${esc(o.sub||'')}</small></span></button>`;}).join('');
@@ -42,3 +43,5 @@ function fresh(){original=null;second=null;draft={};sent.clear();setLink();view(
 function load(){original=null;second=null;draft={};sent.clear();view('intro');$('intro').querySelector('h1').innerHTML=introTitle;$('intro').querySelector('.lede').textContent=introLede;$('start').textContent='Create my Duet ↗';const raw=new URLSearchParams(location.hash.slice(1)).get('d');if(!raw)return;const data=unpack(raw);if(!data){$('status').textContent='This Duet link is invalid or incomplete. Create a fresh one below.';return;}original=data.a;second=data.b||null;if(second){showResult();return;}$('intro').querySelector('h1').innerHTML='A Duet landed.<br><em>Add a little you.</em>';$('intro').querySelector('.lede').textContent='Someone shared their first-date preferences. Add your side to find a plan that feels good for both.';$('start').textContent='Add my side ↗';}
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a&&new URL(a.href,location.href).origin===location.origin&&new URL(a.href,location.href).pathname.startsWith('/app/'))event('duet_app_opened');});
 $('start').onclick=start;window.addEventListener('hashchange',load);load();
+
+mountFriendShare(document.getElementById('friend-share'),{campaign:'date-duet',onShared:()=>event('duet_shared')});

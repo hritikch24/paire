@@ -1,3 +1,4 @@
+import { mountFriendShare } from "/friend-share.mjs";
 import { buildVouch, MAX_LINE, MAX_QUALITIES, QUALITIES, RELATIONS, shareLink } from "./core.mjs";
 
 // Anonymous step counts for the owner's Metrics, once per page load each. Only the
@@ -67,3 +68,5 @@ document.addEventListener("click", (event) => {
   const a = event.target.closest?.("a[href]");
   if (a && new URL(a.href, location.href).pathname.startsWith("/app/")) track("vouch_app_opened");
 });
+
+mountFriendShare(document.getElementById("friend-share"), { campaign: "vouch", onShared: () => track("vouch_shared") });
