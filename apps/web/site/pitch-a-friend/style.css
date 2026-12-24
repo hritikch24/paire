@@ -1,0 +1,9 @@
+/* Pitch My Friend: consent checks and slide previews. */
+.check{display:flex;gap:12px;align-items:center;font-weight:600;margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--rose)}
+#step-form input:not([type]),#step-form input[type=text]{margin-bottom:14px}
+#step-form fieldset{border:0;padding:0;margin:0 0 16px}#step-form legend{font-weight:700;margin-bottom:8px}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
+.slides canvas{width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line)}
+#go:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#form-heading:focus{outline:none}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#302a2c">
+<meta name="description" content="Pitch your single friend in 5 story-size slides: green flags, a first-date idea, and 'want an intro? ask me'. Free, no account, made in your browser. Ask your friend first.">
+<title>Pitch My Friend: Make a 5-Slide Pitch for Your Single Friend | Paire</title>
+<link rel="canonical" href="%SITE_URL%/pitch-a-friend/"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/labs.css"><link rel="stylesheet" href="/pitch-a-friend/style.css">
+<meta property="og:site_name" content="Paire"><meta property="og:type" content="website"><meta property="og:title" content="Pitch your single friend in 5 slides"><meta property="og:description" content="Green flags, a first-date idea and 'want an intro? ask me'. Free, no account. Ask your friend first."><meta property="og:url" content="%SITE_URL%/pitch-a-friend/"><meta property="og:image" content="%SITE_URL%/pitch-a-friend/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Paire: pitch your single friend in 5 slides"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pitch My Friend, by Paire"><meta name="twitter:description" content="Pitch your single friend in 5 story-size slides. Free, no account."><meta name="twitter:image" content="%SITE_URL%/pitch-a-friend/og.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Pitch My Friend","url":"%SITE_URL%/pitch-a-friend/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en-IN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"isPartOf":{"@id":"%SITE_URL%/#website"},"description":"A free tool that turns a few green flags and a first-date idea into five 1080x1920 slides about a single friend who said yes to being pitched. Made in the browser with no account."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Paire","item":"%SITE_URL%/"},{"@type":"ListItem","position":2,"name":"Pitch My Friend","item":"%SITE_URL%/pitch-a-friend/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is anything I type saved or sent?","acceptedAnswer":{"@type":"Answer","text":"No. The slides are drawn in your browser. Nothing you type or pick is sent to Paire or stored. The page only counts anonymous steps, such as 'slides made', with no words or names attached."}},{"@type":"Question","name":"Do I need my friend's permission?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool opens only after you confirm your friend is 18 or older and said yes to being pitched. Share the slides only where they agreed."}},{"@type":"Question","name":"Is my friend on Paire because of this?","acceptedAnswer":{"@type":"Answer","text":"No. A pitch is not a profile. Only your friend can join Paire, and only if they are 18 or older. Joining and matching are free; sending messages is paid."}},{"@type":"Question","name":"Why can't I add a phone number or Instagram handle?","acceptedAnswer":{"@type":"Answer","text":"Phone numbers, emails, @handles and links are removed from every field so a pitch never puts your friend's contact details in front of strangers. People who want an intro ask you."}}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap"><a class="wordmark" href="/app/" aria-label="Paire home">paire<span>.</span></a><nav aria-label="Main"><a href="/pitch-a-friend/">Pitch a friend</a><a href="/me-vs-family/">Me vs Mummy-Papa</a><a href="/vouch/">Vouch for a friend</a><a href="/date-ideas/">Date ideas</a><a href="/safety/">Safety</a></nav><a class="button small" href="/app/?utm_source=pitch">Open Paire <span aria-hidden="true">↗</span></a></header>
+<main id="main" class="studio wrap">
+<div class="studio-intro"><p class="eyebrow">THE PAIRE LAB · FREE · NO ACCOUNT</p><h1>Pitch your single friend in <em>5 slides.</em></h1><p>Free. No account. Nothing you type leaves your phone. Pick their green flags and a first-date idea, and get five story-size slides to post where your friend said you could.</p></div>
+
+<section class="card" id="step-consent" aria-labelledby="consent-heading">
+<h2 id="consent-heading">First, two quick checks</h2>
+<noscript><p>This tool needs JavaScript. Nothing you type is sent anywhere.</p></noscript>
+<label class="check"><input type="checkbox" id="c-adult"> My friend is 18 or older.</label>
+<label class="check"><input type="checkbox" id="c-yes"> My friend said yes to being pitched.</label>
+<div class="row"><button class="button" type="button" id="go" disabled>Start the pitch</button></div>
+<p class="fine">Pitching someone without asking is not okay. No photos, phone numbers, emails, handles or links go on the slides.</p>
+</section>
+
+<section class="card" id="step-form" aria-labelledby="form-heading" hidden>
+<h2 id="form-heading" tabindex="-1">Build the pitch</h2>
+<form id="pitch-form" novalidate>
+<label for="name">Their first name or nickname</label>
+<input id="name" autocomplete="off" placeholder="e.g. Ria">
+<fieldset><legend>Green flags: pick up to 3</legend><div class="chips" id="flags"></div></fieldset>
+<label for="custom">One more green flag in your words (optional)</label>
+<input id="custom" autocomplete="off" placeholder="e.g. Drove four hours to bring me soup">
+<fieldset><legend>Perfect first date (public places only)</legend><div class="chips" id="dates"></div></fieldset>
+<label for="good">Good to know (optional)</label>
+<input id="good" autocomplete="off" placeholder="e.g. Will judge your chai order">
+<label for="pitcher">Pitched by (your nickname)</label>
+<input id="pitcher" autocomplete="off" placeholder="e.g. Sam">
+<div class="row"><button class="button" type="submit">Make the slides</button></div>
+</form>
+</section>
+
+<section class="card" id="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">Your 5 slides</h2>
+<div class="slides" id="slides"></div>
+<div class="row"><button class="button" type="button" id="share">Share slides</button><button class="ghost" type="button" id="download">Save PNGs</button><button class="ghost" type="button" id="copy">Copy as WhatsApp text</button></div>
+<p class="fine">Post them only where your friend agreed. Anyone who wants an intro asks you, and your friend decides.</p>
+</section>
+
+<section class="card cta" aria-labelledby="cta-heading">
+<h2 id="cta-heading">Your friend can join Paire free (18+). Sending messages is paid.</h2>
+<p>Paire is our own dating app, for adults 18+ only. Only your friend can make their own profile. Joining and matching are free; sending messages is paid. When people meet, meet in public places.</p>
+<div class="row"><a class="button" href="/app/?utm_source=pitch">Open Paire <span aria-hidden="true">↗</span></a><a class="ghost" href="/vouch/">Write them a profile line</a></div>
+</section>
+
+<section class="card faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Questions</h2>
+<details><summary>Is anything I type saved or sent?</summary><p>No. The slides are drawn in your browser. Nothing you type or pick is sent to Paire or stored. The page only counts anonymous steps, such as "slides made", with no words or names attached.</p></details>
+<details><summary>Do I need my friend's permission?</summary><p>Yes. The tool opens only after you confirm your friend is 18 or older and said yes to being pitched. Share the slides only where they agreed.</p></details>
+<details><summary>Is my friend on Paire because of this?</summary><p>No. A pitch is not a profile. Only your friend can join Paire, and only if they are 18 or older. Joining and matching are free; sending messages is paid.</p></details>
+<details><summary>Why can't I add a phone number or Instagram handle?</summary><p>Phone numbers, emails, @handles and links are removed from every field so a pitch never puts your friend's contact details in front of strangers. People who want an intro ask you.</p></details>
+<p class="fine">More from the Paire Lab: <a href="/me-vs-family/">Me vs Mummy-Papa</a> · <a href="/vouch/">vouch for a friend</a> · <a href="/dating-bio/">dating bio checker</a> · <a href="/date-ideas/">date ideas</a> · <a href="/conversation-cards/">conversation cards</a></p>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<footer class="wrap"><div><a class="wordmark" href="/app/">paire<span>.</span></a></div></footer>
+<script type="module" src="/pitch-a-friend/app.mjs"></script>
+<script src="/site.js"></script>
+</body>
+</html>
